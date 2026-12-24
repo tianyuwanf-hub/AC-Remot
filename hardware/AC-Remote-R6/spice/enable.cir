@@ -1,0 +1,21 @@
+R6 enable: release after supervisor, capacitor and leakage
+
+Vrail vcc 0 3.3
+Vopen active 0 pwl(0 1 1m 1 1.00001m 0)
+Sreset en 0 active 0 rst
+.model rst sw(ron=15 roff=1e10 vt=.5 vh=.01)
+R9 vcc en 10k
+C15 en 0 1n
+Rsel en 0 2meg
+
+.options method=gear reltol=1e-5
+.tran 100n 1.1m 0 100n
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata enable.dat v(en) v(active)
+meas tran en75_s when v(en)=2.475 rise=1
+quit
+.endc
+.end

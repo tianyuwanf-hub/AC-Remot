@@ -1,0 +1,36 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: r6 bat_edge: input sag, ir overlap, hysteretic shutdown
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+bat                                       3.85
+sys                                    3.79148
+sense                                  1.61663
+en                                     3.79072
+cmd                                    3.79148
+req                                       0.25
+ir                                           0
+amps                                  0.292601
+bamp#branch                                  0
+vbat#branch                          -0.292601
+bcmp#branch                       -7.57522e-07
+vir#branch                                   0
+vload#branch                                 0
+
+
+No. of Data Rows : 31433
+minsys_v            =  3.006896e+00 at=  1.299250e-03
+maxpack_a           =  1.215520e+00 at=  1.299250e-03
+final_en_v          =  3.179597e+00
+ngspice-44.2 done
+Warning: can't find the initialization file spinit.

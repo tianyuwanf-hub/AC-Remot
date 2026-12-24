@@ -1,0 +1,26 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+zipalign OK
+package: name='com.r6remote.relay' versionCode='3' versionName='0.3.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'23'
+targetSdkVersion:'34'
+application-label:'R6 空调遥控·联调版'
+launchable-activity: name='com.r6remote.prototype.MainActivity'  label='' icon=''
+package: name='com.r6remote.relay' versionCode='4' versionName='0.4.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'23'
+targetSdkVersion:'34'
+application-label:'R6 空调遥控·联调版'
+launchable-activity: name='com.r6remote.prototype.MainActivity'  label='' icon=''
+package: com.r6remote.relay
+uses-permission: name='android.permission.INTERNET'
+Same certificate SHA-256 as verified 0.3.0 APK
+c1a73bf75a774241bf0d1b49144c7224a4d939f080a1092b0d3bc8f4e938bce1  build/R6-Remote-0.4.0.apk
+fccb3376ee333a51d6526be13db8655272c9380186f8dc76a55c51eca10755ad  app/src/main/assets/index.html
+No errors detected in compressed data of build/R6-Remote-0.4.0.apk.
+Embedded HTML equals generated asset. No Android device or emulator test.

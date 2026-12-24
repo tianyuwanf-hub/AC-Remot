@@ -1,0 +1,26 @@
+R6 adc: 4.24V step, 47k divider, 100nF, idealized 10pF input
+
+Vpack bat 0 pwl(0 0 1u 4.24)
+R34 bat div 46953
+R35 div 0 47047
+C35 div 0 100n
+Ven en 0 pwl(0 0 20m 0 20.001m 3.3 28m 3.3 28.001m 0)
+S1 div mid en 0 path
+S4 mid adc en 0 path
+.model path sw(ron=4.5 roff=1e10 vt=.9 vh=.1)
+Cinput adc 0 10p
+Rleak adc 0 100meg
+Rmid mid 0 1gig
+
+.options method=gear reltol=1e-5
+.tran 2u 30m 0 2u
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata adc.dat v(div) v(adc) v(en)
+meas tran div10_v find v(div) at=10m
+meas tran adc25_v find v(adc) at=25m
+quit
+.endc
+.end

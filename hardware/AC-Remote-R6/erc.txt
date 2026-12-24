@@ -1,0 +1,26 @@
+ERC report (2026-12-14T21:14:13, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+
+***** Sheet /电源路径与稳压/
+
+***** Sheet /主控与下载/
+
+***** Sheet /温湿度与显示/
+
+***** Sheet /红外收发/
+
+***** Sheet /板载充电/
+
+***** Sheet /限流与欠压/
+
+***** Sheet /电量采样/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

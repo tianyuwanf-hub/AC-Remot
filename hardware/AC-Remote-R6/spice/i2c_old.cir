@@ -1,0 +1,20 @@
+R6 i2c_old: worst pull-up tolerance, open-drain release
+
+V3 vcc 0 3.3
+Rpull vcc bus 4747
+Ctotal bus 0 150p
+Vdrive drive 0 pwl(0 1 100n 1 100.05n 0)
+Sod bus 0 drive 0 od
+.model od sw(ron=10 roff=1e11 vt=.5 vh=.01)
+
+.options method=gear reltol=1e-5
+.tran 1n 2u 0 1n
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata i2c_old.dat v(bus)
+meas tran rise_s trig v(bus) val=0.99 rise=1 targ v(bus) val=2.31 rise=1
+quit
+.endc
+.end

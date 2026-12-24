@@ -1,0 +1,12 @@
+Original run, error excerpt. The raw run also lacked XSPICE code modules. See README for both fixes.
+Error: unknown subckt: xu.x_u2_u31 xu.u2_n16667136 xu.u2_n16667346 xu.one_shot xu.params: t=20
+    in line no. 66 from file orig.lib
+    Simulation interrupted due to error!
+
+Note: No ".plot", ".print", or ".fourier" lines; no simulations run
+
+Note: No compatibility mode selected!
+
+
+Circuit: ti slim141a tps63021 typical lc 3.6v
+

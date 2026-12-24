@@ -1,0 +1,19 @@
+R6 slew_typ: imposed voltage ramp, 100mA preboot demand modelled as 33 ohm
+
+Vramp v3 0 pwl(0 0 1m 0 12.67375m 3.3)
+Cbulk v3 0 475u
+Rboot v3 0 33
+Bamp amps 0 v=-i(Vramp)
+
+.options method=gear reltol=1e-5
+.tran 1u 16m 0 1u
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata slew_typ.dat v(v3) v(amps)
+meas tran isum_a max v(amps)
+meas tran v_release_s when v(v3)=3.189 rise=1
+quit
+.endc
+.end

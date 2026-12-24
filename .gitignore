@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+local.properties
+**/__pycache__/
+*.pyc
+.gradle/
+**/.DS_Store
+**/*.kicad_prl
+**/*.lck

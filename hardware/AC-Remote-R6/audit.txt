@@ -1,0 +1,1 @@
+PASS: 126 parts, 389 pins, 71 connected nets, 15 individual no-connects. All pin groups match.  53 value checks + R26 fitted passed.

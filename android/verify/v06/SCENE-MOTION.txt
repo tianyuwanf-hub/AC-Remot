@@ -1,0 +1,11 @@
+Asset 5160ecc316086356
+PASS heat ['sceneSteam', 'sceneLift', 'sceneAir']
+PASS cool ['sceneFloat', 'sceneAir']
+PASS fan ['sceneRoll', 'sceneGrass', 'scenePetal', 'sceneAir']
+PASS dry ['sceneRain', 'sceneBead', 'sceneAir']
+PASS auto ['sceneAurora', 'sceneFerry', 'sceneAir']
+PASS fan low 12s 4.2s 1
+PASS fan auto 8s 2.8s 2
+PASS fan medium 6s 2.1s 3
+PASS fan high 3.8s 1.36s 4
+PASS sweep, dim/sleep, off, reduce, no JS errors, no history

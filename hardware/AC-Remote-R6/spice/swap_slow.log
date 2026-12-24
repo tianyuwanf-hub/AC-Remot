@@ -1,0 +1,30 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: r6 swap_slow: source removal, post-threshold fet delay
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                        4.33
+bat                                        3.5
+us                                           1
+g                                            0
+sys                                    4.32911
+vgate#branch                                 0
+vusb#branch                                  0
+vbat#branch                        8.29113e-10
+vmain#branch                         -0.886657
+
+
+No. of Data Rows : 4035
+minsys_v            =  2.736044e+00 at=  1.879781e-04
+ngspice-44.2 done
+Warning: can't find the initialization file spinit.

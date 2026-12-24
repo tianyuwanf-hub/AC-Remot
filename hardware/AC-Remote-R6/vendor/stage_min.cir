@@ -1,0 +1,49 @@
+TI SLIM141A TPS63021 / stage_min / see source and load below
+.include temp.lib
+Vsrc src 0 pwl(0 4.1 0.65m 4.1 0.68m 3.1)
+Rin src vin 20m
+Cin vin 0 60u
+Cv vina 0 100n
+Ven en 0 pwl(0 0 10u 0 11u 3.3)
+Rpg vin pg 100k
+Xu l1 vin vina en 0 0 0 pg raw raw l2 TPS63021_TRANS
+L1 l1 lx 1.5u
+Rcu lx l2 12m
+Craw core 0 22u
+Rlocal raw core 6m
+Rpre raw 0 187k
+.ic v(core)=0 v(raw)=0 v(c)=0
+* Split-window test. Isolated follower initializes bulk only. No long CT ramp represented here.
+Efollow aux 0 raw 0 1
+Vgate gate 0 pwl(0 0 340u 0 340.1u 1)
+Bneg inv 0 v=1-v(gate)
+Sinit aux out inv 0 pre
+.model pre sw(ron=.001 roff=1e9 vt=.5 vh=.01)
+S14 raw out gate 0 closed
+.model closed sw(ron=30m roff=1e9 vt=.5 vh=.01)
+Resr out c 15m
+Cout c 0 157.5u
+Rload out 0 330
+Iload out 0 pwl(0 0 0.45m 0 0.451m .855 0.84m .855 0.841m 0)
+.options method=gear reltol=.002 itl4=300
+.save v(out) v(raw) v(vin) i(L1) i(Vsrc)
+.tran 10n 1m 0 10n
+.control
+set wr_singlescale
+set wr_vecnames
+run
+meas tran vmax max v(out)
+meas tran tstart when v(raw)=3.15 rise=1
+meas tran vend find v(out) at=0.99m
+meas tran startmax max v(raw) from=0 to=335u
+meas tran isrcmin min i(Vsrc) from=0 to=335u
+meas tran ilmax max i(L1) from=0 to=335u
+meas tran stable find v(out) at=0.449m
+meas tran stepmin min v(out) from=0.45m to=0.65m
+meas tran swapmin min v(out) from=0.65m to=0.84m
+meas tran swapmax max v(out) from=0.65m to=0.84m
+meas tran release max v(out) from=0.84m to=1m
+wrdata stage_min.dat v(out) v(raw) v(vin) i(L1) i(Vsrc)
+quit
+.endc
+.end

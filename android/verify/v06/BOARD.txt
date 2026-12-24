@@ -1,0 +1,14 @@
+test_clock_invalid_boot_jump_and_backwards_do_not_replay (test_board_timer.Tests.test_clock_invalid_boot_jump_and_backwards_do_not_replay) ... ok
+test_disabled_and_off_only (test_board_timer.Tests.test_disabled_and_off_only) ... ok
+test_friday_start_saturday_off_even_when_unselected (test_board_timer.Tests.test_friday_start_saturday_off_even_when_unselected) ... ok
+test_hold_survives_schedule_update_and_restart_then_explicit_resume (test_board_timer.Tests.test_hold_survives_schedule_update_and_restart_then_explicit_resume) ... ok
+test_once_across_year_never_repeats (test_board_timer.Tests.test_once_across_year_never_repeats) ... ok
+test_same_minute_rejected_atomically (test_board_timer.Tests.test_same_minute_rejected_atomically) ... ok
+test_storage_failure_before_returning_action (test_board_timer.Tests.test_storage_failure_before_returning_action) ... ok
+test_update_cannot_trigger_current_minute_and_revision_is_idempotent (test_board_timer.Tests.test_update_cannot_trigger_current_minute_and_revision_is_idempotent) ... ok
+test_validation (test_board_timer.Tests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK

@@ -1,0 +1,58 @@
+HTML SHA-256: 5160ecc3160863565ff2968bc0bfd5f8acd459fc007143fb2131507550be8cea
+PASS 移除标题栏，中央电源和明确离线默认状态
+PASS 模式顺序及五项模式
+PASS 四档风速
+PASS 只提供上下风向、上下扫风及三项附加功能
+PASS cool 不允许开启辅热
+PASS dry 不允许开启辅热
+PASS auto 不允许开启辅热
+PASS fan 不允许开启辅热
+PASS 送风不调整温度
+PASS 固定上下档位与自动扫风互斥
+PASS 开启上下扫风清除固定档位
+PASS 改草稿不发命令，也不造记录
+PASS 打开配置不发送
+PASS 离线确认只写模拟记录
+PASS 启用服务器不发送，不宣称设备在线
+PASS 按确认产生唯一 ID 和完整动作目标，没有左右字段
+PASS submitting 有独立状态文案
+PASS 提交中禁止再次发送
+PASS 忽略其他命令状态
+PASS queued 有独立状态文案
+PASS 服务器受理后暂停本机自动，但不写模拟历史
+PASS 待处理时改草稿也不重复提交或篡改已确认目标
+PASS dispatched 有独立状态文案
+PASS 忽略已交给 R6 后迟到的排队状态
+PASS emitted 有独立状态文案
+PASS 终态不因迟到或重复回调倒退
+PASS 查询去重且只查询原命令 ID，不重发
+PASS 切换非制热清除辅热后发新 ID
+PASS 上一条命令迟到回调不影响新命令
+PASS failed 有独立状态文案
+PASS 关机不携带附加命令
+PASS expired 有独立状态文案
+PASS unknown 有独立状态文案
+PASS 超时不自动重发
+PASS 结果未知时建立新命令需再次确认
+PASS 可取消重发，随后仅查询
+PASS 再次确认创建新命令，不复用原 ID
+PASS 重开页面将不确定发射标为未知且不补发
+PASS 重开时无凭据不会自动连接
+PASS 重开可查询旧 ID，不提交重放
+PASS emitted 有独立状态文案
+PASS 服务器模式不推送本机规则
+PASS 服务器模式到点不补发本机定时
+PASS 明确切回离线后只记录模拟
+PASS 320×568 remote 不水平越界，按钮有文本或名称
+PASS 320×568 timer 不水平越界，按钮有文本或名称
+PASS 320×568 auto 不水平越界，按钮有文本或名称
+PASS 390×844 remote 不水平越界，按钮有文本或名称
+PASS 390×844 timer 不水平越界，按钮有文本或名称
+PASS 390×844 auto 不水平越界，按钮有文本或名称
+PASS 844×390 remote 不水平越界，按钮有文本或名称
+PASS 844×390 timer 不水平越界，按钮有文本或名称
+PASS 844×390 auto 不水平越界，按钮有文本或名称
+PASS 无真实网络请求
+PASS 无页面异常或控制台错误
+PASS: 55 browser checks, inert native bridge. No Android/R6/AC hardware results.
+Unexpected requests: [] Console/JS errors: []

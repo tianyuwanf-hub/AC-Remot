@@ -1,0 +1,18 @@
+test_round_trip (test_plan_sync.PlanSync.test_round_trip) ... ok
+test_scoping (test_plan_sync.PlanSync.test_scoping) ... ok
+test_validation (test_plan_sync.PlanSync.test_validation) ... ok
+test_ack_requires_correct_claim_and_failed_not_emitted (test_relay.RelayTests.test_ack_requires_correct_claim_and_failed_not_emitted) ... ok
+test_binding_and_role_separation (test_relay.RelayTests.test_binding_and_role_separation) ... ok
+test_dispatched_survives_restart_without_reissue (test_relay.RelayTests.test_dispatched_survives_restart_without_reissue) ... ok
+test_fails_closed_without_philips_profile (test_relay.RelayTests.test_fails_closed_without_philips_profile) ... ok
+test_idempotent_retries_and_pending_conflict (test_relay.RelayTests.test_idempotent_retries_and_pending_conflict) ... ok
+test_lost_poll_response_becomes_unknown_not_requeued (test_relay.RelayTests.test_lost_poll_response_becomes_unknown_not_requeued) ... ok
+test_observes_without_leaking_claim (test_relay.RelayTests.test_observes_without_leaking_claim) ... ok
+test_poll_is_atomic_under_concurrency (test_relay.RelayTests.test_poll_is_atomic_under_concurrency) ... ok
+test_unclaimed_expiration_never_delivers (test_relay.RelayTests.test_unclaimed_expiration_never_delivers) ... ok
+test_validates_typed_intents_and_conflicts (test_relay.RelayTests.test_validates_typed_intents_and_conflicts) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.183s
+
+OK

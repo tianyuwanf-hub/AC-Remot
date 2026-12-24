@@ -1,0 +1,29 @@
+R6 bat_edge: input sag, IR overlap, hysteretic shutdown
+
+Vbat bat 0 pwl(0 3.85 100u 3.85 250u 3.25)
+Rpath bat sys 0.2
+Csys sys 0 60u
+R30 sys sense 499k
+R31 sense 0 316k
+R32 en sense 2.87meg
+Bcmp cmd 0 v=v(sys)*(1+tanh(3000*(v(sense)-1.242)))/2
+Rdelay cmd en 1k
+Cdelay en 0 5n
+Vload req 0 pwl(0 0.25 500u 0.25 501u 0.770 2500u 0.770 2501u 0.25)
+Vir ir 0 pulse(0 0.095 501u 20n 20n 8.75u 26.315789u 76)
+Bpower sys 0 i=3.55*(v(req)+v(ir))/0.80/max(v(sys),1.5)*(1+tanh(12*(v(en)-1.2)))/2
+Bamp amps 0 v=-i(Vbat)
+
+.options method=gear reltol=1e-5
+.tran 100n 3m 0 100n
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata bat_edge.dat v(sys) v(en) v(amps) v(ir)
+meas tran minsys_v min v(sys) from=0.5m to=3m
+meas tran maxpack_a max v(amps) from=0.5m to=3m
+meas tran final_en_v find v(en) at=2.95m
+quit
+.endc
+.end

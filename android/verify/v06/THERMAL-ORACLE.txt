@@ -1,0 +1,1 @@
+PASS: 14 named validation cases plus 7 dispatch/boundary checks, 14742 threshold/setpoint combinations, 1052 accepted, zero unsafe accepted or order disagreement.

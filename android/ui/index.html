@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-input="keys">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>R6 空调遥控</title>
+<style>
+<!-- include theme.css -->
+</style>
+</head>
+<body data-mode="heat" data-page="remote">
+<!-- include sky.svg -->
+<main>
+<h1 class="srOnly">R6 飞利浦空调遥控</h1>
+<div id="storage" role="alert" hidden>无法写入本机，退出后修改可能丢失。</div>
+<div id="hold" class="between notice" hidden><div>手动控制中，定时和调温已暂停</div><button id="resume">恢复自动</button></div>
+<div id="oldWarnings" class="notice" hidden>
+ <span data-icon="alert"></span><button id="checkTime">指令时间冲突 <span data-icon="right"></span></button>
+ <button id="checkHeat">指令温度冲突 <span data-icon="right"></span></button>
+</div>
+<section id="remote" aria-label="遥控器">
+ <div id="hero">
+  <!-- include room.svg -->
+  <div class="instrument">
+   <div class="gauge" id="dial" role="slider" tabindex="0" aria-label="设定温度" aria-valuemin="16" aria-valuemax="30" aria-valuenow="24" aria-valuetext="24 摄氏度">
+    <svg viewBox="0 -5 300 204" aria-hidden="true">
+     <defs>
+      <radialGradient id="dialTone" cx=".26" cy=".09" r=".91">
+       <stop stop-color="var(--dialTop)"/><stop offset="1" stop-color="var(--dialEdge)"/>
+      </radialGradient>
+      <linearGradient id="arcColor" x1="0" y1=".8" x2=".9" y2=".1">
+       <stop stop-color="var(--arcStart)"/><stop offset=".95" stop-color="var(--arcEnd)"/>
+      </linearGradient>
+      <linearGradient id="polish" x1=".1" y1="0" x2=".74" y2=".94">
+       <stop stop-color="#fff" stop-opacity=".11"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/>
+       <stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/>
+      </linearGradient>
+     </defs>
+     <circle cx="150" cy="125.5" r="137" fill="url(#dialTone)" stroke="#fffffff0" stroke-width="2"/>
+     <circle cx="150" cy="125.5" r="133.5" fill="url(#polish)" stroke="#ffffff27" stroke-width="1"/>
+     <path id="shine" d="M34.38 192.25 A133.5 133.5 0 1 1 265.62 192.25" pathLength="100" stroke="#fff" stroke-linecap="round" stroke-width="2" fill="none" stroke-dasharray="14 100" opacity="0"/>
+     <path id="track" d="M43.48 187 A123 123 0 1 1 256.52 187" fill="none" stroke-linecap="round" stroke-width="10"/>
+     <path id="progress" d="M43.48 187 A123 123 0 1 1 256.52 187" stroke="url(#arcColor)" stroke-linecap="round" stroke-width="10" fill="none"/>
+     <g id="ticks" stroke-linecap="round"></g>
+     <circle id="knob" cx="43.48" cy="187" r="10" fill="#fff" stroke-width="4"/>
+    </svg>
+   </div>
+   <!-- A real button, not a child of the slider. Only the outer track handles temperature. -->
+   <button type="button" id="power" aria-label="电源" aria-describedby="draftLabel">
+    <span class="reading" aria-hidden="true">
+     <span id="modeRead"></span>
+     <span class="temp"><span id="temp"></span><span id="degree">°C</span></span>
+     <span id="scale"><span data-icon="power"></span>关机</span>
+    </span>
+    <span class="wake" aria-hidden="true"><span class="wakeIcon" data-icon="power"></span>点按开机</span>
+   </button>
+   <span id="draftLabel">待发送设置</span>
+  </div>
+  <div class="adjust">
+   <button id="minus" aria-label="降低一度" data-icon="minus"></button><span id="limits">滑动调温 · 16–30°C</span><button id="plus" aria-label="升高一度" data-icon="plus"></button>
+  </div>
+ </div>
+ <div class="controls">
+  <h2 class="srOnly">模式</h2>
+  <div class="options" id="modes" role="group" aria-label="模式"></div>
+  <div class="row fanRow"><h3><span data-icon="speed"></span>风速</h3><div class="segment" id="fans" role="group" aria-label="风速"></div></div>
+ </div>
+ <div id="additional" role="group" aria-label="独立功能"></div>
+ <div id="sendArea"><button id="send" class="primary"></button><p id="last" role="status" aria-live="polite"></p></div>
+ <div class="relayCard">
+  <div class="between"><h3><span data-icon="link"></span>控制链路</h3><button class="text" id="relayConfig">设置服务器 <span data-icon="right"></span></button></div>
+  <ol class="route" aria-label="手机 App 到空调的数据链路"><li>手机 App</li><li>服务器</li><li>Wi-Fi R6</li><li>红外</li><li>空调</li></ol>
+  <div class="between relayMeta">
+   <span class="tag" id="relayTag">离线演示 · 未连接设备</span>
+   <button id="history" class="text" aria-label="查看本机模拟记录"><span data-icon="history"></span>模拟记录</button>
+  </div>
+  <p id="relayHint">当前仅在本机模拟。</p>
+  <button class="text" id="relayQuery" hidden>查询上次命令</button>
+ </div>
+</section>
+<section id="timer" hidden>
+ <div class="between pageTitle"><h2>定时计划</h2><button class="add" id="addTimer"><span data-icon="plus"></span>添加计划</button></div>
+ <div class="summary timerSummary">
+  <svg class="landscape" viewBox="0 0 360 172" preserveAspectRatio="none" aria-hidden="true"><use href="#daybreak"/></svg>
+  <div class="summaryText">
+   <p>下次定时 <span id="nextDay"></span></p>
+   <h3 id="timerNext" role="status">暂无可执行计划</h3><p id="timerNextNote"></p>
+  </div>
+  <div class="graph" aria-label="今日时间轴，北京时间">
+   <div class="track"><div id="timeBars"></div><i id="clockNeedle"></i></div>
+   <div class="labels"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+  </div>
+ </div>
+ <button class="warning" id="timerWarning" hidden><span data-icon="alert"></span><span class="grow"><strong>指令时间冲突</strong><small id="timerProblem"></small></span><span data-icon="right"></span></button>
+ <div class="between sectionTitle"><h3>我的计划</h3><span>北京时间</span></div>
+ <div class="card entries" id="timers"></div>
+ <div class="card syncPanel">
+  <div class="between"><h3><span data-icon="sync"></span>计划同步</h3><button class="text" id="timerSync" disabled>同步计划</button></div>
+  <p id="timerSyncStatus" role="status">本机草稿 · 未同步</p>
+  <p>同步会替换整份定时，以控制板确认保存为准。离线演示只在手机前台模拟。</p>
+ </div>
+ <p class="footnote">一条计划可设开机和关机。启用的时段不能重叠，单独开关也不能插入时段或与其他动作同分钟。错过的动作不会补发。</p>
+</section>
+<section id="auto" hidden>
+ <div class="between pageTitle"><h2>自动调温</h2><button id="addRule" class="add"><span data-icon="plus"></span>添加规则</button></div>
+ <div id="rangeGraph" class="summary">
+  <svg class="landscape" viewBox="0 0 360 172" preserveAspectRatio="none" aria-hidden="true"><use href="#grove"/></svg>
+  <div class="summaryText"><p>温控区间 · 仅本机</p><h3 id="rangeLabel">设置温控区间</h3><p id="rangeDesc"></p></div>
+  <div class="graph" aria-label="温控阈值分布">
+   <div class="track"><b id="belowBar"></b><b id="aboveBar"></b><div id="marks"></div></div>
+   <div class="labels"><span id="rangeMin">16°</span><span>室温刻度</span><span id="rangeMax">30°</span></div>
+  </div>
+ </div>
+ <button class="warning" id="ruleWarning" hidden><span data-icon="alert"></span><span class="grow"><strong>指令温度冲突</strong><small id="ruleProblem"></small></span><span data-icon="right"></span></button>
+ <div class="card master"><div class="between"><div><h3>启用温控规则</h3><p id="autoStatus"></p></div><button id="automation" class="toggle" role="switch" aria-label="启用温控规则"></button></div></div>
+ <div class="between sectionTitle"><h3>我的规则</h3><span>同时检查阈值和目标</span></div>
+ <div id="rules" class="card entries"></div>
+ <div class="card trial">
+  <div class="between"><h3><span data-icon="thermo"></span>室温试算</h3><span>不读取传感器</span></div>
+  <label for="sample" class="srOnly">模拟室温（°C）</label>
+  <div class="row"><div class="sampleBox"><input id="sample" type="number" min="0" max="50" step="0.1" inputmode="decimal" value="29"><span>°C</span></div><button id="simulate" class="secondary">运行模拟</button></div>
+  <p id="result" aria-live="polite">每侧回差 0.5°C；仅当温差至少 0.1°C 且方向正确时才试算。两次动作至少间隔 5 分钟。</p>
+ </div>
+ <p class="footnote">规则不上传。手动确认后，需点「恢复自动」才能继续。</p>
+</section>
+</main>
+<nav aria-label="主要功能"><button id="nav-remote"><span data-icon="remote"></span>遥控</button><button id="nav-timer"><span data-icon="clock"></span>定时</button><button id="nav-auto"><span data-icon="tune"></span>自动</button></nav>
+<div id="shade" hidden><section role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"><div class="between sheetHead"><h2 id="sheetTitle"></h2><button id="close" class="round" aria-label="关闭" data-icon="close"></button></div><div id="editor"></div></section></div>
+<div id="conflictModal" hidden>
+ <section id="conflictDialog" role="alertdialog" aria-modal="true" aria-labelledby="conflictTitle" aria-describedby="conflictBody conflictReason">
+  <div class="alertIcon" data-icon="alert"></div><h2 id="conflictTitle"></h2>
+  <div id="conflictBody"></div><p id="conflictReason"></p><button id="conflictOK" class="primary">知道了</button>
+ </section>
+</div>
+<div role="status" id="toast" hidden></div>
+<script>
+<!-- include conflicts.js -->
+<!-- include app.js -->
+</script>
+</body>
+</html>

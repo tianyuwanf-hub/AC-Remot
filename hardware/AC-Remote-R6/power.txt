@@ -1,0 +1,64 @@
+Static topology matches R6: PS enabled, TFT and RX always fed, CHG LED from V3V3, R26 populated.
+IR mA nominal/max 50.0 91.94509194509195
+U4 input need W 3.8384374999999995
+IN min/typ/max A, approx +0.1 ohm low-side allowance for min 1.1489258991069273 1.224390243902439 1.3008130081300813
+IN min/typ/max A, approx +0.1 ohm low-side allowance for min 2.19013416915049 2.3350097129289877 2.4807540110799335
+DPM V 4.40674005994006 4.488 4.569492292292292
+timer corner R,Ah,tail,term,slow_h,margin_h 487.0 5 0.1 0.1 6.316937690976521 -0.9169376909765203
+timer corner R,Ah,tail,term,slow_h,margin_h 487.0 5.25 0.15 0.08 7.240838832771191 -1.8408388327711904
+timer corner R,Ah,tail,term,slow_h,margin_h 487.0 5.25 0.2 0.08 7.741623999250476 -2.3416239992504755
+R25, CC min/typ/max A 487.0 0.9148758818386972 1.0061601642710472 1.1200298674631324
+CC only 5Ah/typ, 90% CC + exp tail hours at hi/typ/lo 4.969387755102042 5.159874846589732 5.743830998059072 6.316937690976521
+budget R/A/V/W/Iin/margins/duty 487.0 1.0062 4.75 0.05 1.0549 1.1352 0.094 4.7287
+budget R/A/V/W/Iin/margins/duty 487.0 1.0062 4.75 0.94 1.2678 0.9223 -0.1189 4.7762
+budget R/A/V/W/Iin/margins/duty 487.0 1.0062 4.75 3.8384 1.9612 0.2289 -0.8123 4.9311
+3V transition conservative thermal example: I, W, deltaK 1.0061601642710472 2.048208623063282 66.771601111863
+3V transition conservative thermal example: I, W, deltaK 1.1200298674631324 2.212284513571878 72.12047514244323
+timer corner R,Ah,tail,term,slow_h,margin_h 365.0 5 0.1 0.1 4.711022563873507 0.6889774361264935
+timer corner R,Ah,tail,term,slow_h,margin_h 365.0 5.25 0.15 0.08 5.400046160227888 -4.616022788805907e-05
+timer corner R,Ah,tail,term,slow_h,margin_h 365.0 5.25 0.2 0.08 5.7735198803038505 -0.3735198803038502
+R25, CC min/typ/max A 365.0 1.226742997342057 1.3424657534246576 1.486886487230674
+CC only 5Ah/typ, 90% CC + exp tail hours at hi/typ/lo 3.7244897959183674 3.8867889312223385 4.3049246700032056 4.711022563873507
+budget R/A/V/W/Iin/margins/duty 365.0 1.3425 4.75 0.05 1.406 0.7841 -0.2571 4.8308
+budget R/A/V/W/Iin/margins/duty 365.0 1.3425 4.75 0.94 1.619 0.5712 -0.47 4.8782
+budget R/A/V/W/Iin/margins/duty 365.0 1.3425 4.75 3.8384 2.3124 -0.1222 -1.1634 5.0325
+3V transition conservative thermal example: I, W, deltaK 1.3424657534246576 2.5327944037982575 82.56909756382319
+3V transition conservative thermal example: I, W, deltaK 1.486886487230674 2.7408915520551083 89.35306459699653
+timer corner R,Ah,tail,term,slow_h,margin_h 330.0 5 0.1 0.1 4.280471125302365 1.119528874697635
+timer corner R,Ah,tail,term,slow_h,margin_h 330.0 5.25 0.15 0.08 4.906523233705324 0.49347676629467596
+timer corner R,Ah,tail,term,slow_h,margin_h 330.0 5.25 0.2 0.08 5.245864311607098 0.15413568839290193
+R25, CC min/typ/max A 330.0 1.3501350135013501 1.4848484848484849 1.6528925619834711
+CC only 5Ah/typ, 90% CC + exp tail hours at hi/typ/lo 3.36734693877551 3.4964244340341097 3.892123674249473 4.280471125302365
+budget R/A/V/W/Iin/margins/duty 330.0 1.4848 4.75 0.05 1.5558 0.6343 -0.4069 4.8741
+budget R/A/V/W/Iin/margins/duty 330.0 1.4848 4.75 0.94 1.7688 0.4214 -0.6198 4.9215
+budget R/A/V/W/Iin/margins/duty 330.0 1.4848 4.75 3.8384 2.4622 -0.272 -1.3132 5.0755
+3V transition conservative thermal example: I, W, deltaK 1.4848484848484849 2.7379549758953177 89.25733221418736
+3V transition conservative thermal example: I, W, deltaK 1.6528925619834711 2.980091214312548 97.15097358658907
+Counterexample, reduced bulk: step 0 to .865A / 10us / 120uF + 20mOhm 0.08938333333333333
+rise/fall ideal (3.4192030476778545, 2.912767214851719)
+screen only UVLO corners [(3.2811677039010925, 3.52003899727143), (2.8250977427162716, 3.0279121995984806)]
+New I2C tr at 150pF 2.8240509000000003e-07 s; worst I 0.001652892561983471
+Target rail excursion V 0.06789563492063491
+3V3 supervision threshold min/max/release_max 3.0184 3.1416 3.1887239999999997
+Inductor energy at 6/6.5A microjoules 27.0 46.475
+U9 SW load max and L2 ripple 2.6158386931130266 0.5787037037037036
+U4 2.50V average / ripple screening 1.5353749999999997 0.320102432778489
+D4 cooling and R19 DC short W 0.022500000000000003 0.3356643356643357
+ADC V max at 4.24V 2.12212 tau s 0.00235 divider uA 44.680851063829785
+自动浅睡 DTIM3 + 屏休眠 2.088 2.973 71.358 29.78 59.559
+自动浅睡 DTIM1 + 屏休眠 2.906 3.789 90.941 23.367 46.734
+自动浅睡 DTIM3 + 只灭背光 7.023 7.892 189.402 11.22 22.439
+调制解调器睡眠和降频 DTIM3 12.689 13.538 324.908 6.54 13.081
+调制解调器睡眠 DTIM3 23.332 24.144 579.458 3.667 7.334
+常亮 + 主控浅睡 DTIM3 (85% 待机效率) 186.194 186.44 4474.557 0.475 0.95
+常亮 + 主控持续 80 mA (90% 效率) 257.089 257.089 6170.148 0.344 0.689
+每天操作 30 次各 60 秒 2.088 7.401 177.618 11.964 23.928
+残余屏耗 1 mA 2.822 3.705 88.932 23.895 47.789
+应用额外 3 mA 4.712 5.589 134.134 15.842 31.685
+零次操作 2.088 2.088 50.103 42.413 84.826
+Continuous 80 mA + 0.57 W only, R=0 and 90% efficiency, mA, hours at 2500 and 5000 mAh 250.45045045045043 8.484712230215829 16.969424460431657
+Thevenin test Voc/R/CuF/minV/maxA 3.7 0.34 60 3.3311 1.0849
+Thevenin test Voc/R/CuF/minV/maxA 3.5 0.34 60 3.1043 1.1638
+Thevenin test Voc/R/CuF/minV/maxA 3.25 0.2 60 3.0068 1.2159
+Thevenin test Voc/R/CuF/minV/maxA 3.2 0.34 60 2.7543 1.311
+Thevenin test Voc/R/CuF/minV/maxA 3.2 0.5 60 2.4752 1.4495
