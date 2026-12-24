@@ -1,0 +1,1 @@
+PASS: 45288 deterministic predicate checks; all 16–30 °C setpoints, 0–50 °C tenths, latch, disabled, direction, OFF and trajectory boundaries.

@@ -1,0 +1,8 @@
+AC-Remote-R6.kicad_sch 70 wires; 9 two-pin symbols: no overlapping wire segments.
+Charge.kicad_sch 75 wires; 13 two-pin symbols: no overlapping wire segments.
+Controller.kicad_sch 67 wires; 15 two-pin symbols: no overlapping wire segments.
+Display.kicad_sch 52 wires; 7 two-pin symbols: no overlapping wire segments.
+Infrared.kicad_sch 30 wires; 8 two-pin symbols: no overlapping wire segments.
+Limits.kicad_sch 48 wires; 12 two-pin symbols: no overlapping wire segments.
+Power.kicad_sch 140 wires; 21 two-pin symbols: no overlapping wire segments.
+Sense.kicad_sch 56 wires; 9 two-pin symbols: no overlapping wire segments.

@@ -1,0 +1,1 @@
+PASS: a paired plan stays local until sync; revision sent then explicitly acknowledged by simulated controller; no immediate IR command enqueued

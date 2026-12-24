@@ -1,0 +1,550 @@
+
+Note: Compatibility modes selected: ps a
+
+
+Circuit: ti slim141a tps63021 typical lc r6 test bench
+
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+src                                        4.1
+vin                                        4.1
+vina                                       4.1
+en                                           0
+pg                                    0.157692
+raw                                          0
+xu.fb_my                                     0
+xu.n6067255                                  0
+xu.e_abm5_int1                               0
+xu.enlogic                        -6.66362e-95
+xu.vin_buf                                 4.1
+xu.e_gain1_int1                            4.1
+xu.x_u1_u38.qint                             0
+xu.x_u1_u38.gq_int1                         -5
+xu.u1_n175129                                1
+xu.clk                                       0
+xu.x_u1_u38.my5                              1
+xu.x_u1_u38.myvss                            0
+xu.x_u1_u38.qqq                              0
+xu.x_u1_u38.x3.yint                          0
+xu.x_u1_u38.x3.e_abmgate_int1                0
+xu.x_u1_u38.qqqd1                            0
+xu.boostdrv                                  0
+xu.x_u1_u38.qbr                              1
+xu.x_u1_u38.eqb_int1                         1
+xu.u1_n176948                           0.9999
+xu.x_u1_u42.yint                             0
+xu.x_u1_u42.e_abmgate_int1                   0
+xu.u1_n185976                                0
+xu.u1_n186143                                0
+xu.x_u1_u36.yint                             1
+xu.x_u1_u36.e_abmgate_int1                   1
+xu.u1_n171118                                1
+xu.u1_n174794                                1
+xu.x_u1_u33.yint                             0
+xu.x_u1_u33.e_abm_int1                       0
+xu.buckramp                          3.444e-06
+xu.vca                                 1.09333
+xu.u1_n176597                           0.9999
+xu.x_u1_u40.yint                             1
+xu.x_u1_u40.e_abmgate_int1                   1
+xu.psoff_n                                   0
+xu.u1_n170632                                1
+xu.x_u1_u41.yint                             0
+xu.x_u1_u41.e_abmgate_int1                   0
+xu.u1_n185413                                0
+xu.buckdrv                                   0
+xu.u1_n184433                                0
+xu.x_u1_u34.yint                             0
+xu.x_u1_u34.e_abm_int1                       0
+xu.boostramp                           1.39667
+xu.x_u1_u37.qint                             0
+xu.x_u1_u37.gq_int1                         -5
+xu.x_u1_u37.my5                              1
+xu.x_u1_u37.myvss                            0
+xu.x_u1_u37.qqq                              0
+xu.x_u1_u37.x3.yint                          0
+xu.x_u1_u37.x3.e_abmgate_int1                0
+xu.x_u1_u37.qqqd1                            0
+xu.x_u1_u37.qbr                              1
+xu.x_u1_u37.eqb_int1                         1
+xu.x_u1_u35.yint                             1
+xu.x_u1_u35.e_abmgate_int1                   1
+xu.x_u1_u39.yint                             1
+xu.x_u1_u39.e_abmgate_int1                   1
+xu.fault                                     1
+xu.x_u2_u31.reset2                           1
+xu.x_u2_u31.meas                             0
+xu.x_u2_u31.ch                               0
+xu.x_u2_u31.e_abm1_int1                      0
+xu.u2_n16667136                              0
+xu.u2_n16667346                              0
+xu.x_u2_u31.reset                            1
+xu.x_u2_u31.e_abm3_int1                      0
+xu.x_u2_u31.e_abm2_int1                      1
+xu.u2_n126109                        5.001e-15
+xu.u2_n16588429                        1.36667
+xu.u2_n128582                       -5.001e-15
+xu.v3                                  1.36667
+xu.u2_n16663404                              5
+xu.u2_n124395                        3.444e-06
+xu.u2_n16667168                              1
+xu.u2_n16667046                       2.53e-06
+xu.e_u2_gain2_int1                  -5.001e-15
+xu.x_u2_u29.yint                             0
+xu.x_u2_u29.e_abmgate_int1                   0
+xu.u2_n16666872                              0
+xu.u2_n16667112                              5
+xu.ps                                        0
+xu.u2_rampdis                                1
+xu.x_u2_u10.eout_int1                        0
+xu.x_u2_u21.yint                             1
+xu.x_u2_u21.e_abmgate_int1                   1
+xu.u2_n16666990                              0
+xu.ps_synclogic                              0
+xu.e_u2_gain1_int1                   3.444e-06
+xu.u2_n126085                                5
+xu.x_u2_u26.yint                             1
+xu.x_u2_u26.e_abmgate_int1                   1
+xu.x_u2_u27.yint                             0
+xu.x_u2_u27.e_abmgate_int1                   0
+xu.u4_n137240                              0.5
+xu.u4_n138646                          1.09333
+xu.u4_fb2                                    0
+xu.e_u4_gain1_int1                           0
+xu.u4_n165156330                           0.5
+xu.vva                                 0.55625
+xu.u4_n165153511                       0.55625
+xu.e_u4_abm1_int1                      0.55625
+xu.u4_n16542445                        0.55625
+xu.u4_vva_prog                         0.55625
+xu.u4_vva_act                              0.5
+xu.isen                                      0
+xu.u4_n16544672                        1.09333
+xu.e_u4_gain2_int1                     1.09333
+xu.v2                                  1.09333
+xu.g_u4_abm3i1_int1                          0
+xu.vref                                    0.5
+xu.ilimit                                 0.59
+xu.u4_n134364                          0.55625
+xu.iavg                                0.05625
+xu.v4                                  0.06847
+xu.n16629194                                 0
+xu.e_abm6_int1                               0
+xu.u5_n6157516                            16.6
+xu.u5_n16703225                      -3.75e-09
+xu.u5_n6144664                   -3.97165e-129
+xu.u5_n167473441                           0.4
+xu.e_u5_abm13_int1                         0.4
+xu.u5_n6157480                             0.4
+xu.x_u5_u39.yint                             1
+xu.x_u5_u39.e_abm_int1                       1
+xu.u5_n6105639                             0.5
+xu.u5_n6097544                               1
+xu.u5_n6144180                    3.97562e-138
+xu.u5_n16754558                        2.5e-09
+xu.u5_n16754622                            1.1
+xu.u5_n16705913                            1.9
+xu.u5_n6165616                               0
+xu.e_u5_gain1_int1                           0
+xu.u5_n16699386                           -1.5
+xu.u5_n6166485                             4.1
+xu.e_u5_gain2_int1                         4.1
+xu.x_u5_u29.yint                             1
+xu.x_u5_u29.e_abm_int1                       1
+xu.u5_n6059017                             1.5
+xu.u5_n6062862                               1
+xu.x_u5_u47.yint                             0
+xu.x_u5_u47.e_abmgate_int1                   0
+xu.u5_n6063555                               1
+xu.u5_n16727053                   -1.84849e-80
+xu.u5_fault_bar                              0
+xu.u5_voutlimit                            0.4
+xu.u5_delayenable                            0
+xu.x_u5_u43.yint                             1
+xu.x_u5_u43.e_abm_int1                       1
+xu.u5_n6126241                            0.58
+xu.u5_n6123789                               1
+xu.x_u5_u31.yint                             1
+xu.x_u5_u31.e_abmgate_int1                   1
+xu.u5_n6063005                               1
+xu.u5_n6157610                             0.4
+xu.e_u5_abm5_int1                          0.4
+xu.u5_n16697981                           -1.9
+xu.u5_n16714820                            0.4
+xu.e_u5_abm17_int1                         0.4
+xu.u5_n16707701                            1.9
+xu.u5_finalvout                            0.4
+xu.x_u5_u37.yint                             0
+xu.x_u5_u37.e_abm_int1                       0
+xu.u5_n6096022                            0.51
+xu.u5_n6101882                               0
+xu.x_u5_u30.yint                             1
+xu.x_u5_u30.e_abm_int1                       1
+xu.x_u5_u38.qint                             0
+xu.x_u5_u38.gq_int1                          5
+xu.x_u5_u38.my5                              1
+xu.x_u5_u38.myvss                            0
+xu.x_u5_u38.qqq                              0
+xu.x_u5_u38.x3.yint                          0
+xu.x_u5_u38.x3.e_abmgate_int1                0
+xu.x_u5_u38.qqqd1                            0
+xu.u5_n6104039                               0
+xu.x_u5_u38.qbr                              1
+xu.x_u5_u38.eqb_int1                         1
+xu.u5_n6100335                          0.9999
+xu.e_u5_abm3_int1                      1.09333
+xu.u5_n6157414                             0.4
+xu.u5_n6157424                             0.4
+xu.x_u5_u51.yint                             0
+xu.x_u5_u51.e_abmgate_int1                   0
+xu.u5_n16692251                              0
+xu.u5_n16691319                              0
+xu.u5_n166917621                             0
+xu.e_u5_abm16_int1                           0
+xu.u5_n167226131                             4
+xu.e_u5_abm14_int1                           4
+xu.e_u5_abm8_int1                         0.59
+xu.u5_n6162282                             0.4
+xu.u5_n16708681                            1.9
+xu.e_u5_abm4_int1                      0.06847
+xu.u5_vinlimit                               4
+xu.u5_n16697749                           -1.5
+xu.e_u5_sum1_int1                         -1.5
+xu.u5_n61617881                            0.4
+xu.e_u5_abm10_int1                         0.4
+xu.x_u5_u52.yint                             0
+xu.x_u5_u52.e_abmgate_int1                   0
+xu.x_u5_u50.yint                             0
+xu.x_u5_u50.e_abmgate_int1                   0
+xu.u5_n16754764                        2.5e-09
+xu.e_u5_abm15_int1                     2.5e-09
+xu.x_u5_u48.yint                             1
+xu.x_u5_u48.e_abmgate_int1                   1
+xu.u5_n6157234                            16.6
+xu.e_u5_abm6_int1                         16.6
+xu.x_u5_u49.yint                             0
+xu.x_u5_u49.e_abmgate_int1                   0
+xu.u5_n6123654                               0
+xu.u5_n6123425                             0.1
+xu.u5_gainfactor                       2.5e-09
+xu.e_u5_abm12_int1                        0.58
+xu.e_u5_abm9_int1                          0.4
+xu.u5_n16703504                      -3.75e-09
+xu.x_u5_u44.yint                             0
+xu.x_u5_u44.e_abm_int1                       0
+xu.e_u5_mult2_int1                   -3.75e-09
+xu.e_u5_sum2_int1                          1.9
+xu.e_u5_abm2_int1                      1.36667
+xu.x_u3_u38.yint1                            1
+xu.x_u3_u38.e_abmgate1_int1                  1
+xu.u3_n16710240                              1
+xu.x_u3_u38.yint2                            1
+xu.x_u3_u38.yint3                            1
+xu.x_u3_u38.e_abmgate2_int1                  1
+xu.u3_n16710232                              1
+xu.u3_buckdrv_pre                            0
+xu.u3_n149923                              4.1
+l1                                    0.057102
+xu.u3_n16715337                  -7.31414e-191
+xu.u3_n176320                                0
+l2                                    0.057102
+xu.x_u3_u31.yint                             1
+xu.x_u3_u31.e_abmgate_int1                   1
+xu.u3_n16705153                              1
+xu.u3_n16705010                              1
+xu.u3_n16705859                              1
+xu.u3_n148451                       4.0429e-06
+xu.x_u3_u40.yint                             0
+xu.x_u3_u40.e_abmgate_int1                   0
+xu.u3_n162195                                0
+xu.u3_n167831                                0
+xu.u3_n148856                       4.0429e-06
+xu.x_u3_u25.yint                             1
+xu.x_u3_u25.e_abmgate_int1                   1
+xu.u3_n166627                                0
+xu.x_u3_u35.yint                             0
+xu.x_u3_u35.e_abmgate_int1                   0
+xu.u3_n16709141                              0
+xu.u3_n16713177                  -2.24846e-205
+xu.x_u3_u36.yint1                            0
+xu.x_u3_u36.e_abmgate1_int1                  0
+xu.x_u3_u36.yint2                            0
+xu.x_u3_u36.yint3                            0
+xu.x_u3_u36.e_abmgate2_int1                  0
+xu.u3_n1571031                               0
+xu.u3_n178130                                0
+xu.x_u3_u39.yint1                            0
+xu.x_u3_u39.e_abmgate1_int1                  0
+xu.x_u3_u39.yint2                            0
+xu.x_u3_u39.yint3                            0
+xu.x_u3_u39.e_abmgate2_int1                  0
+xu.x_u3_u33.yint                             0
+xu.x_u3_u33.e_abmgate_int1                   0
+xu.u3_n16706290                              0
+xu.x_u3_u28.yint                             0
+xu.x_u3_u28.e_abmgate_int1                   0
+xu.u3_fault_bar                              0
+xu.x_u3_u27.yint                             0
+xu.x_u3_u27.e_abmgate_int1                   0
+xu.x_u3_u26.yint                             0
+xu.x_u3_u26.e_abmgate_int1                   0
+xu.x_u3_u34.yint1                            0
+xu.x_u3_u34.e_abmgate1_int1                  0
+xu.x_u3_u34.yint2                            0
+xu.x_u3_u34.yint3                            0
+xu.x_u3_u34.e_abmgate2_int1                  0
+xu.x_u3_u41.yint                             0
+xu.x_u3_u41.e_abmgate_int1                   0
+xu.u3_n16710738                              1
+xu.x_u3_u24.yint                             1
+xu.x_u3_u24.e_abmgate_int1                   1
+xu.x_u3_u32.yint1                            1
+xu.x_u3_u32.e_abmgate1_int1                  1
+xu.x_u3_u32.yint2                            1
+xu.x_u3_u32.yint3                            1
+xu.x_u3_u32.e_abmgate2_int1                  1
+xu.x_u3_u42.yint                             0
+xu.x_u3_u42.e_abmgate_int1                   0
+xu.u3_n179660                                0
+xu.e_u3_abm1_int1                            0
+xu.x_u3_u37.yint                             1
+xu.x_u3_u37.e_abmgate_int1                   1
+lx                                    0.057102
+core                                         0
+aux                                          0
+gate                                         0
+inv                                          1
+out                                          0
+c                                            0
+bneg#branch                                  0
+b.xu.x_u3_u37.be_abmgate#branch               0
+b.xu.be_u3_abm1#branch                       0
+b.xu.x_u3_u42.be_abmgate#branch               0
+b.xu.x_u3_u32.be_abmgate2#branch               0
+b.xu.x_u3_u32.be_abmgate1#branch               0
+b.xu.x_u3_u24.be_abmgate#branch               0
+b.xu.x_u3_u41.be_abmgate#branch               0
+b.xu.x_u3_u34.be_abmgate2#branch               0
+b.xu.x_u3_u34.be_abmgate1#branch               0
+b.xu.x_u3_u26.be_abmgate#branch               0
+b.xu.x_u3_u27.be_abmgate#branch               0
+b.xu.x_u3_u28.be_abmgate#branch               0
+b.xu.x_u3_u33.be_abmgate#branch               0
+b.xu.x_u3_u39.be_abmgate2#branch               0
+b.xu.x_u3_u39.be_abmgate1#branch               0
+b.xu.x_u3_u36.be_abmgate2#branch               0
+b.xu.x_u3_u36.be_abmgate1#branch               0
+b.xu.x_u3_u35.be_abmgate#branch               0
+b.xu.x_u3_u25.be_abmgate#branch               0
+b.xu.x_u3_u40.be_abmgate#branch               0
+b.xu.x_u3_u31.be_abmgate#branch               0
+b.xu.x_u3_u38.be_abmgate2#branch               0
+b.xu.x_u3_u38.be_abmgate1#branch               0
+b.xu.be_u5_abm2#branch                       0
+b.xu.be_u5_sum2#branch                       0
+b.xu.be_u5_mult2#branch                      0
+b.xu.x_u5_u44.be_abm#branch                  0
+b.xu.be_u5_abm9#branch                       0
+b.xu.be_u5_abm12#branch                      0
+b.xu.x_u5_u49.be_abmgate#branch               0
+b.xu.be_u5_abm6#branch                       0
+b.xu.x_u5_u48.be_abmgate#branch               0
+b.xu.be_u5_abm15#branch                      0
+b.xu.x_u5_u50.be_abmgate#branch               0
+b.xu.x_u5_u52.be_abmgate#branch               0
+b.xu.be_u5_abm10#branch                      0
+b.xu.be_u5_sum1#branch                       0
+b.xu.be_u5_abm4#branch                       0
+b.xu.be_u5_abm8#branch                       0
+b.xu.be_u5_abm14#branch                      0
+b.xu.be_u5_abm16#branch                      0
+b.xu.x_u5_u51.be_abmgate#branch               0
+b.xu.be_u5_abm3#branch                       0
+b.xu.x_u5_u38.beqb#branch                    0
+b.xu.x_u5_u38.x3.be_abmgate#branch               0
+b.xu.x_u5_u38.bgq#branch                     0
+b.xu.x_u5_u30.be_abm#branch                  0
+b.xu.x_u5_u37.be_abm#branch                  0
+b.xu.be_u5_abm17#branch                      0
+b.xu.be_u5_abm5#branch                       0
+b.xu.x_u5_u31.be_abmgate#branch               0
+b.xu.x_u5_u43.be_abm#branch                  0
+b.xu.x_u5_u47.be_abmgate#branch               0
+b.xu.x_u5_u29.be_abm#branch                  0
+b.xu.be_u5_gain2#branch                      0
+b.xu.be_u5_gain1#branch                      0
+b.xu.x_u5_u39.be_abm#branch                  0
+b.xu.be_u5_abm13#branch                      0
+b.xu.be_abm6#branch                          0
+b.xu.bg_u4_abm3i1#branch                     0
+b.xu.be_u4_gain2#branch                      0
+b.xu.be_u4_abm1#branch                       0
+b.xu.be_u4_gain1#branch                      0
+b.xu.x_u2_u27.be_abmgate#branch               0
+b.xu.x_u2_u26.be_abmgate#branch               0
+b.xu.be_u2_gain1#branch                      0
+b.xu.x_u2_u21.be_abmgate#branch               0
+b.xu.x_u2_u10.beout#branch                   0
+b.xu.x_u2_u29.be_abmgate#branch               0
+b.xu.be_u2_gain2#branch                      0
+b.xu.x_u2_u31.be_abm2#branch                 0
+b.xu.x_u2_u31.be_abm3#branch                 0
+b.xu.x_u2_u31.be_abm1#branch                 0
+b.xu.x_u1_u39.be_abmgate#branch               0
+b.xu.x_u1_u35.be_abmgate#branch               0
+b.xu.x_u1_u37.beqb#branch                    0
+b.xu.x_u1_u37.x3.be_abmgate#branch               0
+b.xu.x_u1_u37.bgq#branch                     0
+b.xu.x_u1_u34.be_abm#branch                  0
+b.xu.x_u1_u41.be_abmgate#branch               0
+b.xu.x_u1_u40.be_abmgate#branch               0
+b.xu.x_u1_u33.be_abm#branch                  0
+b.xu.x_u1_u36.be_abmgate#branch               0
+b.xu.x_u1_u42.be_abmgate#branch               0
+b.xu.x_u1_u38.beqb#branch                    0
+b.xu.x_u1_u38.x3.be_abmgate#branch               0
+b.xu.x_u1_u38.bgq#branch                     0
+b.xu.be_gain1#branch                         0
+b.xu.be_abm5#branch                          0
+h.xu.x_u3_h1.h_u3_h1#branch                  0
+v.xu.x_u3_h1.vh_u3_h1#branch        4.0429e-06
+l1#branch                           3.9858e-06
+efollow#branch                               0
+e.xu.x_u3_u37.e_abmgate#branch               0
+e.xu.e_u3_abm1#branch                        0
+e.xu.x_u3_u42.e_abmgate#branch               0
+e.xu.x_u3_u32.e_abmgate2#branch               0
+e.xu.x_u3_u32.e_abmgate1#branch               0
+e.xu.x_u3_u24.e_abmgate#branch               0
+e.xu.x_u3_u41.e_abmgate#branch               0
+e.xu.x_u3_u34.e_abmgate2#branch               0
+e.xu.x_u3_u34.e_abmgate1#branch               0
+e.xu.x_u3_u26.e_abmgate#branch               0
+e.xu.x_u3_u27.e_abmgate#branch               0
+e.xu.x_u3_u28.e_abmgate#branch               0
+e.xu.x_u3_u33.e_abmgate#branch   -2.24846e-205
+e.xu.x_u3_u39.e_abmgate2#branch               0
+e.xu.x_u3_u39.e_abmgate1#branch               0
+e.xu.x_u3_u36.e_abmgate2#branch               0
+e.xu.x_u3_u36.e_abmgate1#branch               0
+e.xu.x_u3_u35.e_abmgate#branch               0
+e.xu.x_u3_u25.e_abmgate#branch               0
+e.xu.x_u3_u40.e_abmgate#branch               0
+e.xu.x_u3_u31.e_abmgate#branch               0
+e.xu.x_u3_u38.e_abmgate2#branch               0
+e.xu.x_u3_u38.e_abmgate1#branch               0
+e.xu.e_u5_abm2#branch                        0
+e.xu.e_u5_sum2#branch                        0
+e.xu.e_u5_mult2#branch                       0
+e.xu.x_u5_u44.e_abm#branch                   0
+e.xu.e_u5_abm9#branch                        0
+e.xu.e_u5_abm12#branch                       0
+e.xu.x_u5_u49.e_abmgate#branch    3.97562e-138
+e.xu.e_u5_abm6#branch                        0
+e.xu.x_u5_u48.e_abmgate#branch               0
+e.xu.e_u5_abm15#branch                       0
+e.xu.x_u5_u50.e_abmgate#branch               0
+e.xu.x_u5_u52.e_abmgate#branch               0
+e.xu.e_u5_abm10#branch                       0
+e.xu.e_u5_sum1#branch                        0
+e.xu.e_u5_abm4#branch              1.02586e-12
+e.xu.e_u5_abm8#branch               -3.475e-14
+e.xu.e_u5_abm14#branch                       0
+e.xu.e_u5_abm16#branch                       0
+e.xu.x_u5_u51.e_abmgate#branch               0
+e.xu.e_u5_abm3#branch              5.47865e-18
+e.xu.x_u5_u38.eqb#branch            -9.999e-05
+e.xu.x_u5_u38.x3.e_abmgate#branch               0
+e.xu.x_u5_u38.eq#branch                      0
+e.xu.x_u5_u30.e_abm#branch                   0
+e.xu.x_u5_u37.e_abm#branch                   0
+e.xu.e_u5_abm17#branch                       0
+e.xu.e_u5_abm5#branch                        0
+e.xu.x_u5_u31.e_abmgate#branch               0
+e.xu.x_u5_u43.e_abm#branch                   0
+e.xu.x_u5_u47.e_abmgate#branch               0
+e.xu.x_u5_u29.e_abm#branch                   0
+e.xu.e_u5_gain2#branch                       0
+e.xu.e_u5_gain1#branch                       0
+e.xu.x_u5_u39.e_abm#branch                   0
+e.xu.e_u5_abm13#branch                       0
+e.xu.e_abm6#branch                           0
+e.xu.e_u4_gain2#branch             1.12391e-06
+e.xu.e_u4_abm1#branch                        0
+e.xu.e_u4_gain1#branch                       0
+e.xu.x_u2_u27.e_abmgate#branch               0
+e.xu.x_u2_u26.e_abmgate#branch      -2.002e-09
+e.xu.e_u2_gain1#branch                       0
+e.xu.x_u2_u21.e_abmgate#branch      -1.001e-09
+e.xu.x_u2_u10.eout#branch                    0
+e.xu.x_u2_u29.e_abmgate#branch               0
+e.xu.e_u2_gain2#branch                       0
+e.xu.e_u2_e2#branch                          0
+e.xu.x_u2_u31.e_abm2#branch       -1.00009e-12
+e.xu.x_u2_u31.e_abm3#branch                  0
+e.xu.x_u2_u31.e_abm1#branch                  0
+e.xu.x_u1_u39.e_abmgate#branch               0
+e.xu.x_u1_u35.e_abmgate#branch               0
+e.xu.x_u1_u37.eqb#branch            -9.999e-05
+e.xu.x_u1_u37.x3.e_abmgate#branch               0
+e.xu.x_u1_u37.eq#branch                      0
+e.xu.x_u1_u34.e_abm#branch                   0
+e.xu.x_u1_u41.e_abmgate#branch               0
+e.xu.x_u1_u40.e_abmgate#branch               0
+e.xu.x_u1_u33.e_abm#branch                   0
+e.xu.x_u1_u36.e_abmgate#branch               0
+e.xu.x_u1_u42.e_abmgate#branch               0
+e.xu.x_u1_u38.eqb#branch            -9.999e-05
+e.xu.x_u1_u38.x3.e_abmgate#branch               0
+e.xu.x_u1_u38.eq#branch                      0
+e.xu.e_gain1#branch                          0
+e.xu.e_abm5#branch                -6.66362e-95
+vgate#branch                                 0
+v.xu.v_u5_v7#branch                          0
+v.xu.v_u5_v3#branch                          0
+v.xu.v_u5_v5#branch                          0
+v.xu.v_u5_v2#branch                          0
+v.xu.v_u5_v8#branch                   -2.5e-06
+v.xu.x_u5_u38.v2#branch          -6.25484e-265
+v.xu.x_u5_u38.v1#branch             -1.001e-12
+v.xu.v_u5_v9#branch                          0
+v.xu.v_u5_v1#branch                          0
+v.xu.v_u5_v10#branch                         0
+v.xu.v_u4_v2#branch                          0
+v.xu.v_u4_v4#branch               -5.56272e-10
+v.xu.v_u4_v3#branch                  5.725e-14
+v.xu.v_u4_v1#branch               -1.77636e-15
+v.xu.v_u2_v3#branch                          0
+v.xu.v_u2_v6#branch                 -5.001e-12
+v.xu.v_u2_v8#branch                          0
+v.xu.v_u2_v5#branch                  -0.003444
+v.xu.v_u2_v2#branch                   -0.00253
+v.xu.x_u1_u37.v2#branch          -6.25484e-265
+v.xu.x_u1_u37.v1#branch             -1.001e-12
+v.xu.x_u1_u38.v2#branch          -6.25484e-265
+v.xu.x_u1_u38.v1#branch             -1.001e-12
+ven#branch                                   0
+vsrc#branch                        -4.3466e-05
+
+ Reference value :  4.32650e-05 Reference value :  7.10625e-05 Reference value :  7.27092e-05 Reference value :  7.44320e-05 Reference value :  7.61079e-05 Reference value :  7.80619e-05 Reference value :  7.96965e-05 Reference value :  8.14504e-05 Reference value :  8.31504e-05 Reference value :  8.48001e-05 Reference value :  8.61746e-05 Reference value :  8.77258e-05 Reference value :  8.96198e-05 Reference value :  9.12739e-05 Reference value :  9.27417e-05 Reference value :  9.44077e-05 Reference value :  9.56535e-05 Reference value :  9.73501e-05 Reference value :  9.87253e-05 Reference value :  9.99066e-05 Reference value :  1.01089e-04 Reference value :  1.02042e-04 Reference value :  1.03703e-04 Reference value :  1.04886e-04 Reference value :  1.06120e-04 Reference value :  1.07049e-04 Reference value :  1.08239e-04 Reference value :  1.09527e-04 Reference value :  1.10912e-04 Reference value :  1.15307e-04 Reference value :  1.21557e-04 Reference value :  1.27306e-04 Reference value :  1.32687e-04 Reference value :  1.38480e-04 Reference value :  1.43050e-04 Reference value :  1.49511e-04 Reference value :  1.57524e-04 Reference value :  1.65070e-04 Reference value :  1.72437e-04 Reference value :  1.78207e-04 Reference value :  1.86100e-04 Reference value :  1.93537e-04 Reference value :  1.99331e-04 Reference value :  2.06367e-04 Reference value :  2.13817e-04 Reference value :  2.20436e-04 Reference value :  2.27065e-04 Reference value :  2.34505e-04 Reference value :  2.41113e-04 Reference value :  2.47767e-04 Reference value :  2.55943e-04 Reference value :  2.61833e-04 Reference value :  2.66777e-04 Reference value :  2.71336e-04 Reference value :  2.75945e-04 Reference value :  2.83329e-04 Reference value :  2.89112e-04 Reference value :  2.94077e-04 Reference value :  2.98646e-04 Reference value :  3.05664e-04 Reference value :  3.13527e-04 Reference value :  3.20561e-04 Reference value :  3.27597e-04 Reference value :  3.33410e-04 Reference value :  3.40115e-04 Reference value :  3.46964e-04 Reference value :  3.54071e-04 Reference value :  3.60374e-04 Reference value :  3.67728e-04 Reference value :  3.75590e-04 Reference value :  3.82453e-04 Reference value :  3.88834e-04 Reference value :  3.96713e-04 Reference value :  4.02693e-04 Reference value :  4.09937e-04 Reference value :  4.17420e-04 Reference value :  4.24007e-04 Reference value :  4.32284e-04 Reference value :  4.40478e-04 Reference value :  4.46972e-04 Reference value :  4.54229e-04 Reference value :  4.60818e-04 Reference value :  4.64920e-04 Reference value :  4.66167e-04 Reference value :  4.67352e-04 Reference value :  4.68245e-04 Reference value :  4.69494e-04 Reference value :  4.71115e-04 Reference value :  4.72401e-04 Reference value :  4.73253e-04 Reference value :  4.74863e-04 Reference value :  4.76104e-04 Reference value :  4.76995e-04 Reference value :  4.78239e-04 Reference value :  4.79823e-04 Reference value :  4.81130e-04 Reference value :  4.82378e-04 Reference value :  4.83636e-04 Reference value :  4.85231e-04 Reference value :  4.86132e-04 Reference value :  4.87719e-04 Reference value :  4.88971e-04 Reference value :  4.90267e-04 Reference value :  4.91927e-04 Reference value :  4.93192e-04 Reference value :  4.94836e-04 Reference value :  4.96467e-04 Reference value :  4.98109e-04 Reference value :  4.99435e-04 Reference value :  5.01074e-04 Reference value :  5.02691e-04 Reference value :  5.04344e-04 Reference value :  5.05672e-04 Reference value :  5.07311e-04 Reference value :  5.08523e-04 Reference value :  5.10031e-04 Reference value :  5.11466e-04 Reference value :  5.12734e-04 Reference value :  5.13971e-04 Reference value :  5.15594e-04 Reference value :  5.16874e-04 Reference value :  5.18503e-04 Reference value :  5.19781e-04 Reference value :  5.21412e-04 Reference value :  5.23101e-04 Reference value :  5.24768e-04 Reference value :  5.26447e-04 Reference value :  5.28096e-04 Reference value :  5.29760e-04 Reference value :  5.31362e-04 Reference value :  5.33028e-04 Reference value :  5.34272e-04 Reference value :  5.35604e-04 Reference value :  5.37254e-04 Reference value :  5.38918e-04 Reference value :  5.40679e-04 Reference value :  5.42184e-04 Reference value :  5.43484e-04 Reference value :  5.45131e-04 Reference value :  5.46395e-04 Reference value :  5.47985e-04 Reference value :  5.49309e-04 Reference value :  5.50981e-04 Reference value :  5.52963e-04 Reference value :  5.53851e-04 Reference value :  5.55116e-04 Reference value :  5.56784e-04 Reference value :  5.58442e-04 Reference value :  5.60056e-04 Reference value :  5.61330e-04 Reference value :  5.62957e-04 Reference value :  5.64599e-04 Reference value :  5.65923e-04 Reference value :  5.67564e-04 Reference value :  5.68818e-04 Reference value :  5.70423e-04 Reference value :  5.71743e-04 Reference value :  5.72971e-04 Reference value :  5.74637e-04 Reference value :  5.76301e-04 Reference value :  5.77982e-04 Reference value :  5.79650e-04 Reference value :  5.81302e-04 Reference value :  5.82950e-04 Reference value :  5.84558e-04 Reference value :  5.85862e-04 Reference value :  5.87128e-04 Reference value :  5.88771e-04 Reference value :  5.89979e-04 Reference value :  5.90862e-04 Reference value :  5.92097e-04 Reference value :  5.93336e-04 Reference value :  5.94587e-04 Reference value :  5.95782e-04 Reference value :  5.97036e-04 Reference value :  5.98353e-04 Reference value :  6.00008e-04 Reference value :  6.01236e-04 Reference value :  6.02902e-04 Reference value :  6.04562e-04 Reference value :  6.06221e-04 Reference value :  6.07827e-04 Reference value :  6.09493e-04 Reference value :  6.11153e-04 Reference value :  6.12405e-04 Reference value :  6.13709e-04 Reference value :  6.15364e-04 Reference value :  6.17027e-04 Reference value :  6.18638e-04 Reference value :  6.20019e-04 Reference value :  6.21620e-04 Reference value :  6.23264e-04 Reference value :  6.24871e-04 Reference value :  6.26513e-04 Reference value :  6.27836e-04 Reference value :  6.29496e-04 Reference value :  6.31160e-04 Reference value :  6.32792e-04 Reference value :  6.34093e-04 Reference value :  6.35339e-04 Reference value :  6.36997e-04 Reference value :  6.38641e-04 Reference value :  6.40302e-04 Reference value :  6.41968e-04 Reference value :  6.43630e-04 Reference value :  6.45292e-04 Reference value :  6.46906e-04 Reference value :  6.48225e-04 Reference value :  6.49805e-04 Reference value :  6.50692e-04 Reference value :  6.52354e-04 Reference value :  6.54016e-04 Reference value :  6.55677e-04 Reference value :  6.57344e-04 Reference value :  6.59015e-04 Reference value :  6.60679e-04 Reference value :  6.62344e-04 Reference value :  6.63604e-04 Reference value :  6.65286e-04 Reference value :  6.67655e-04 Reference value :  6.70654e-04 Reference value :  6.74719e-04 Reference value :  6.76415e-04 Reference value :  6.78448e-04 Reference value :  6.80150e-04 Reference value :  6.82180e-04 Reference value :  6.83883e-04 Reference value :  6.85928e-04 Reference value :  6.87583e-04 Reference value :  6.89592e-04 Reference value :  6.91669e-04 Reference value :  6.93381e-04 Reference value :  6.94999e-04 Reference value :  6.96680e-04 Reference value :  6.98700e-04 Reference value :  7.00426e-04 Reference value :  7.02082e-04 Reference value :  7.04136e-04 Reference value :  7.05819e-04 Reference value :  7.07870e-04 Reference value :  7.09879e-04 Reference value :  7.11597e-04 Reference value :  7.13615e-04 Reference value :  7.15241e-04 Reference value :  7.16938e-04 Reference value :  7.18610e-04 Reference value :  7.20248e-04 Reference value :  7.21905e-04 Reference value :  7.23947e-04 Reference value :  7.25627e-04 Reference value :  7.27643e-04 Reference value :  7.29679e-04 Reference value :  7.31373e-04 Reference value :  7.33379e-04 Reference value :  7.35101e-04 Reference value :  7.37138e-04 Reference value :  7.39038e-04 Reference value :  7.40822e-04 Reference value :  7.42533e-04 Reference value :  7.44581e-04 Reference value :  7.46579e-04 Reference value :  7.48300e-04 Reference value :  7.50373e-04 Reference value :  7.52401e-04 Reference value :  7.54449e-04 Reference value :  7.56498e-04 Reference value :  7.58231e-04 Reference value :  7.60283e-04 Reference value :  7.62293e-04 Reference value :  7.64009e-04 Reference value :  7.66063e-04 Reference value :  7.68075e-04 Reference value :  7.69725e-04 Reference value :  7.71422e-04 Reference value :  7.73494e-04 Reference value :  7.75498e-04 Reference value :  7.77208e-04 Reference value :  7.78900e-04 Reference value :  7.80949e-04 Reference value :  7.82994e-04 Reference value :  7.84689e-04 Reference value :  7.86716e-04 Reference value :  7.88782e-04 Reference value :  7.90798e-04 Reference value :  7.92501e-04 Reference value :  7.94157e-04 Reference value :  7.96202e-04 Reference value :  7.97861e-04 Reference value :  7.99532e-04 Reference value :  8.01582e-04 Reference value :  8.02838e-04 Reference value :  8.04057e-04 Reference value :  8.05327e-04 Reference value :  8.07314e-04 Reference value :  8.09020e-04 Reference value :  8.10679e-04 Reference value :  8.12706e-04 Reference value :  8.14352e-04 Reference value :  8.16049e-04 Reference value :  8.18050e-04 Reference value :  8.19757e-04 Reference value :  8.21411e-04 Reference value :  8.23083e-04 Reference value :  8.25115e-04 Reference value :  8.26790e-04 Reference value :  8.28372e-04 Reference value :  8.30074e-04 Reference value :  8.31742e-04 Reference value :  8.33725e-04 Reference value :  8.35444e-04 Reference value :  8.37084e-04 Reference value :  8.39094e-04 Reference value :  8.40774e-04 Reference value :  8.42405e-04 Reference value :  8.43699e-04 Reference value :  8.45374e-04 Reference value :  8.47013e-04 Reference value :  8.48674e-04 Reference value :  8.50351e-04 Reference value :  8.52359e-04 Reference value :  8.54010e-04 Reference value :  8.55723e-04 Reference value :  8.57747e-04 Reference value :  8.59039e-04 Reference value :  8.60698e-04 Reference value :  8.62721e-04 Reference value :  8.64429e-04 Reference value :  8.66437e-04 Reference value :  8.68149e-04 Reference value :  8.69413e-04 Reference value :  8.71050e-04 Reference value :  8.72658e-04 Reference value :  8.74322e-04 Reference value :  8.75603e-04 Reference value :  8.78507e-04 Reference value :  8.86340e-04 Reference value :  8.94541e-04 Reference value :  9.02381e-04 Reference value :  9.10210e-04 Reference value :  9.18021e-04 Reference value :  9.25821e-04 Reference value :  9.32255e-04 Reference value :  9.37365e-04 Reference value :  9.43932e-04 Reference value :  9.50948e-04 Reference value :  9.57125e-04 Reference value :  9.65634e-04 Reference value :  9.73981e-04 Reference value :  9.81727e-04 Reference value :  9.88403e-04 Reference value :  9.95794e-04
+No. of Data Rows : 1087293
+vmax                =  3.378769e+00 at=  1.325443e-04
+tstart              =  1.083449e-04
+vend                =  3.351223e+00
+startmax            =  3.379747e+00 at=  1.113839e-04
+isrcmin             =  -1.689995e+00 at=  1.098729e-04
+ilmax               =  2.209214e+00 at=  7.939110e-05
+stable              =  3.372213e+00
+stepmin             =  3.239507e+00 at=  5.023796e-04
+swapmin             =  3.264268e+00 at=  7.037248e-04
+swapmax             =  3.272693e+00 at=  6.730162e-04
+release             =  3.359625e+00 at=  8.765849e-04
+ngspice-44.2 done

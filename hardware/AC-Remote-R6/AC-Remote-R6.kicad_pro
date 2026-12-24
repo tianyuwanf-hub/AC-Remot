@@ -1,0 +1,65 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "AC-Remote-R6.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "f2020d0c-1a24-4145-91f6-fb46081808c7",
+      "Root"
+    ],
+    [
+      "3db02460-0ebf-49d7-a417-9f2951726109",
+      "\u7535\u6e90\u8def\u5f84\u4e0e\u7a33\u538b"
+    ],
+    [
+      "06a9676f-e7ef-4f54-b059-248b5114c784",
+      "\u4e3b\u63a7\u4e0e\u4e0b\u8f7d"
+    ],
+    [
+      "597e9da3-291d-43bd-a278-08ff38bf3c8c",
+      "\u6e29\u6e7f\u5ea6\u4e0e\u663e\u793a"
+    ],
+    [
+      "bd66f32b-f6d1-4a67-a35b-1b2504455746",
+      "\u7ea2\u5916\u6536\u53d1"
+    ],
+    [
+      "72a47dba-22a7-4603-8416-7d5dee50b9c8",
+      "\u677f\u8f7d\u5145\u7535"
+    ],
+    [
+      "1cd2b891-fafb-4f4a-b177-0a2fae3a1b42",
+      "\u9650\u6d41\u4e0e\u6b20\u538b"
+    ],
+    [
+      "159a27cb-498a-4500-a925-402e8f1f5b67",
+      "\u7535\u91cf\u91c7\u6837"
+    ]
+  ],
+  "text_variables": {}
+}

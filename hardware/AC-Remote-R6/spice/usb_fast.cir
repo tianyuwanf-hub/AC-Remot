@@ -1,0 +1,23 @@
+R6 usb_fast: front capacitor and sloped ADP, no buck start
+
+Vsrc src 0 pwl(0 0 100u 5)
+Rusb src bus .1
+Cfront bus 0 6.84u
+Vshape adp 0 pwl(0 0 2000u 0 2746u 5)
+Cpost adp 0 14.4u
+Fmirror 0 bus Vshape 1
+Bamp amps 0 v=-i(Vsrc)
+
+.options method=gear reltol=1e-5
+.tran 0.5u 4m 0 0.5u
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata usb_fast.dat v(bus) v(adp) v(amps)
+meas tran attach_a max v(amps) from=0 to=1.7m
+meas tran q_c integ v(amps) from=0 to=1.7m
+meas tran post_a max v(amps) from=2m to=4m
+quit
+.endc
+.end

@@ -1,0 +1,29 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: r6 adc: 4.24v step, 47k divider, 100nf, idealized 10pf input
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+bat                                          0
+div                                          0
+en                                           0
+mid                                          0
+adc                                          0
+ven#branch                                   0
+vpack#branch                                 0
+
+
+No. of Data Rows : 15152
+div10_v             =  2.092000e+00
+adc25_v             =  2.121560e+00
+ngspice-44.2 done
+Warning: can't find the initialization file spinit.

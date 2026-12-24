@@ -1,0 +1,1949 @@
+<!doctype html>
+<html lang="zh-CN" data-input="keys">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>R6 空调遥控</title>
+<style>
+/* R6 · view from the window. All colours are local. */
+:root{
+ --paper:#f5f8fc;--ink:#172b42;--mute:#50647a;--line:#dce4ed;
+ --card:#fff;--quiet:#eaf1f7;--danger:#932e22;--focus:#166995;
+ --max:540px;--pad:clamp(13px,4.5vw,24px);--gauge:clamp(220px,70.5vw,310px);
+ --nav:62px;--safe:env(safe-area-inset-bottom,0px);
+ --accent:#205ad0;--tone:#def0ff;--brand:#193f71;--soft:#eef7ff;
+ --sky:#63beef;--haze:#b3ecff;--glow:#faffed;--sun:#fff9d7;--water:#6bd0e5;
+ --far:#85c4e3;--ridge:#559bc9;--near:#2e6489;--wall:#c0def3;--shade:#86add7;
+ --arcStart:#54e6e2;--arcEnd:#8bbcff;--dialEdge:#132b4b;--dialTop:#244d72;
+ --speed:4s;
+ color-scheme:light;
+}
+body[data-mode=heat]{
+ --paper:#fcf8f3;--line:#eadfd4;--quiet:#f5ebe2;--mute:#635d60;--soft:#fff7eb;
+ --accent:#a73713;--tone:#ffe3d1;--brand:#7a371e;
+ --sky:#f58274;--haze:#ffbc87;--glow:#fff2cc;--sun:#fff9c8;
+ --water:#fcbe83;--far:#e29a86;--ridge:#b36d77;--near:#784c6d;
+ --wall:#ffd8b2;--shade:#db9888;--arcStart:#ffde73;--arcEnd:#ff916d;
+ --dialEdge:#2f2535;--dialTop:#66404a
+}
+body[data-mode=auto]{
+ --paper:#f7f6ff;--soft:#f3efff;--accent:#633db9;--tone:#e9e0ff;--brand:#48378c;
+ --sky:#968adf;--haze:#f1c4f4;--glow:#fff3e6;--sun:#fff5d7;--water:#c5b8e5;
+ --far:#b89bca;--ridge:#857fbf;--near:#454884;--wall:#dfd7fc;--shade:#b3a2e1;
+ --arcStart:#72e8dc;--arcEnd:#e6b2fc;--dialTop:#4a4885;--dialEdge:#27264e
+}
+body[data-mode=fan]{
+ --paper:#f0f9f6;--soft:#e7fbf6;--accent:#006a58;--tone:#d2f4e8;--brand:#0b514b;
+ --sky:#68c9cd;--haze:#caefbc;--glow:#fffee4;--sun:#fffac0;--water:#75d2c3;
+ --far:#86ceac;--ridge:#4da398;--near:#216775;--wall:#c6ebcf;--shade:#88c9b8;
+ --arcStart:#a2e27d;--arcEnd:#61eacf;--dialTop:#246359;--dialEdge:#11353a
+}
+body[data-mode=dry]{
+ --soft:#ecf6ff;--accent:#295893;--tone:#d5e9ff;--brand:#214671;
+ --sky:#5781bb;--haze:#b8cfef;--glow:#e9efff;--sun:#fffad9;--water:#89b3da;
+ --far:#8ba4cc;--ridge:#5d77ad;--near:#344d80;--wall:#cbd9eb;--shade:#91a0c5;
+ --arcStart:#9be7f8;--arcEnd:#afafff;--dialTop:#365076;--dialEdge:#202d51
+}
+body[data-mode=off]{
+ --soft:#edf1f5;--accent:#41586c;--tone:#e4ebf0;--brand:#233c53;
+ --wall:#e1e6ee;--dialTop:#3d5265;--dialEdge:#202e43
+}
+body[data-mode=timer]{--paper:#f4f5fc;--soft:#edf0ff;--accent:#424fa5;--brand:#283765;--tone:#e1e5ff;--wall:#e5e9fb}
+body[data-mode=auto][data-page=auto]{
+ --paper:#f1f8f6;--soft:#e8fbf5;--accent:#006757;--brand:#124942;--tone:#d6f3e7;--wall:#d7eee9
+}
+body[data-fan=low]{--speed:5s}
+body[data-fan=medium]{--speed:3.6s}
+body[data-fan=high]{--speed:2.4s}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#e5ebf3;scroll-padding-block:12px calc(var(--nav) + var(--safe) + 12px)}
+body{font:15px/1.45 Roboto,"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;max-width:var(--max);min-height:100vh;margin:auto;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+main{display:flow-root;padding:env(safe-area-inset-top,0px) var(--pad) calc(var(--nav) + var(--safe) + 18px);background:linear-gradient(180deg,var(--wall),var(--paper) 320px) no-repeat}
+h1,h2,h3,p{margin:0}
+h1{font-size:20px;letter-spacing:-.02em;line-height:1.25;font-weight:700}
+h2{font-size:22px;line-height:1.3}
+h3{font-size:15px;font-weight:650;display:flex;gap:6px;align-items:center}
+p,.entry small,.warning small,.sectionTitle span,.trial .between>span{font-size:13px;line-height:1.58;color:var(--mute);font-weight:400}
+button,select,input{font:inherit;color:inherit;border:0;touch-action:manipulation;min-width:0}
+button{display:inline-flex;background:none;cursor:pointer;padding:0;min-height:44px;align-items:center;justify-content:center;gap:6px;font-weight:550;user-select:none;border-radius:14px}
+button:active:not(:disabled){filter:brightness(.92);transform:scale(.98)}
+button:disabled{cursor:default}
+button:focus,select:focus,input:focus,[role=slider]:focus{outline:none}
+html[data-input=keys] :is(button,input,select,[role=slider]):focus{
+ outline:2px solid var(--focus);outline-offset:2px
+}
+html[data-input=keys] #dial:focus::before{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--focus)}
+html[data-input=keys] #dial:focus{outline:none}
+@media (forced-colors:active){
+ html[data-input=keys] #dial:focus{outline:2px solid Highlight}
+}
+svg{display:block;flex-shrink:0;pointer-events:none}
+.ico{width:22px;height:22px;stroke:currentColor;stroke-width:1.72;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.symbols{position:absolute;left:0;top:0;overflow:hidden}
+.srOnly,#draftLabel{position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.row,.between,.line,nav{display:flex;align-items:center;gap:10px}
+.between,.line{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.tag{color:#394e62;font-size:11px;line-height:1.4;margin-top:3px}
+.tag:before{content:"";width:6px;height:6px;display:inline-block;vertical-align:2px;background:#586c7d;border-radius:50%;margin-right:5px}
+.round{flex:none;width:44px;height:44px;border-radius:50%;background:#ffffffad;color:var(--brand);border:1px solid #ffffffad}
+.notice,#storage{font-size:13px;background:#fff3d9;color:#743916;gap:6px;min-height:44px;padding:3px 12px;margin:0 calc(-1 * var(--pad))}
+.notice button{white-space:nowrap;font-size:13px;font-weight:700}
+#storage{display:flex;align-items:center}
+#oldWarnings{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#oldWarnings .ico{width:17px}
+#oldWarnings button{gap:0}
+#resume{background:#ffffff9c;padding:0 8px}
+#hero{position:relative;margin:0 calc(-1 * var(--pad));padding:calc(var(--gauge)*.052) 0 calc(var(--gauge)*.071);isolation:isolate;background:var(--wall);border-radius:0 0 28px 28px}
+.room{width:100%;height:100%;position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden}
+.movingAir{animation:flow var(--speed) linear infinite}
+@keyframes flow{to{stroke-dashoffset:-129}}
+/* R6 instrument */
+.instrument{position:relative;width:var(--gauge);margin:auto;--ease:cubic-bezier(.2,.74,.2,1)}
+.gauge{isolation:isolate;position:relative;cursor:grab;touch-action:none;user-select:none}
+.gauge::before{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:50%;width:92%;aspect-ratio:1;left:4%;top:-3.67647%;box-shadow:0 13px 22px -8px #101a3866}
+.gauge[data-drag=true]{cursor:grabbing}
+.gauge[aria-disabled=true]{cursor:default;touch-action:pan-y}
+.gauge>svg{width:100%;height:auto;overflow:visible}
+#track{stroke:#ffffff48}
+.noDegree #progress,.noDegree #knob{opacity:0}
+.noDegree #ticks{opacity:.35}
+.noDegree #track{stroke:#ffffff2a}
+#ticks{stroke:#ffffff9e;stroke-width:1.8}
+#knob{stroke:var(--arcEnd);transform-box:view-box;transform-origin:150px 125.5px;filter:drop-shadow(0 2px 3px #1116)}
+.gauge[data-drag=true] #knob{stroke-width:5;r:12px}
+.gauge[data-drag=true] :is(#progress,#knob){transition:none}
+/* r=89 viewBox units. The first tick starts at r=99. Keep the actual hit area still. */
+#power{position:absolute;z-index:1;left:50%;top:63.97059%;width:59.3333%;height:87.2549%;transform:translate(-50%,-50%);border-radius:50%;color:white;touch-action:pan-y;white-space:nowrap;-webkit-user-select:none}
+#power>*{pointer-events:none}
+#power:active:not(:disabled){filter:none}
+#power:active>span{transform:scale(.95);opacity:.82}
+html[data-input=keys] #power:focus{outline:2px solid #fff;outline-offset:1px}
+.reading,.wake{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--gauge)*.017)}
+#hero[data-off=true] .reading,#hero[data-off=false] .wake{display:none}
+#modeRead{font-size:14px;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:600;color:var(--arcStart)}
+#modeRead .ico{width:17px;height:17px}
+.temp{position:relative;font:550 calc(var(--gauge)*.253)/1 Roboto,"Noto Sans CJK SC",sans-serif;letter-spacing:-.063em;padding-right:.04em}
+#degree{position:absolute;font-size:calc(var(--gauge)*.072);letter-spacing:0;line-height:1.6;font-weight:500;margin-left:4px}
+.noDegree+#power .temp{font-size:calc(var(--gauge)*.128);line-height:1.975;letter-spacing:0}
+#scale{display:flex;gap:4px;align-items:center;justify-content:center;background:#ffffff15;border:1px solid #ffffff35;padding:0 11px;border-radius:24px;font-size:12px;font-weight:500;height:clamp(23px,calc(var(--gauge)*.103),29px)}
+#scale .ico{height:13px;width:13px;stroke-width:2.1}
+.wake{font-size:clamp(14px,calc(var(--gauge)*.06),17px);font-weight:550;gap:calc(var(--gauge)*.043)}
+.wakeIcon{display:grid;place-items:center;width:calc(var(--gauge)*.245);aspect-ratio:1;color:#e7f8ff;border:1px solid #dbeeff77;border-radius:50%;background:linear-gradient(140deg,#eafaff30,#ffffff09);box-shadow:0 0 0 5px #bddbf811,0 6px 19px #091b385c,inset 0 2px 2px #ffffff12}
+.wakeIcon .ico{height:52%;width:52%;stroke-width:1.85}
+#hero[data-off=true] .room{filter:saturate(.33)}
+#hero[data-off=true] .breeze{opacity:0}
+#hero[data-off=true] .movingAir{animation-play-state:paused}
+#relayTag{margin:0;color:var(--mute);font-size:12px}
+.relayMeta button{font-size:12px;gap:4px;white-space:nowrap}
+.relayMeta .ico{width:16px;height:16px}
+#relayTag[data-ready=true]:before{background:#0b8069}
+/* Animate real SVG paints. This also works without registered custom properties
+   in Android WebViews. A drag stays exactly under the finger. */
+@media(prefers-reduced-motion:no-preference){
+ body,.extra,.extra .ico,.segment,.segment button,nav button,nav button>span{transition:background-color .34s,color .32s}
+ #hero{transition:background-color .42s}
+ .room{transition:filter .48s}
+ .room stop,.instrument stop{transition:stop-color .52s ease}
+ .room [fill^="var"],.room [stroke^="var"]{transition:fill .5s,stroke .5s}
+ .breeze{transition:opacity .4s}
+ #track{transition:stroke .35s}
+ #ticks{transition:opacity .32s}
+ #progress{transition:stroke-dasharray .2s var(--ease),opacity .22s}
+ #knob{transition:transform .2s var(--ease),stroke .46s,opacity .22s}
+ .gauge.noDegree :is(#progress,#knob),#hero[data-motion=wake] .gauge:not([data-drag]) :is(#progress,#knob){transition-duration:.48s,.4s,.36s}
+ #hero[data-motion=mode] #shine,#hero[data-motion=wake] #shine{animation:rimLight .62s cubic-bezier(.38,.18,.22,1) both}
+ #hero[data-motion=mode] .reading{animation:changeFace .4s var(--ease)}
+ #hero[data-motion=mode] #modeRead .ico{animation:shiftSymbol .48s var(--ease)}
+ #hero[data-motion=wake] .reading{animation:wakeFace .49s var(--ease)}
+ #hero[data-motion=sleep] .wake{animation:standbyFace .46s var(--ease)}
+ #power>span{transition:transform .16s var(--ease),opacity .16s}
+}
+@keyframes rimLight{0%{opacity:0;stroke-dashoffset:14}25%{opacity:.92}70%{opacity:.7}100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes changeFace{0%{opacity:.32;transform:translateY(7px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes shiftSymbol{0%{transform:rotate(-36deg) scale(.63)}64%{transform:rotate(6deg) scale(1.12)}100%{transform:none}}
+@keyframes wakeFace{0%{opacity:0;transform:scale(.78)}64%{opacity:1;transform:scale(1.035)}100%{transform:none}}
+@keyframes standbyFace{0%{opacity:0;transform:scale(1.12)}100%{opacity:1;transform:none}}
+.adjust{display:flex;align-items:center;justify-content:space-between;width:calc(var(--gauge)*1.035);margin:calc(var(--gauge)*.007) auto 0;position:relative;pointer-events:none}
+.adjust button{width:clamp(45px,12.5vw,54px);aspect-ratio:1;background:#fff;color:var(--brand);pointer-events:auto;border-radius:50%;box-shadow:0 5px 10px #1e273a22,0 1px 1px #1e273a19}
+.adjust button:disabled{color:#718092;background:#f0f4f7}
+.adjust .ico{width:24px;height:24px;stroke-width:2.15}
+#limits{font-size:11px;font-weight:480;color:#f1f5ff;line-height:1.4;text-align:center}
+.controls{margin-top:14px}
+.options,#additional{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.option,.extra{flex-direction:column;min-width:0;gap:4px;color:var(--ink);font-size:13px;background:var(--card);box-shadow:0 2px 6px #152b4306,inset 0 0 0 1px #2139500e}
+.option{min-height:63px;border-radius:17px;position:relative}
+.option .ico{width:24px;height:24px;stroke-width:1.85}
+#mode-heat,.actionGlyph.heat{--glyph:#bc4515;--tint:#ffebdb}
+#mode-auto,.actionGlyph.auto{--glyph:#7543b9;--tint:#efe7ff}
+#mode-cool,.actionGlyph.cool{--glyph:#1261bd;--tint:#e0eeff}
+#mode-dry,.actionGlyph.dry{--glyph:#3468a4;--tint:#e5ebff}
+#mode-fan,.actionGlyph.fan{--glyph:#007961;--tint:#ddf6eb}
+.actionGlyph.power{--glyph:#4c6277;--tint:#ebf1f8}
+.option .ico{color:var(--glyph)}
+.option[aria-pressed=true]{font-weight:700;background:var(--accent);color:white;box-shadow:0 4px 10px -4px var(--accent)}
+.option[aria-pressed=true] .ico{color:white}
+.fanRow{margin:12px 0;gap:14px}
+.fanRow h3{font-size:14px;white-space:nowrap}
+.fanRow .ico{height:17px;width:17px;color:var(--accent);stroke-width:2.3}
+.segment{display:flex;flex:1;background:var(--quiet);border-radius:16px;padding:3px;gap:1px}
+.segment button{flex:1;min-height:44px;border-radius:13px;font-size:14px;font-weight:500;color:var(--mute)}
+.segment button[aria-pressed=true]{background:white;color:var(--accent);font-weight:700;box-shadow:0 2px 7px #18304c1f}
+#additional{margin-bottom:14px}
+.extra{border-radius:15px;min-height:70px;padding:6px 1px;gap:4px;line-height:1.16}
+.extra .ico{width:21px;height:21px;color:var(--brand)}
+.extra span{font-size:11px;font-weight:480;line-height:1.3;color:var(--mute)}
+.extra[aria-pressed=true]{background:var(--tone);color:var(--accent);font-weight:650;box-shadow:inset 0 0 0 1px #18304c1c}
+.extra[aria-pressed=true] .ico,.extra[aria-pressed=true] span{color:inherit}
+.extra:disabled,.option:disabled,.segment button:disabled,.text:disabled{color:#687485;background:var(--quiet);box-shadow:none}
+.extra:disabled .ico,.extra:disabled span,.option:disabled .ico{color:#626d7b}
+.primary{border-radius:17px;width:100%;min-height:53px;background:linear-gradient(111deg,var(--brand),var(--accent));color:#fff;font-weight:650;letter-spacing:.025em;font-size:16px;box-shadow:0 6px 13px -7px var(--brand);gap:8px}
+.primary .ico{width:20px}
+.primary:disabled{background:#566577;box-shadow:none}
+.text{font-weight:650;font-size:13px;color:var(--accent);gap:2px}
+.text .ico{width:16px}
+.secondary,.add{padding:0 14px;white-space:nowrap;background:var(--tone);font-size:14px;font-weight:600;color:var(--accent)}
+.add{border-radius:24px;gap:4px;background:var(--accent);color:#fff}
+.add .ico{width:17px;stroke-width:2.2}
+#last{margin-top:8px;text-align:center;font-size:12px;min-height:19px}
+.relayCard{margin-top:11px;padding:0 1px 3px;border-top:1px solid var(--line)}
+.relayCard h3{font-size:13px}
+.relayCard h3 .ico,.syncPanel .ico,.trial h3 .ico{width:17px;height:17px;color:var(--accent)}
+.route{display:flex;list-style:none;align-items:center;flex-wrap:wrap;column-gap:5px;row-gap:3px;font-size:12px;margin:0 0 5px;padding:0}
+.route li+li::before{content:"→";margin-right:5px;color:var(--mute)}
+#relayHint{font-size:12px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;max-width:var(--max);margin:auto;padding:0 10px var(--safe);background:#fffffffa;box-shadow:0 -4px 22px #1a345509;gap:0;border-top:1px solid #d8e2ec}
+nav button{min-height:var(--nav);flex-direction:column;gap:2px;flex:1;color:#576981;font-size:12px;font-weight:550;position:relative}
+nav button>span{height:29px;width:57px;display:grid;place-items:center;border-radius:20px}
+nav button .ico{width:21px;height:21px;stroke-width:1.9}
+nav button[aria-current=page]{color:var(--accent);font-weight:700}
+nav button[aria-current=page] span{background:var(--tone)}
+nav button.flagged:after{content:"";position:absolute;background:#b94619;border:2px solid white;width:8px;height:8px;border-radius:50%;top:6px;left:calc(50% + 10px)}
+
+/* At-a-glance schedules and thresholds */
+.pageTitle{margin:17px 0 14px}
+.pageTitle h2{font-size:25px;letter-spacing:-.02em}
+.summary{position:relative;overflow:hidden;border-radius:24px;min-height:166px;color:#fff;background:var(--brand);display:flex;flex-direction:column;justify-content:space-between;padding:18px 19px 13px;box-shadow:0 7px 16px -10px #1e346066;isolation:isolate}
+.landscape{position:absolute;width:100%;height:100%;inset:0;z-index:-2}
+.summary:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1024384a 0%,#10243830 45%,#10243800 75%);z-index:-1}
+.summary p{font-size:12px;color:#f7fbff;font-weight:500;line-height:1.5;text-shadow:0 1px 4px #0621343b}
+.summary h3{font-size:clamp(21px,6.8vw,32px);letter-spacing:-.028em;font-weight:650;line-height:1.26;margin:5px 0 6px}
+#nextDay:not(:empty)::before{content:" · "}
+.summaryText{max-width:77%}
+.graph{padding-top:16px;position:relative;color:white}
+.track{height:7px;border-radius:8px;background:#ffffff46;position:relative}
+#timeBars{position:absolute;inset:0;overflow:hidden;border-radius:8px}
+#timeBars b,#aboveBar,#belowBar{position:absolute;height:100%;min-width:3px;border-radius:6px}
+#aboveBar,#belowBar{min-width:0}
+#aboveBar{right:0}
+#belowBar{left:0}
+.graph .cool{background:#7adfff}
+.graph .heat{background:#ffad77}
+.graph .dry{background:#99bcff}
+.graph .auto{background:#daabff}
+.graph .fan{background:#77edb9}
+.graph .power{background:#f5faff}
+#clockNeedle,#marks b{position:absolute;top:-4px;width:4px;height:15px;border-radius:4px;transform:translateX(-50%);background:white;box-shadow:0 0 0 1px #152b4280}
+#marks b{width:8px;box-shadow:0 0 0 1.5px #134048}
+#rangeGraph[data-state=conflict] #marks b{background:#ffcc88}
+.labels{display:flex;justify-content:space-between;font-size:11px;line-height:1.2;padding-top:7px;font-weight:550;color:#f5faff}
+.sectionTitle{padding:16px 2px 10px}
+.sectionTitle h3{font-size:16px}
+.sectionTitle span,.trial .between>span{font-size:12px}
+.card{background:var(--card);padding:14px 16px;box-shadow:0 3px 12px #1b324705,0 0 0 1px #12345a08;border-radius:20px}
+.entries{padding-block:0}
+.line{padding:12px 0;gap:8px}
+.line+.line{border-top:1px solid var(--line)}
+.entry{flex:1;gap:10px;justify-content:flex-start;text-align:left;border-radius:10px;padding:2px 0}
+.entryText{display:block;min-width:0}
+.entry strong{font-size:15px;font-weight:650;display:block;line-height:1.45;letter-spacing:-.01em}
+.timerRow .entry strong{font-size:18px;line-height:1.25;letter-spacing:-.02em}
+.timerRow em{display:inline-block;margin-left:6px;font:600 10px/1.6 sans-serif;padding:1px 5px;vertical-align:2px;background:var(--tone);color:var(--accent);border-radius:6px}
+.entry small{display:block;font-size:12px;line-height:1.55;margin-top:3px}
+.line[data-enabled=false] strong{color:#53677a}
+.line[data-enabled=false] .actionGlyph{background:#eff2f6;color:#657383}
+.actionGlyph,.alertIcon{display:grid;place-items:center;background:var(--tint);color:var(--glyph);border-radius:14px;flex:none;width:39px;height:39px}
+.actionGlyph .ico{width:21px;height:21px;stroke-width:1.9}
+.toggle{position:relative;width:48px;min-width:48px;display:flex;align-items:center;justify-content:center}
+.toggle:before,.toggle:after{content:"";position:absolute;border-radius:24px}
+.toggle:before{background:#8090a2;width:44px;height:26px}
+.toggle:after{background:white;width:20px;height:20px;left:5px;box-shadow:0 1px 3px #172b4240;transition:transform .16s}
+.toggle[aria-checked=true]:before{background:var(--accent)}
+.toggle[aria-checked=true]:after{transform:translateX(18px)}
+.syncPanel,.master,.trial,.warning{margin-top:14px}
+.syncPanel{padding-top:8px}
+.syncPanel #timerSync{padding:0 8px}
+.syncPanel #timerSync:disabled{background:none;color:var(--mute)}
+#timerSyncStatus{font-weight:600;color:var(--accent);margin:0 0 4px}
+.syncPanel p,.footnote,#result,.timerDraftNote{font-size:12px}
+.footnote{padding:12px 4px 0}
+.master h3{margin-bottom:3px}
+.master p{font-size:12px}
+.empty{text-align:center;padding:22px 0}
+.empty>.ico{margin:0 auto 8px;width:30px;height:30px;color:var(--accent)}
+.empty h3{display:block;margin-bottom:4px}
+.trial .row{margin:11px 0 8px}
+.sampleBox{position:relative;flex:1}
+.sampleBox span{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-weight:600;pointer-events:none}
+#sample{font-size:19px;font-weight:600;padding-right:45px}
+#simulate{min-height:48px;padding:0 21px;color:white;background:var(--accent)}
+.warning{border-radius:16px;background:#fff0dd;color:#813411;display:flex;width:100%;align-items:center;text-align:left;padding:12px 14px;gap:10px;border:1px solid #f6d4ad}
+.warning small{display:block;font-size:12px;color:#763216;margin-top:4px}
+.warning>span:last-child .ico{width:17px}
+.issueTag{display:block;font-size:11px;color:#893819;line-height:1.6;margin-top:5px;font-weight:650}
+.issueTag:before{content:"!";display:inline-grid;place-items:center;width:15px;height:15px;background:#ffe6cc;border-radius:50%;margin-right:4px}
+/* Editing and validation */
+label,.label{display:block;font-size:13px;line-height:1.5;font-weight:550;color:var(--mute);margin:12px 0 6px}
+select,input{display:block;height:48px;padding:0 12px;width:100%;min-width:0;background:var(--quiet);color:var(--ink);font-size:15px;border-radius:13px;border:1px solid #21395012}
+input[type=time]{font-size:clamp(16px,4.65vw,20px);padding:0 8px;min-height:50px;font-weight:560}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+.row>label{flex:1;min-width:0}
+.row>label select,.timerTimeGrid input{margin-top:5px}
+#shade,#conflictModal{display:flex;position:fixed;inset:0;align-items:flex-end;justify-content:center;background:#0c203b7d;z-index:10}
+#sheet{width:min(100%,var(--max));padding:10px var(--pad) calc(18px + var(--safe));background:#fff;border-radius:26px 26px 0 0;max-height:91vh;max-height:91dvh;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -12px 44px #14274030}
+#sheet:before{content:"";display:block;width:34px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 4px}
+.sheetHead{position:sticky;top:-10px;background:#fff;z-index:2;padding:5px 0;gap:8px}
+.sheetHead .round{background:var(--quiet)}
+.sheetHead h2{font-size:20px}
+#sheet .primary{margin-top:13px}
+.timerTimeGrid{margin:12px 0 3px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.timerTimeGrid label,.timerModeRow label{margin-top:0}
+.timerTimeGrid label{margin-bottom:0}
+.timerTimeGrid.single{grid-template-columns:minmax(0,1fr)}
+.timerModeRow{gap:7px}
+.timerModeRow select{padding:0 6px}
+.timerRollover{margin-top:5px;color:var(--accent);font-size:12px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days button{background:var(--quiet);border-radius:12px}
+.days button[aria-pressed=true],.controlChoices button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:650}
+.help{margin:11px 0}
+.error{font-size:13px;color:var(--danger);margin-top:7px}
+.danger{color:var(--danger)}
+.controlChoices{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.controlChoices button{border:1px solid var(--line);border-radius:15px;background:var(--quiet);min-height:51px}
+#conflictModal{z-index:20;align-items:center;padding:16px}
+#conflictDialog{padding:23px 20px 20px;background:white;border-radius:26px;width:min(100%,380px);max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 16px 44px #13264235}
+.alertIcon{width:44px;height:44px;border-radius:16px;background:#ffebd3;color:#99390f;margin:auto}
+.alertIcon .ico{width:25px;height:25px}
+#conflictTitle{text-align:center;margin:9px auto 16px;font-size:21px}
+#conflictBody{padding:0 14px;background:var(--soft);border-radius:15px}
+#conflictBody p{color:var(--ink);font-size:14px;white-space:pre-line;padding:10px 0;font-weight:540}
+#conflictBody p+p{border-top:1px solid var(--line)}
+#conflictReason{font-size:13px;line-height:1.65;margin:14px 1px 17px}
+#toast{pointer-events:none;z-index:15;position:fixed;bottom:calc(var(--nav) + 12px + var(--safe));left:50%;transform:translateX(-50%);border-radius:15px;padding:11px 16px;width:max-content;max-width:91%;background:#142940;color:white;font-size:13px;box-shadow:0 5px 15px #09203d27}
+@media(max-width:374px){
+ :root{--pad:13px}
+ .summary{padding:16px}
+ .summaryText{max-width:76%}.summary p{font-size:11.5px}
+ .options,#additional{gap:4px}.extra{font-size:12px}.extra span{font-size:10.5px}
+ .entry{gap:7px}.entry strong{font-size:14px}.entry small{font-size:11.5px}
+ .card{padding-inline:12px}.line{gap:6px}.actionGlyph{width:32px;height:34px;border-radius:12px}
+ .actionGlyph .ico{width:18px}.route{font-size:11px}.primary{font-size:15px}
+ #modeRead{font-size:13px}
+ #oldWarnings{gap:3px}#oldWarnings button{font-size:12px}
+}
+@media(max-height:720px) and (orientation:portrait){
+ :root{--gauge:clamp(216px,63vw,256px);--nav:55px}
+ #hero{padding-top:12px;padding-bottom:14px}
+ .adjust{margin-top:0}.adjust button{width:45px}.controls{margin-top:10px}
+ .option{min-height:56px}.fanRow{margin:8px 0}.extra{min-height:63px;padding:4px 1px;gap:3px}
+ #additional{margin-bottom:10px}.primary{min-height:48px}#last{margin-top:5px}
+ .pageTitle{margin:10px 0}.summary{min-height:146px}
+}
+@media(min-width:660px) and (max-height:540px){
+ :root{--max:880px;--pad:16px;--nav:51px;--gauge:clamp(224px,31vw,282px)}
+ #remote{display:grid;grid-template-columns:minmax(245px,.96fr) minmax(312px,1.04fr);grid-template-areas:"hero controls" "hero extra" "hero send" "relay relay";align-items:center;gap:7px 16px}
+ #hero{grid-area:hero;margin:0;border-radius:20px}.controls{grid-area:controls;margin-top:10px}#additional{grid-area:extra;margin:0}#sendArea{grid-area:send}.relayCard{grid-area:relay}
+ .option{min-height:53px}.extra{min-height:64px;padding:5px 0}.fanRow{margin:7px 0 0}.primary{min-height:46px}
+ .adjust button{width:46px}#last{margin-top:4px}
+ #timer,#auto{max-width:550px;margin:auto}
+ #sheet{max-width:540px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:345px){
+ .tag{font-size:10.5px}.tag:before{display:none}
+ .timerRow .entry strong{font-size:16px}
+ .timerRow em{margin-left:4px;padding:1px 3px}
+ .timerTimeGrid input[type=time]{font-size:16px;padding:0 6px}
+}
+@media(max-height:610px) and (orientation:portrait){
+ :root{--gauge:clamp(194px,60vw,208px);--nav:52px}
+ #hero{padding-top:10px;padding-bottom:9px}
+ .controls{margin-top:8px}
+ .adjust button{width:44px}
+ #modeRead{font-size:12px;line-height:1.2}
+ #limits{font-size:10.5px;padding-bottom:7px}
+ .option{min-height:52px;gap:2px}.fanRow{margin:7px 0}
+ .extra{padding:3px 1px;gap:2px;min-height:60px}
+ #additional{margin-bottom:8px}
+ .primary{min-height:46px}
+ #last{font-size:11px;margin-top:4px}
+ .timerRollover{margin-top:2px}
+ #sheet label,#sheet .label{margin-top:8px}
+ #sheet select,#sheet input{height:44px;min-height:44px}
+ #sheet .timerTimeGrid{margin-top:1px}
+ #sheet .timerModeRow label{margin-top:0}
+}
+
+@media(max-height:610px){#sheet{max-height:95vh;max-height:95dvh}}
+
+/* R6 / changing seasons. Everything is a draft illustration. */
+#scene{background:#3d5075;--jetColor:#ccfbff;--inkFog:0;--cold:0;--warm:0;--aim:1;--spin:8s;--streak:2.8s;--drift:8s}
+#scene[data-scene=heat]{--jetColor:#ffd893}
+#scene[data-scene=auto]{--jetColor:#d7ccff}
+#scene[data-scene=fan]{--jetColor:#b1ffe2}
+#scene[data-scene=dry]{--jetColor:#99e9ff}
+#scene[data-speed=high]{--spin:3.8s;--streak:1.36s;--drift:5s}
+#scene[data-speed=medium]{--spin:6s;--streak:2.1s;--drift:7s}
+#scene[data-speed=low]{--spin:12s;--streak:4.2s;--drift:11s}
+#scene .sceneView{opacity:0;visibility:hidden}
+#scene .sceneView.current{opacity:1;visibility:visible}
+#scene .nightWash,#scene .nightSky{opacity:0}
+#scene[data-sleep=true] .nightWash,#scene[data-sleep=true] .nightSky{opacity:1}
+#scene[data-sleep=true] .solar{opacity:0}
+#scene .blueWash{opacity:var(--cold)}
+#scene .amberWash{opacity:var(--warm)}
+#scene .solar{transform:translateY(var(--rise))}
+#scene .secondSnow{opacity:var(--snow)}
+#scene .beads{opacity:var(--bead)}
+#scene .rainLine{opacity:.43}
+#scene .jetGlow{opacity:var(--flux)}
+#scene .sceneWind{opacity:var(--windOpacity)}
+#scene .ventAim{transform-origin:355px 50px;transform:scaleY(var(--aim))}
+#scene .airThread{stroke-dasharray:13 110}
+#scene[data-speed=low] :is(.lane2,.lane3,.lane4),#scene[data-speed=auto] :is(.lane3,.lane4),#scene[data-speed=medium] .lane4{opacity:0}
+#scene .splitVent{transform-origin:50px 35px}
+#scene .fin{transform-origin:50px 35px;transform:scaleY(var(--aim))}
+#scene[data-scene=off] :is(.splitVent,.fin){transform:scaleY(0)}
+#scene[data-scene=off] :is(.sceneWind,.statusDot){opacity:0}
+#scene[data-display=false] #sceneDisplay{opacity:0}
+#scene[data-display=unset] #sceneDisplay{opacity:.42}
+#scene[data-display=true] .statusDot{stroke:#009b9e}
+#scene[data-sleep=true] .indoorUnit{filter:brightness(.75) saturate(.85)}
+#scene[data-sleep=true] .sceneWind{opacity:.4}
+#scene .heatUp{stroke-dasharray:12 6 2 5}
+#scene .nightSky{transform:translateY(-5px)}
+#scene[data-sleep=true] .nightSky{transform:none}
+@media(prefers-reduced-motion:no-preference){
+ #scene .sceneView{transition:opacity .62s ease,visibility 0s .64s}
+ #scene .sceneView.current{transition:opacity .58s ease,visibility 0s}
+ #scene .distance,#scene .foreground{transform-origin:200px 130px;transition:transform 1.05s cubic-bezier(.2,.71,.2,1)}
+ #scene .sceneView:not(.current) .distance{transform:translateY(4px) scale(1.04)}
+ #scene .sceneView:not(.current) .foreground{transform:translateY(-5px) scale(1.08)}
+ #scene :is(.airLane,.sceneWind,.jetGlow,.blueWash,.amberWash,.secondSnow,.beads,.solar,#sceneDisplay,.fin,.splitVent,.ventAim){transition:opacity .34s,transform .44s cubic-bezier(.22,.74,.18,1)}
+ #scene .nightSky,#scene .nightWash,#scene .indoorUnit{transition:opacity 1s,transform 1s ease,filter .85s}
+ #scene .airThread{animation:sceneAir var(--streak) linear infinite}
+ #scene .lane2 .airThread{animation-delay:-.8s}
+ #scene .lane3 .airThread{animation-delay:-1.3s}
+ #scene .lane4 .airThread{animation-delay:-.24s}
+ #scene[data-swing=true] :is(.ventAim,.fin){animation:sceneSweep 5s ease-in-out infinite alternate}
+ #scene .heatUp{animation:sceneSteam var(--drift) linear infinite}
+ #scene .heatLift{animation:sceneLift var(--drift) ease-in-out infinite}
+ #scene .snowDrift{animation:sceneFloat var(--drift) linear infinite}
+ #scene .secondSnow{animation-delay:-3.6s}
+ #scene .rotor{animation:sceneRoll var(--spin) linear infinite}
+ #scene .meadowRush{transform-origin:180px 275px;animation:sceneGrass var(--streak) ease-in-out infinite alternate}
+ #scene .seedFlight{animation:scenePetal var(--drift) ease-in-out infinite}
+ #scene .rainLine{animation:sceneRain 3s linear infinite}
+ #scene .beadRun{animation:sceneBead 6.3s ease-in infinite}
+ #scene .beadRun.later{animation-delay:-2.1s}
+ #scene .beadRun.last{animation-delay:-4.2s}
+ #scene .cityBoat{animation:sceneFerry 17s ease-in-out infinite alternate}
+ #scene .aurora{animation:sceneAurora 7s ease-in-out infinite alternate}
+ #scene .sceneView:not(.current) *,#scene[data-scene=off] *,#scene[data-sleep=true] .sceneView *{animation-play-state:paused}
+}
+@keyframes sceneAir{to{stroke-dashoffset:-123}}
+@keyframes sceneSweep{from{transform:scaleY(.55)}to{transform:scaleY(1.22)}}
+@keyframes sceneSteam{to{stroke-dashoffset:-100}}
+@keyframes sceneLift{0%,100%{opacity:0}25%,60%{opacity:.92}to{transform:translate(5px,-31px)}}
+@keyframes sceneFloat{from{transform:translate(0,-56px)}to{transform:translate(0,0)}}
+@keyframes sceneRoll{to{transform:rotate(360deg)}}
+@keyframes sceneGrass{to{transform:skewX(-5deg)}}
+@keyframes scenePetal{0%{opacity:0;transform:translate(-26px,5px)}28%,68%{opacity:1}100%{opacity:0;transform:translate(38px,-25px) rotate(-4deg)}}
+@keyframes sceneRain{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes sceneBead{0%{opacity:0}21%,54%{opacity:1;transform:translateY(1px)}89%,100%{opacity:0;transform:translateY(26px)}}
+@keyframes sceneFerry{to{transform:translate(21px,2px)}}
+@keyframes sceneAurora{from{opacity:.34}to{opacity:.95;transform:translate(-14px,9px)}}
+/* End R6 landscape */
+</style>
+</head>
+<body data-mode="heat" data-page="remote">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols" width="0" height="0">
+ <defs>
+  <linearGradient id="dusk" x1="0" y1=".1" x2=".89" y2=".45"><stop stop-color="#172549"/><stop offset=".43" stop-color="#2a3e79"/><stop offset=".73" stop-color="#7762a5"/><stop offset="1" stop-color="#f29579"/></linearGradient>
+  <linearGradient id="lake" x1=".1" x2=".87" y1=".45" y2=".5"><stop stop-color="#192f5e"/><stop offset=".7" stop-color="#51588f"/><stop offset="1" stop-color="#ea8f99"/></linearGradient>
+  <linearGradient id="bottom" x1="0" y1=".35" x2="0" y2=".92"><stop stop-color="#162444" stop-opacity="0"/><stop offset="1" stop-color="#162444" stop-opacity=".88"/></linearGradient>
+  <linearGradient id="summer" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#103845"/><stop offset=".51" stop-color="#165f65"/><stop offset=".85" stop-color="#50b09b"/><stop offset="1" stop-color="#89cf9c"/></linearGradient>
+  <linearGradient id="leafLight" x1=".1" x2="1" y2=".9"><stop stop-color="#d6e788"/><stop offset=".69" stop-color="#64bb76"/><stop offset="1" stop-color="#1c9277"/></linearGradient>
+  <linearGradient id="bottomGreen" x1="0" y1=".45" x2="0" y2="1"><stop stop-color="#062e3c" stop-opacity="0"/><stop offset="1" stop-color="#062e3c" stop-opacity=".86"/></linearGradient>
+  <linearGradient id="spectrum" x1="0" x2="0" y2="1"><stop stop-color="#ffd891"/><stop offset="1" stop-color="#f18755"/></linearGradient>
+  <g id="pine"><path d="M0 0L-2-8H-11L-6-13H-10L-5-20H-8L0-34L8-20H5L11-13H7L12-8H2L1 0Z"/></g>
+  <g id="daybreak">
+   <rect width="360" height="172" fill="url(#dusk)"/>
+   <g fill="#fff5d3" opacity=".84">
+    <circle cx="149" cy="23" r="1.2"/><circle cx="219" cy="53" r="1"/><circle cx="253" cy="21" r="1"/><circle cx="188" cy="12" r=".9"/><circle cx="262" cy="45" r=".7"/>
+    <path d="M183 27l1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM230 10l1 2 2 1-2 1-1 2-1-2-2-1 2-1Z"/>
+    <path d="M206 24a8 8 0 1 0 10 10a9 9 0 0 1-10-10Z"/>
+   </g>
+   <circle cx="293" cy="58" r="49" fill="#ffbc95" opacity=".2"/><circle cx="293" cy="58" r="34" fill="#ffe58b" opacity=".2"/>
+   <circle cx="293" cy="58" r="25" fill="#ffeda9"/>
+   <path d="M247 53h53l-6 2h-40Zm52-11h43l-5 2h-33Z" fill="#ffd4b7" opacity=".82"/>
+   <path fill="#885a88" d="M125 108l57-30 24 5 44-24 26 16 13-5 21 11 32-26 21 11v55H125Z"/>
+   <path fill="#525485" d="M94 127l74-44 29-8 60 17 23-11 25 3 55-38v81Z"/>
+   <path fill="url(#lake)" d="M121 89H360v56H121Z"/>
+   <path fill="#2d4067" d="M81 112l84-47 75 20 25 10-46 4-31 22Zm279-61-35 28-22 11 33 6 24-1Z"/>
+   <path fill="#f5b6a7" d="M267 91h39l-34 2Zm12 5h25l-7 2h-15Zm-11 5h36l5 2h-45Zm4 6h15l5 2h-28Z"/>
+   <g fill="#202f51">
+    <path d="M0 96L116 75L181 97L250 111L301 108L360 91V172H0Z"/>
+    <use href="#pine" transform="translate(347 99) scale(1.15)"/><use href="#pine" transform="translate(332 105) scale(.87)"/><use href="#pine" transform="translate(320 108) scale(.62)"/>
+    <use href="#pine" transform="translate(190 105) scale(.85)"/><use href="#pine" transform="translate(179 101) scale(.51)"/><use href="#pine" transform="translate(203 103) scale(.47)"/>
+    <path d="M228 104V85L241 75L253 85V107ZM239 74L258 75L271 86H252Z"/>
+   </g>
+   <path d="M253 86H269V106H253Z" fill="#30385a"/><path d="M233 89h5v7h-5zm10 0h5v7h-5zm16 1h5v7h-5z" fill="#ffd38a"/>
+   <path d="M224 87L240 73L255 86" stroke="#ffb987" stroke-width="2" fill="none"/>
+   <rect width="360" height="172" fill="url(#bottom)"/>
+  </g>
+  <g id="grove">
+   <rect width="360" height="172" fill="url(#summer)"/>
+   <circle cx="295" cy="56" r="84" fill="#d4ffdd" opacity=".08"/><circle cx="295" cy="56" r="60" fill="#d4ffdd" opacity=".11"/>
+   <circle cx="295" cy="56" r="42" fill="#c0f3d3" opacity=".26"/>
+   <path d="M178 104Q196 45 238 107T328 97T380 72V172H178Z" fill="#257a70"/>
+   <g fill="url(#leafLight)">
+    <path d="M242 113Q248 66 207 52Q196 88 242 113Z"/>
+    <path d="M252 112Q220 42 260 20Q284 58 252 112Z"/>
+    <path d="M318 115Q312 49 355 31Q373 79 318 115Z"/>
+    <path d="M346 41Q317 27 332 0H367Z"/>
+   </g>
+   <g fill="#137260"><path d="M237 113Q238 71 290 63Q280 113 237 113Z"/><path d="M304 119Q314 75 364 78V100Z"/></g>
+   <g fill="none" stroke="#e1f4be" stroke-width="1.3" stroke-opacity=".8"><path d="M250 117Q245 85 258 34M244 116Q225 80 213 65M238 115Q251 90 282 69M314 120Q340 77 352 47M305 120Q324 94 356 81"/></g>
+   <g fill="#fff" opacity=".68"><circle cx="218" cy="31" r="2"/><circle cx="224" cy="23" r="1.2"/><circle cx="277" cy="13" r="1.7"/><circle cx="311" cy="31" r="2.7"/></g>
+   <path d="M306 66a18 18 0 1 1-22 0V31a11 11 0 1 1 22 0Z" fill="#fff" stroke="#f2ffeb" stroke-width="3"/>
+   <path d="M300 70a12 12 0 1 1-10 0V48a5 5 0 0 1 10 0Z" fill="url(#spectrum)"/>
+   <path d="M310 40h10m-10 8h6m-6 8h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+   <path d="M0 103C124 83 185 123 278 107L360 97V176H0Z" fill="#135853" opacity=".87"/>
+   <rect width="360" height="172" fill="url(#bottomGreen)"/>
+  </g>
+ </defs>
+</svg>
+<main>
+<h1 class="srOnly">R6 飞利浦空调遥控</h1>
+<div id="storage" role="alert" hidden>无法写入本机，退出后修改可能丢失。</div>
+<div id="hold" class="between notice" hidden><div>手动控制中，定时和调温已暂停</div><button id="resume">恢复自动</button></div>
+<div id="oldWarnings" class="notice" hidden>
+ <span data-icon="alert"></span><button id="checkTime">指令时间冲突 <span data-icon="right"></span></button>
+ <button id="checkHeat">指令温度冲突 <span data-icon="right"></span></button>
+</div>
+<section id="remote" aria-label="遥控器">
+ <div id="hero">
+  <svg id="scene" class="room" aria-hidden="true" viewBox="0 0 400 282" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="dawnSky" x2=".05" y2="1"><stop stop-color="#b95254"/><stop offset=".24" stop-color="#fa975b"/><stop offset=".48" stop-color="#ffe2a4"/><stop offset="1" stop-color="#eb8049"/></linearGradient>
+  <linearGradient id="hotFar" x2="0" y2="1"><stop stop-color="#ac4f4b"/><stop offset=".74" stop-color="#f89c63"/></linearGradient>
+  <linearGradient id="hotNear" x2="0" y2="1"><stop stop-color="#68333d"/><stop offset="1" stop-color="#df6e3b"/></linearGradient>
+  <linearGradient id="hotGrass" x1="0" x2=".29" y2="1"><stop stop-color="#fba83d"/><stop offset=".45" stop-color="#b2532e"/><stop offset="1" stop-color="#391d30"/></linearGradient>
+  <radialGradient id="honey"><stop stop-color="#fffbdc"/><stop offset=".27" stop-color="#ffe997" stop-opacity=".9"/><stop offset=".58" stop-color="#ffbf4c" stop-opacity=".51"/><stop offset="1" stop-color="#ffbb45" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fog"><stop stop-color="#fffef0" stop-opacity=".81"/><stop offset="1" stop-color="#f2fbff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="iceSky" x2=".05" y2=".64"><stop stop-color="#075396"/><stop offset=".43" stop-color="#68bde6"/><stop offset=".95" stop-color="#f3f9ff"/></linearGradient>
+  <linearGradient id="iceRock" x2=".24" y2="1"><stop stop-color="#345e99"/><stop offset=".6" stop-color="#628ccc"/><stop offset="1" stop-color="#caeaff"/></linearGradient>
+  <linearGradient id="iceLake" x2=".03" y2="1"><stop stop-color="#6be0ea"/><stop offset=".38" stop-color="#279dc5"/><stop offset="1" stop-color="#052e57"/></linearGradient>
+  <linearGradient id="fanSky" x2=".12" y2=".66"><stop stop-color="#06829a"/><stop offset=".44" stop-color="#6bceb9"/><stop offset="1" stop-color="#fffaad"/></linearGradient>
+  <linearGradient id="meadow" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#dedf5b"/><stop offset=".41" stop-color="#99bd3e"/><stop offset=".72" stop-color="#2e8858"/><stop offset="1" stop-color="#095b54"/></linearGradient>
+  <linearGradient id="bladeEdge"><stop stop-color="#517f8b"/><stop offset=".63" stop-color="#fffef2"/><stop offset="1" stop-color="#ebfaf0"/></linearGradient>
+  <linearGradient id="rainSky" x1="0" y1=".12" x2=".11" y2=".86"><stop stop-color="#2c4f7e"/><stop offset=".39" stop-color="#8dbecd"/><stop offset=".68" stop-color="#c8e7e8"/><stop offset="1" stop-color="#365982"/></linearGradient>
+  <linearGradient id="rainLake" x2=".11" y2="1"><stop stop-color="#91cfdb"/><stop offset=".4" stop-color="#306f92"/><stop offset="1" stop-color="#102d59"/></linearGradient>
+  <linearGradient id="rainBead" x2=".08" y2="1"><stop stop-color="#0c284f" stop-opacity=".65"/><stop offset=".45" stop-color="#ace4fa" stop-opacity=".32"/><stop offset="1" stop-color="#edffff"/></linearGradient>
+  <linearGradient id="citySky" x2=".22" y2=".88"><stop stop-color="#192351"/><stop offset=".24" stop-color="#514a9b"/><stop offset=".47" stop-color="#a27abd"/><stop offset=".71" stop-color="#ffa992"/><stop offset="1" stop-color="#613e7b"/></linearGradient>
+  <linearGradient id="cityRiver" x2=".08" y2="1"><stop stop-color="#ec989c"/><stop offset=".27" stop-color="#99639d"/><stop offset=".61" stop-color="#563977"/><stop offset="1" stop-color="#191f4c"/></linearGradient>
+  <linearGradient id="towerSkin" x1="0" y1="0" x2=".24" y2="1"><stop stop-color="#b3b5ff"/><stop offset=".27" stop-color="#7363db"/><stop offset=".69" stop-color="#f58eac"/><stop offset="1" stop-color="#573479"/></linearGradient>
+  <linearGradient id="iris" x2=".09" y2="1"><stop stop-color="#90fbff" stop-opacity="0"/><stop offset=".72" stop-color="#6ae4dc" stop-opacity=".48"/><stop offset="1" stop-color="#d9fff1" stop-opacity="0"/></linearGradient>
+  <pattern id="windows" width="15" height="19" patternUnits="userSpaceOnUse">
+   <path stroke="#ffc49e" stroke-width="1.1" d="M1 1h2m5 0h3M5 4h2m5 0h2M1 10h2m1 0h3m2 0h2M4 13h3M1 17h2m9 0h2"/>
+   <path stroke="#a3d2ff" stroke-width="1" d="M1 4h2m5 0h3M1 7h1m2 0h3m4 0h3M8 13h2M5 17h2"/>
+  </pattern>
+  <linearGradient id="twilight" x2="0" y2="1"><stop stop-color="#071338" stop-opacity=".96"/><stop offset=".36" stop-color="#101d56" stop-opacity=".65"/><stop offset=".67" stop-color="#221c4a" stop-opacity=".53"/><stop offset="1" stop-color="#061c40" stop-opacity=".69"/></linearGradient>
+  <linearGradient id="coolFilm" x2=".21" y2="1"><stop stop-color="#3b71ca"/><stop offset=".47" stop-color="#83ddff"/><stop offset="1" stop-color="#335098" stop-opacity=".62"/></linearGradient>
+  <linearGradient id="warmFilm" x2=".21" y2="1"><stop stop-color="#ff884e"/><stop offset=".45" stop-color="#ffbb6f"/><stop offset="1" stop-color="#ff7449" stop-opacity=".67"/></linearGradient>
+  <linearGradient id="baseShade" x2="0" y1=".2" y2="1"><stop stop-color="#0b152a" stop-opacity="0"/><stop offset="1" stop-color="#0b152a" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="splitBody" x2=".07" y2="1"><stop stop-color="#f9feff"/><stop offset=".25" stop-color="#fff"/><stop offset=".9" stop-color="#d5dfe8"/><stop offset="1" stop-color="#94a1b3"/></linearGradient>
+  <linearGradient id="splitFin" x2=".16" y2="1"><stop stop-color="#647b93"/><stop offset="1" stop-color="#dfeaf5"/></linearGradient>
+  <linearGradient id="flowlight" x2=".07" y2="1"><stop stop-color="#fff" stop-opacity=".92"/><stop offset=".4" stop-color="var(--jetColor)" stop-opacity=".86"/><stop offset="1" stop-color="var(--jetColor)" stop-opacity="0"/></linearGradient>
+  <radialGradient id="splash"><stop stop-color="var(--jetColor)" stop-opacity=".75"/><stop offset="1" stop-color="var(--jetColor)" stop-opacity="0"/></radialGradient>
+  <radialGradient id="nightPearl" cx=".37" cy=".3" r=".7"><stop stop-color="#fffef4"/><stop offset=".65" stop-color="#e0edff"/><stop offset="1" stop-color="#93bde5"/></radialGradient>
+  <g id="flock" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M0 9q5-1 7 3q2-5 8-6M15 1q3 0 6 2q2-3 6-3M24 13q2 0 4 2q1-3 5-4"/></g>
+  <g id="cypress"><path d="M0 0l-.9-13Q-7-8-5-31q-.1-24 5-43q3.3 8 3.1 21Q6-42 5-20q0 7-3.8 9L1 0" fill="currentColor"/><path d="M-5-19Q-6-52 0-74l-.2 20-1.8 8-.4 16z" fill="#ffb841" opacity=".24"/></g>
+  <g id="firTree" fill="currentColor">
+   <path d="M-1.4 0l.5-12-6.4 1.2 2.1-2.4-10.4 3.1 4.1-4.3-8.2 1.5 9.6-8.1-3.5.9 5-4.8-8.7 2 4.7-3.5-3.1-.1 10.4-8.9-8.1 3 3.3-3.5-5.7 1.6 11-9.6-7 1.9 3.3-3.9-4.9 1.1 9-9.1-5.8 1.3 6.1-7.4-3.8.9 4.4-6.3-2.4 1L0-82l3.7 16-1.4-.4 4 7.2-3-.9 5.6 7.2-5.5-1 7.2 9-5.6-1.7 7.2 7.3-7.7-3 10 10.9-6.1-1.4 7.7 6.8-10.1-1.2L18-18.7l-6.4-1.4 8 7.3-8.7-2.4 3.5 4-9.9-2.2 2 2.5-5.1-1.1L2 0Z"/>
+   <path fill="#b6e8fc" opacity=".8" d="M0-82l-4.1 15L0-70l2.6 1.2ZM-3-59l-5 6 6-1 5 1-4-4ZM-5-45l-7 4 8-1 3-3ZM2-40l5 7 6 1-8-7ZM-8-34l-8 8 7-2 4-5ZM6-26l11 7-9-3ZM-8-20l-11 7 6-2Z"/>
+  </g>
+  <g id="turbineBlade"><path d="M-1.4 1Q-3-6-2.5-10L.3-43Q1-45 1.3-43L2-10Q2.4-6 1 0Z" fill="url(#bladeEdge)"/><path d="M.1-42l1.2-1 1 28-1 6z" fill="#fff"/></g>
+  <g id="turbineHead"><use href="#turbineBlade"/><use href="#turbineBlade" transform="rotate(120)"/><use href="#turbineBlade" transform="rotate(240)"/><circle r="3" fill="#fdfcf6"/><circle r="1" fill="#88ada1"/></g>
+  <g id="dew"><path d="M0-7C-1-5-5-1-4.2 3Q-3 7.6 1.4 6.4Q6 5 4 0Z" fill="url(#rainBead)" stroke="#d7fafc" stroke-width=".7" stroke-opacity=".65"/><ellipse cx="-1.6" cy="-1.5" rx=".9" ry="1.65" transform="rotate(22)" fill="white"/></g>
+  <g id="bamboo" fill="currentColor">
+   <path d="M0 0q10-15 21-13Q11-8 0 0M1 0q14-8 31-4Q19-1 1 0M0 0q17-4 29 12Q14 5 0 0M-2 0q10 4 14 20Q1 13-2 0M-4-1q0 9-9 19Q-11 5-4-1M-12-4q-9 16-22 20Q-24 2-12-4M-8-2q-5-14-15-15Q-15-7-8-2M-13-5q-14-4-23 2q16 1 23-2"/>
+  </g>
+  <g id="lily"><path d="M-21 1Q-12-6 10-2Q24 1 18 4Q6 8-15 4L-6 1Z" fill="currentColor"/><path d="M-17 .4Q6-6 19 2" fill="none" stroke="#e0f4c4" stroke-width=".7"/></g>
+  <g id="starMark" fill="white"><path d="M0-5Q0 0 4 0Q0 0 0 5Q0 0-4 0Q0 0 0-5"/></g>
+  <g id="fieldStars"><path stroke="#fcfffa" stroke-width="1.4" stroke-linecap="round" d="M367 43h.1M49 75h.1M362 18h.1M71 15h.1M88 15h.1M71 44h.1M329 19h.1M320 8h.1M69 21h.1M50 8h.1M67 28h.1M344 43h.1M374 34h.1M324 17h.1M27 23h.1M351 90h.1M0 59h.1M348 23h.1M358 78h.1M86 20h.1M313 71h.1M22 88h.1M31 36h.1M13 42h.1M332 83h.1M402 57h.1M338 18h.1M2 37h.1M369 10h.1"/></g>
+  <g id="sprayFlakes"><g id="snowTile"><path stroke="white" stroke-width="1.65" stroke-linecap="round" opacity=".84" d="M67 37h.1M379 10h.1M67 14h.1M308 34h.1M77 0h.1M330 53h.1M372 46h.1M30 35h.1M20 2h.1M41 45h.1M378 25h.1"/><path stroke="white" stroke-width="3" stroke-linecap="round" opacity=".61" d="M61 38h.1M389 41h.1M344 13h.1"/></g><use href="#snowTile" y="56"/><use href="#snowTile" y="112"/><use href="#snowTile" y="168"/><use href="#snowTile" y="224"/><use href="#snowTile" y="280"/></g>
+  <g id="rainThreads" stroke="#ccf2ff" stroke-linecap="round" stroke-width=".8"><g id="rainTile"><path d="M38 36l-1 10M357 54l-1 11M398 20l-1 4M331 16l-1 4M5 7l-1 6M44 27l-1 10M11 49l-1 4M16 54l-1 11M320 37l-1 10M310 46l-1 13M323 13l-1 12M33 35l-1 13M399 54l-1 6M404 16l-1 6M22 5l-1 5M370 53l-1 9M321 23l-1 9M75 12l-1 10M402 46l-1 8M41 6l-1 10M374 1l-1 11M374 17l-1 11M90 53l-1 8M86 5l-1 6M404 26l-1 4"/></g><use href="#rainTile" y="56"/><use href="#rainTile" y="112"/><use href="#rainTile" y="168"/><use href="#rainTile" y="224"/><use href="#rainTile" y="280"/></g>
+  <g id="reflected" stroke="currentColor" stroke-linecap="round"><path stroke-width=".77" d="M347 58h24M387 20h25M71 20h12M379 45h10M365 19h16M91 37h14M324 18h19M74 70h25M29 1h22M329 11h14M395 42h20M64 19h20M361 56h6M344 49h10M313 21h8M93 59h10M353 71h20M314 17h5M347 54h19M358 34h26M49 12h9M24 11h19M91 5h22M74 4h14M72 61h23M59 56h10M48 54h23M79 25h5M373 64h12M5 37h5M91 0h27M3 55h20M73 66h21M19 47h18M398 57h16M363 19h14M50 45h25M327 4h19M380 63h5M329 42h5M21 54h27M88 33h18M2 54h13M361 74h13M10 0h11M18 26h16M341 27h12M366 49h20M11 49h16M333 34h20M320 52h27M332 41h9M76 7h4M63 61h15M80 0h20M383 68h21"/></g>
+  <g id="grassClump" stroke="currentColor" fill="none" stroke-linecap="round"><path d="M-3 0q-1 -8 9 -26M-28 0q-1 -8 7 -11M1 0q-1 -8 3 -20M-12 0q-1 -8 -2 -15M-28 0q-1 -8 5 -18M31 0q-1 -8 -9 -21M0 0q-1 -8 -8 -15M34 0q-1 -8 5 -16M18 0q-1 -8 11 -9M24 0q-1 -8 3 -13M12 0q-1 -8 -4 -16M-26 0q-1 -8 -5 -9M-31 0q-1 -8 -4 -24M3 0q-1 -8 -3 -12M-10 0q-1 -8 -8 -24M-12 0q-1 -8 -1 -17M-6 0q-1 -8 4 -11M-26 0q-1 -8 -1 -17M19 0q-1 -8 5 -16M21 0q-1 -8 -3 -12M30 0q-1 -8 -10 -25M-20 0q-1 -8 -6 -18M32 0q-1 -8 -2 -26M7 0q-1 -8 11 -24M-11 0q-1 -8 4 -24M0 0q-1 -8 -8 -14M-7 0q-1 -8 0 -16M25 0q-1 -8 0 -23M16 0q-1 -8 -4 -13M6 0q-1 -8 2 -28M22 0q-1 -8 0 -9M-25 0q-1 -8 2 -10M29 0q-1 -8 0 -27M-30 0q-1 -8 9 -21M0 0q-1 -8 -9 -9M-30 0q-1 -8 5 -21"/></g>
+ </defs>
+ <!-- 01. Autumn sunrise across a terraced valley. The villa chimney breathes. -->
+ <g class="sceneView view-heat">
+  <rect width="400" height="282" fill="url(#dawnSky)"/>
+  <g class="solar">
+   <circle cx="45" cy="71" r="85" fill="url(#honey)"/><circle cx="45" cy="71" r="20" fill="#fffbd3"/>
+  </g>
+  <g fill="#fff6cf" opacity=".5">
+   <path d="M0 68q26 4 44 0l58 1-67 3-35-1M7 53l29-1 28 1-40 1M0 31l46 2-32 1H0M328 92l72-4v4Z"/>
+   <path d="M0 82l24-1 46 3 11-1-51 3-30-1Z" opacity=".75"/>
+  </g>
+  <use href="#flock" color="#6d333f" transform="translate(54 24) scale(.81)"/>
+  <g class="distance">
+   <path fill="#e48755" d="M0 97l21 9 15-3 14 7 37-17 17 4 63-13 80 48 76-43 32 7 15-4 30-22v131H0Z"/>
+   <path fill="url(#hotFar)" d="M0 101Q8 96 29 111T92 122L300 90Q346 135 400 87V181H0Z"/>
+   <ellipse cx="53" cy="132" rx="105" ry="18" fill="url(#fog)" opacity=".76"/>
+   <path fill="url(#hotNear)" d="M0 146Q45 142 63 127Q94 106 141 125L291 172Q338 105 400 117V205H0Z"/>
+   <g color="#823c39"><use href="#cypress" transform="translate(51 137) scale(.17)"/><use href="#cypress" transform="translate(46 140) scale(.13)"/><use href="#cypress" transform="translate(55 135) scale(.12)"/><use href="#cypress" transform="translate(59 132) scale(.15)"/></g>
+   <ellipse cx="376" cy="165" rx="136" ry="39" fill="url(#fog)" opacity=".54"/>
+   <path d="M0 148Q40 151 109 178L321 191Q341 151 400 138V219H0Z" fill="#9b463c"/>
+   <path d="M0 144Q67 151 92 174L0 161ZM400 137Q356 156 346 164Q362 146 400 137" fill="#ed9659"/>
+   <path d="M4 150l57 14m-63-7 68 9m292-3 46-13m-51 19 57-9" stroke="#e8894b" fill="none" opacity=".7"/>
+  </g>
+  <path d="M0 180Q51 163 105 172L290 211Q340 187 400 171V282H0Z" fill="#eb9448"/>
+  <g class="foreground">
+   <g color="#522637"><use href="#cypress" transform="translate(6 198) scale(1.1)"/><use href="#cypress" transform="translate(18 196) scale(.75)"/><use href="#cypress" transform="translate(366 198) scale(.84)"/><use href="#cypress" transform="translate(381 197) scale(1.28)"/><use href="#cypress" transform="translate(395 195) scale(.98)"/></g>
+   <g stroke="#fff8d5" fill="none" stroke-linecap="round" opacity=".68">
+    <path class="heatUp" d="M51 165q-7-8 0-16t-2-14q-6-6 0-14T39 105" stroke-width="2.7"/>
+    <path class="heatUp" d="M54 162q-5-8 1-15t-1-12q-8-9-1-14" stroke-width="1.5"/>
+   </g>
+   <path d="M49 164h5v12h-5z" fill="#8d4540"/><path d="M47 164h9" fill="none" stroke="#542b37" stroke-width="2"/>
+   <path d="M21 198v-17l12-11 12 11v17Z" fill="#ffcd7a"/>
+   <path d="M44 181h24v16H44" fill="#8f3f38"/><path d="M18 182l15-14h24l14 14H43l-10-10-11 10Z" fill="#582837"/>
+   <path fill="#482435" d="M30 197v-10h5v10Zm-5-12h3v5h-3Zm12 0h3v5h-3Z"/>
+   <path fill="#ffcf65" d="M47 185h4v6h-4zm9 0h4v6h-4z"/>
+   <path d="M0 191q68 2 105 16l195 5 54-21 46-9v100H0Z" fill="url(#hotGrass)"/>
+   <path d="M0 204q38-4 94 4Q38 200 0 202m400-12q-32 7-71 22 35-10 71-17M0 217q48-13 69-8-47 1-69 19Z" fill="#ffbf53" opacity=".78"/>
+   <path d="M0 253Q72 218 108 233L342 258Q373 211 400 208V282H0Z" fill="#652e34"/>
+   <g color="#371f31"><use href="#grassClump" transform="translate(28 272) scale(1.38)"/><use href="#grassClump" transform="translate(385 267) scale(-1.8 1.84)"/></g>
+   <g color="#e79349"><use href="#grassClump" transform="translate(31 271) scale(1.1 .7)"/><use href="#grassClump" transform="translate(387 276) scale(-1.45 1.25)"/></g>
+   <g class="heatLift" fill="#ffdc83"><circle cx="28" cy="215" r="1.2"/><circle cx="12" cy="228" r="1.8"/><circle cx="48" cy="208" r="1.4"/><circle cx="372" cy="207" r="1.3"/><circle cx="390" cy="176" r="1.8"/><circle cx="366" cy="193" r="1.3"/></g>
+  </g>
+ </g>
+ <!-- 02. Blue hour at a glacier lake, ice spires, scattered flakes and pines. -->
+ <g class="sceneView view-cool">
+  <rect width="400" height="282" fill="url(#iceSky)"/>
+  <g class="distance">
+   <ellipse cx="63" cy="48" rx="89" ry="6" fill="url(#fog)" opacity=".8"/>
+   <ellipse cx="19" cy="32" rx="76" ry="4" fill="url(#fog)"/>
+   <path fill="#cce4f1" d="M0 103l17-6 22-27 21 22L94 49l45 44 160 56 61-63 12 20 28-42v98H0Z"/>
+   <path fill="url(#iceRock)" d="M0 114l12-14 9-16 6-3 10-20 3 5 8 19 9 8 14 18 14 15 12-7 18 10L279 61l61 55 11-16 12-5 9-15 28 43v71H0Z"/>
+   <path fill="#f4feff" d="M0 114l12-14 9-16 6-3 10-20-2 13-6 16-1 6-6 3-4 14 2-18-10 19 2-8ZM37 61l3 5 8 19 9 8 14 18-11-7 4 11-14-18-1-8-6-9-2 8Zm2 16-3 16-4 4-2 17 1-13 4-5zM340 116l11-16 12-5 9-15 2 17-7 8-3-4-7 3Z"/>
+   <path fill="#8fb7df" d="M36 78l-4 25-13 13-7 14-7-4 19-23ZM43 83l4 12 10 20 17 17-15-9-15-23Z"/>
+   <path fill="#37649d" d="M0 119l26 11 26-16 17 12 40 18 205-4 61-22 25-18v86H0Z"/>
+   <path fill="#a4d6ef" d="M32 131l20-17 17 12-12-2-5-6ZM355 134l45-34v12l-20 5Z"/>
+   <ellipse cx="42" cy="154" rx="96" ry="24" fill="url(#fog)" opacity=".76"/>
+   <ellipse cx="370" cy="157" rx="86" ry="22" fill="url(#fog)"/>
+  </g>
+  <rect y="162" width="400" height="120" fill="url(#iceLake)"/>
+  <path fill="#c9f8ff" opacity=".63" d="M0 162h84l-17 9-15 1-18 13-9-6-7-11L0 169Zm400 0h-80l29 12 12 19 11-22Z"/>
+  <use href="#reflected" color="#e4fdff" opacity=".62" transform="translate(2 165)"/>
+  <path d="M0 119l6 6 3-6 13 21 32 14 9 11H0ZM400 136q-55 5-90 41l90 1Z" fill="#1b537a"/>
+  <g color="#1d5279"><use href="#firTree" transform="translate(16 149) scale(.38)"/><use href="#firTree" transform="translate(28 155) scale(.3)"/><use href="#firTree" transform="translate(39 159) scale(.24)"/><use href="#firTree" transform="translate(345 167) scale(.33)"/></g>
+  <path d="M0 164h29l13-4 21 5h-16l-24 3H0Zm0 48 15-8 35 1-15 4 1 5-36 3Z" fill="#e7faff"/>
+  <g class="foreground">
+   <g color="#0b3c64"><use href="#firTree" transform="translate(366 217) scale(.96)"/><use href="#firTree" transform="translate(394 239) scale(1.64)"/><use href="#firTree" transform="translate(349 229) scale(.66)"/></g>
+   <path d="M400 183l-27 23-17 3-40 22 84 19ZM0 198l21 34 53 21 36 27H0Z" fill="#09284a"/>
+   <path d="M400 195l-26 13-17 1-23 16 25-7 18-2 9-5 14-2ZM0 226l18 4 32 13 52 27L24 282H0Z" fill="#dbf4ff"/>
+   <path d="M0 250L45 242l47 28L340 229l60-15v68H0Z" fill="#83b5d0"/>
+   <path d="M0 267q53-31 106-13l169 10 125-40v58H0Z" fill="#dcf5ff"/>
+   <g color="#102e48"><use href="#firTree" transform="translate(6 255) scale(.91)"/><use href="#firTree" transform="translate(30 259) scale(.56)"/><use href="#firTree" transform="translate(388 275) scale(.86)"/></g>
+  </g>
+  <g class="snowField"><g class="snowDrift"><use href="#sprayFlakes"/></g>
+   <g class="snowDrift secondSnow"><use href="#sprayFlakes" transform="translate(393 16) scale(-1 1)"/></g></g>
+ </g>
+ <!-- 03. A sea of grass and feather-light wind turbines. -->
+ <g class="sceneView view-fan">
+  <rect width="400" height="282" fill="url(#fanSky)"/>
+  <g class="distance">
+   <ellipse cx="23" cy="38" rx="85" ry="12" fill="url(#fog)" opacity=".6"/>
+   <path d="M0 47q23-8 61-5L0 50ZM28 53q28-7 55-4Z" fill="#f8ffff" opacity=".72"/>
+   <use href="#flock" color="#1c6569" transform="translate(53 29)"/>
+   <ellipse cx="355" cy="116" rx="95" ry="22" fill="url(#fog)"/>
+   <path fill="#508e80" d="M0 148Q51 124 105 141L270 98Q371 141 400 112V199H0Z"/>
+   <path fill="#78ab67" d="M0 139Q53 161 122 133L266 121Q328 122 400 146V196H0Z"/>
+   <path fill="#cece60" d="M0 158Q41 151 96 156L336 161Q381 146 400 157V220H0Z"/>
+   <path fill="#327856" d="M0 167q59-18 123-7L215 168Q331 121 400 167v28H0Z"/>
+  </g>
+  <path fill="url(#bladeEdge)" d="M41 95h2l2 82h-6Z"/>
+  <g transform="translate(42 95)"><g class="rotor"><use href="#turbineHead"/></g></g>
+  <path fill="url(#bladeEdge)" d="M361 132h1.45l1 43h-3.5Z"/>
+  <g transform="translate(361.8 132) scale(.57) rotate(21)"><g class="rotor"><use href="#turbineHead"/></g></g>
+  <path fill="url(#meadow)" d="M0 177q52 6 97-9L242 179q115 7 158-36v139H0Z"/>
+  <path d="M0 189q44 5 94-7m244-6q36-4 68-19M0 199q40 11 78 0" fill="none" stroke="#ffed8b" stroke-width="1.2" opacity=".73"/>
+  <g class="foreground">
+   <path d="M0 221 Q45 228 101 203L311 228Q382 218 400 178V282H0Z" fill="#18795e"/>
+   <path d="M0 228Q60 240 124 220L313 234q58 10 87-17v65H0Z" fill="#075751"/>
+   <g class="meadowRush">
+    <g color="#5eaf49"><use href="#grassClump" transform="translate(21 243) scale(1.9 1.6)"/><use href="#grassClump" transform="translate(374 238) scale(1.9 2.5)"/></g>
+    <g color="#083f43"><use href="#grassClump" transform="translate(20 281) scale(1.9 3.4)"/><use href="#grassClump" transform="translate(387 284) scale(2.5 3.8)"/></g>
+    <g color="#8ac243"><use href="#grassClump" transform="translate(20 280) scale(1.9 1.8)"/><use href="#grassClump" transform="translate(387 289) scale(2.5 2.4)"/></g>
+    <path stroke="#f9f3b0" fill="none" stroke-width="1.2" d="M13 247l11-40m19 23 6-16M6 241l6-14m359 41 14-71m-3 44 13-29"/>
+    <path d="M20 206l4 1-4-6 6 5 3-6-1 7 6-2-6 5-1 4-4-4-6 1zm365-7-7-1 4-3-3-4 6 4 3-9v8l8-4-6 7 5 4-8-2-2 5Z" fill="#fffbd5"/>
+    <path stroke="#ffdb54" stroke-linecap="round" stroke-width="4" d="M25 208h.4M385 197h1m-339 19h1m-37 12h1m26 21h1m355-36h1M32 198h1"/>
+   </g>
+   <g class="seedFlight" fill="#fffbd4"><path d="M5 157q8-12 13-7-3 6-13 7m13 16q8-14 15-9 0 4-15 9M384 151q12-12 15-7-2 4-15 7m-38 43q7-10 12-6-3 6-12 6"/></g>
+  </g>
+ </g>
+ <!-- 04. Rain on the glass, mist, wet bamboo and a rippling pond. -->
+ <g class="sceneView view-dry">
+  <rect width="400" height="282" fill="url(#rainSky)"/>
+  <g class="distance">
+   <path fill="#5c89a4" d="M0 90q18 3 37 27Q62 79 86 111T209 86q53 36 76 21t40 2Q351 80 400 87v94H0Z"/>
+   <ellipse cx="27" cy="124" rx="112" ry="32" fill="url(#fog)"/>
+   <path fill="#345c7b" d="M0 120q47 46 91-3L302 131q63 10 98-20v83H0Z"/>
+   <ellipse cx="41" cy="158" rx="154" ry="34" fill="url(#fog)"/>
+   <ellipse cx="357" cy="143" rx="110" ry="44" fill="url(#fog)" opacity=".71"/>
+   <path fill="#15445e" d="M0 150q13-5 21 7t10 8l12 4 21 4H0ZM400 139q-5 0-12 9t-16 5l-34 24h62Z"/>
+  </g>
+  <rect y="172" width="400" height="110" fill="url(#rainLake)"/>
+  <use href="#reflected" color="#e4fdff" opacity=".53" transform="translate(2 169)"/>
+  <g fill="none" stroke="#c2f9ff" opacity=".8">
+   <ellipse cx="45" cy="195" rx="17" ry="3.6"/><ellipse cx="45" cy="195" rx="9.6" ry="1.8"/>
+   <ellipse cx="378" cy="188" rx="12" ry="2.4"/><ellipse cx="358" cy="222" rx="31" ry="6"/>
+   <ellipse cx="21" cy="232" rx="26" ry="5"/><ellipse cx="21" cy="232" rx="14" ry="2.3"/>
+  </g>
+  <g class="foreground">
+   <g stroke="#0d3650" fill="none" stroke-linecap="round">
+    <path stroke-width="6.7" d="M-4 183Q8 133 11 85T22-8M402 226Q380 142 397 53"/>
+    <path stroke-width="2" d="M7 108Q31 66 48 70M12 72Q26 18 79 15M389 139q-17-30-38-29M394 167q4-30-32-30"/>
+   </g>
+   <g color="#103b4b">
+    <use href="#bamboo" transform="translate(29 43) rotate(-19)"/>
+    <use href="#bamboo" transform="translate(6 78) rotate(22) scale(.89)"/>
+    <use href="#bamboo" transform="translate(73 15) rotate(1) scale(.9)"/>
+    <use href="#bamboo" transform="translate(363 116) scale(-.96 .89) rotate(-3)"/>
+    <use href="#bamboo" transform="translate(382 149) rotate(21)"/>
+   </g>
+   <g color="#1b6970">
+    <use href="#bamboo" transform="translate(49 69) scale(.86) rotate(8)"/>
+    <use href="#bamboo" transform="translate(18 9) rotate(52) scale(1.5)"/>
+    <use href="#bamboo" transform="translate(396 88) rotate(-22)"/>
+    <use href="#bamboo" transform="translate(379 134) rotate(-12) scale(.85)"/>
+   </g>
+   <g color="#106364"><use href="#lily" transform="translate(20 217) rotate(5)"/><use href="#lily" transform="translate(376 208) rotate(-4) scale(1.4)"/></g>
+   <g color="#0b454e"><use href="#lily" transform="translate(18 249) rotate(2) scale(1.35)"/><use href="#lily" transform="translate(391 239) rotate(-3) scale(1.72)"/></g>
+   <path d="M361 207q-10-2-13-11l9 3q-5-6-2-12 5 2 8 7l2-12q8 5 7 13l8-7v12l7-4q-5 12-26 11Z" fill="#fee6ef"/>
+   <path d="M361 205l-2-10 6 5 3-9 3 8 7-2-8 9Z" fill="#ffacc3"/>
+  </g>
+  <g class="rainLine"><use href="#rainThreads"/></g>
+  <g class="beads">
+   <g class="beadRun"><use href="#dew" transform="translate(23 116) scale(1.1)"/><use href="#dew" transform="translate(62 43) scale(.61)"/><use href="#dew" transform="translate(371 129) scale(.84)"/></g>
+   <g class="beadRun later"><use href="#dew" transform="translate(48 89) scale(1.09)"/><use href="#dew" transform="translate(12 184) scale(.76)"/><use href="#dew" transform="translate(385 152) scale(.88)"/><use href="#dew" transform="translate(344 98) scale(.6)"/></g>
+   <g class="beadRun last"><use href="#dew" transform="translate(52 134) scale(.76)"/><use href="#dew" transform="translate(32 31) scale(.71)"/><use href="#dew" transform="translate(355 187) scale(.92)"/></g>
+  </g>
+ </g>
+ <!-- 05. Nightfall over the Pearl River. The sky changes with the setpoint. -->
+ <g class="sceneView view-auto">
+  <rect width="400" height="282" fill="url(#citySky)"/>
+  <g class="distance">
+   <g class="aurora"><path fill="url(#iris)" d="M-20 32q32 87 67 23T134 4l-8 67q-40-54-61 3T-20 94ZM296 12q55 85 120 68l-2 40q-74 3-114-60Z"/></g>
+   <use href="#fieldStars" opacity=".72"/>
+   <g class="solar">
+    <circle cx="62" cy="57" r="38" fill="url(#honey)" opacity=".72"/>
+    <circle cx="62" cy="57" r="14" fill="#ffedc6"/>
+    <path d="M30 63h66L54 67Z" fill="#deacd3" opacity=".84"/>
+   </g>
+   <path d="M0 94q37 6 65 0L2 98M21 78q52 2 67-3L62 80ZM293 100l113 12-8 5Z" fill="#eac7eb" opacity=".44"/>
+   <path fill="#886293" d="M0 157l35-8 15 7 44-14 41 11 155 12 19-16 54 10 37-16v62H0Z"/>
+   <path fill="#58467d" d="M0 171h14v-14h7v9h13v4h4v-27h9v20h7v-8h12v9h4v-32h12v41h5v-28h21l199 18h33v-16h7v-13h6v18h17v-4h10v-14h7v11h14v56H0Z"/>
+  </g>
+  <rect y="191" width="400" height="91" fill="url(#cityRiver)"/>
+  <g opacity=".62">
+   <path fill="#fcb188" d="M25 189l15 1 4 6-8 3 10-.1-14 8 6 3-7 16-5-26-6-4 8-1ZM357 190l19 2-7 3 8 4-12 6-4 13-6-16 8-3Z"/>
+   <path fill="#45bdf3" d="M3 190h8l3 16-4 15-4-11ZM49 188l8 2 2 11-9 11 4-13ZM381 183l11 10-7 24-7-15Z"/>
+  </g>
+  <use href="#reflected" color="#ffefe4" opacity=".7" transform="translate(0 191) scale(1 .84)"/>
+  <path fill="#2a2858" d="M0 125h13v56h7v-11h12v17h14v-13h11v-14h3v-25h14v29h13v-5h18l8 37H0ZM311 197v-47h18V172h6v-46h9v-25h4v18h5v23h9v-15h8v42h7v-46h6v-8h12v35h5v47Z"/>
+  <path fill="url(#windows)" d="M0 126h11v53H0ZM47 175h8v13H47Zm14-39h12v52H61Zm275 5h15v44h-15Zm27-12h6v49h-6Zm15-5h16v55h-16Z"/>
+  <path stroke="#ffcba3" stroke-width="1.3" d="M1 126h11m49 9h13m273-31v20m47-7v24"/>
+  <g class="foreground">
+   <path stroke="#ffccba" stroke-width="1.2" d="M32 48v42"/>
+   <path d="M30 62h4v19h-4zM24 87Q39 126 18 191h28Q25 120 40 87" fill="#292253"/>
+   <path d="M25 84q15 39-5 103h24Q26 123 39 84Z" fill="url(#towerSkin)"/>
+   <path fill="none" stroke="#f8c8d8" stroke-width=".84" d="M25 86l13 13-8 13 6 8-6 10 7 9-10 10 13 10-18 10 22 15M39 86L27 99l8 13-6 8 6 10-7 9 10 10-13 10 18 10-22 15M23 86q10 2 18 0m-15 7h12M26 154h12"/>
+   <path stroke="#ffbca1" stroke-width="1" d="M18 189h29M29 78h6M30 67h4"/>
+   <circle cx="32" cy="48" r="1.5" fill="#ff885a"/>
+   <path d="M312 191q37-20 90-30M312 192l41-5q28-5 50-20M350 192v-14m20 .5v11m19-17v13" stroke="#be7a9f" fill="none" stroke-width="2.3"/>
+   <path d="M400 159q-54 11-88 31" stroke="#ffddad" stroke-dasharray="1 3" fill="none" stroke-width="1.5"/>
+   <path d="M0 251Q52 237 130 271L351 260l49-39v62H0Z" fill="#1b1740"/>
+   <path d="M6 251l71-12m272 27 53-44" fill="none" stroke="#ebab8e" stroke-width="1.5"/>
+   <g class="cityBoat"><path d="M8 217h32l-9 5H13Z" fill="#201742"/><path d="M15 217v-5h17l4 5M22 211v-3h6v3" fill="#eec3cc"/><path stroke="#663d76" stroke-width="2" d="M17 214h14"/><path fill="#ffccb8" d="M3 224h28l-13 1zm2 3h16l-9 1Z"/></g>
+  </g>
+ </g>
+ <!-- Atmospheric lighting follows the draft, not a live sensor. -->
+ <rect class="blueWash" width="400" height="282" fill="url(#coolFilm)"/>
+ <rect class="amberWash" width="400" height="282" fill="url(#warmFilm)"/>
+ <rect class="nightWash" width="400" height="282" fill="url(#twilight)"/>
+ <g class="nightSky">
+  <use href="#fieldStars"/><use href="#starMark" transform="translate(17 19) scale(.75)"/>
+  <use href="#starMark" transform="translate(73 61)"/><use href="#starMark" transform="translate(378 81) scale(.7)"/>
+  <circle cx="47" cy="38" r="44" fill="url(#fog)" opacity=".52"/>
+  <path fill="url(#nightPearl)" d="M48 21A16.5 16.5 0 1 0 64 42A17 17 0 0 1 48 21Z"/>
+ </g>
+ <rect width="400" height="282" fill="url(#baseShade)" opacity=".37"/>
+ <!-- A compact indoor unit as a live preview of the chosen settings. -->
+ <g class="sceneWind">
+  <ellipse class="jetGlow" cx="363" cy="68" rx="58" ry="54" fill="url(#splash)"/>
+  <g class="ventAim">
+   <path d="M320 49H383Q411 113 326 149l-28-27q52-41 22-73Z" fill="url(#flowlight)" opacity=".34"/>
+   <g fill="none" stroke="url(#flowlight)" stroke-linecap="round">
+    <g class="airLane">
+     <path d="M359 50C383 100 362 95 328 147" stroke-width="1.8"/>
+     <path d="M359 50C383 100 362 95 328 147" stroke-width="3.3" class="airThread"/>
+    </g>
+    <g class="airLane lane2">
+     <path d="M345 50C365 90 355 97 317 134" stroke-width="1.5"/>
+     <path d="M345 50C365 90 355 97 317 134" stroke-width="2.8" class="airThread"/>
+    </g>
+    <g class="airLane lane3">
+     <path d="M373 50C392 92 381 111 352 145" stroke-width="1.45"/>
+     <path d="M373 50C392 92 381 111 352 145" stroke-width="2.9" class="airThread"/>
+    </g>
+    <g class="airLane lane4">
+     <path d="M333 50C347 91 339 94 312 111" stroke-width="1.4"/>
+     <path d="M333 50C347 91 339 94 312 111" stroke-width="2.8" class="airThread"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <g class="indoorUnit" transform="translate(286 11)">
+  <rect x="0" y="3" width="104" height="40" rx="9" fill="#0f2541" opacity=".16"/>
+  <rect x="0" y="5" width="104" height="40" rx="9" fill="#0f2541" opacity=".08"/>
+  <rect x="0" y="3" width="104" height="37" rx="8" fill="#8a97a6"/>
+  <rect width="104" height="37" rx="7" fill="url(#splitBody)" stroke="#fff" stroke-opacity=".72" stroke-width=".7"/>
+  <path d="M5 6h94" fill="none" stroke="white" stroke-width="1.4"/>
+  <path class="splitVent" d="M4 29H100Q99 37 92 37H13Q5 37 4 29Z" fill="#203446"/>
+  <path class="fin" d="M5 32H99L96 36H8Z" fill="url(#splitFin)"/>
+  <path d="M8 36H96L94 39H11Z" fill="#eff5f9"/>
+  <g id="sceneDisplay">
+   <rect x="61" y="6" width="35" height="19" rx="5" fill="#183b4d"/>
+   <text id="sceneDigits" x="79" y="20.6" font-family="Arial, sans-serif" text-anchor="middle" font-weight="600" font-size="14" fill="#c8ffff"></text>
+  </g>
+  <path class="statusDot" d="M12 17h.1" stroke="#507387" stroke-width="2.7" stroke-linecap="round"/>
+ </g>
+</svg>
+  <div class="instrument">
+   <div class="gauge" id="dial" role="slider" tabindex="0" aria-label="设定温度" aria-valuemin="16" aria-valuemax="30" aria-valuenow="24" aria-valuetext="24 摄氏度">
+    <svg viewBox="0 -5 300 204" aria-hidden="true">
+     <defs>
+      <radialGradient id="dialTone" cx=".26" cy=".09" r=".91">
+       <stop stop-color="var(--dialTop)"/><stop offset="1" stop-color="var(--dialEdge)"/>
+      </radialGradient>
+      <linearGradient id="arcColor" x1="0" y1=".8" x2=".9" y2=".1">
+       <stop stop-color="var(--arcStart)"/><stop offset=".95" stop-color="var(--arcEnd)"/>
+      </linearGradient>
+      <linearGradient id="polish" x1=".1" y1="0" x2=".74" y2=".94">
+       <stop stop-color="#fff" stop-opacity=".11"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/>
+       <stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/>
+      </linearGradient>
+     </defs>
+     <circle cx="150" cy="125.5" r="137" fill="url(#dialTone)" stroke="#fffffff0" stroke-width="2"/>
+     <circle cx="150" cy="125.5" r="133.5" fill="url(#polish)" stroke="#ffffff27" stroke-width="1"/>
+     <path id="shine" d="M34.38 192.25 A133.5 133.5 0 1 1 265.62 192.25" pathLength="100" stroke="#fff" stroke-linecap="round" stroke-width="2" fill="none" stroke-dasharray="14 100" opacity="0"/>
+     <path id="track" d="M43.48 187 A123 123 0 1 1 256.52 187" fill="none" stroke-linecap="round" stroke-width="10"/>
+     <path id="progress" d="M43.48 187 A123 123 0 1 1 256.52 187" stroke="url(#arcColor)" stroke-linecap="round" stroke-width="10" fill="none"/>
+     <g id="ticks" stroke-linecap="round"></g>
+     <circle id="knob" cx="43.48" cy="187" r="10" fill="#fff" stroke-width="4"/>
+    </svg>
+   </div>
+   <!-- A real button, not a child of the slider. Only the outer track handles temperature. -->
+   <button type="button" id="power" aria-label="电源" aria-describedby="draftLabel">
+    <span class="reading" aria-hidden="true">
+     <span id="modeRead"></span>
+     <span class="temp"><span id="temp"></span><span id="degree">°C</span></span>
+     <span id="scale"><span data-icon="power"></span>关机</span>
+    </span>
+    <span class="wake" aria-hidden="true"><span class="wakeIcon" data-icon="power"></span>点按开机</span>
+   </button>
+   <span id="draftLabel">待发送设置</span>
+  </div>
+  <div class="adjust">
+   <button id="minus" aria-label="降低一度" data-icon="minus"></button><span id="limits">滑动调温 · 16–30°C</span><button id="plus" aria-label="升高一度" data-icon="plus"></button>
+  </div>
+ </div>
+ <div class="controls">
+  <h2 class="srOnly">模式</h2>
+  <div class="options" id="modes" role="group" aria-label="模式"></div>
+  <div class="row fanRow"><h3><span data-icon="speed"></span>风速</h3><div class="segment" id="fans" role="group" aria-label="风速"></div></div>
+ </div>
+ <div id="additional" role="group" aria-label="独立功能"></div>
+ <div id="sendArea"><button id="send" class="primary"></button><p id="last" role="status" aria-live="polite"></p></div>
+ <div class="relayCard">
+  <div class="between"><h3><span data-icon="link"></span>控制链路</h3><button class="text" id="relayConfig">设置服务器 <span data-icon="right"></span></button></div>
+  <ol class="route" aria-label="手机 App 到空调的数据链路"><li>手机 App</li><li>服务器</li><li>Wi-Fi R6</li><li>红外</li><li>空调</li></ol>
+  <div class="between relayMeta">
+   <span class="tag" id="relayTag">离线演示 · 未连接设备</span>
+   <button id="history" class="text" aria-label="查看本机模拟记录"><span data-icon="history"></span>模拟记录</button>
+  </div>
+  <p id="relayHint">当前仅在本机模拟。</p>
+  <button class="text" id="relayQuery" hidden>查询上次命令</button>
+ </div>
+</section>
+<section id="timer" hidden>
+ <div class="between pageTitle"><h2>定时计划</h2><button class="add" id="addTimer"><span data-icon="plus"></span>添加计划</button></div>
+ <div class="summary timerSummary">
+  <svg class="landscape" viewBox="0 0 360 172" preserveAspectRatio="none" aria-hidden="true"><use href="#daybreak"/></svg>
+  <div class="summaryText">
+   <p>下次定时 <span id="nextDay"></span></p>
+   <h3 id="timerNext" role="status">暂无可执行计划</h3><p id="timerNextNote"></p>
+  </div>
+  <div class="graph" aria-label="今日时间轴，北京时间">
+   <div class="track"><div id="timeBars"></div><i id="clockNeedle"></i></div>
+   <div class="labels"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+  </div>
+ </div>
+ <button class="warning" id="timerWarning" hidden><span data-icon="alert"></span><span class="grow"><strong>指令时间冲突</strong><small id="timerProblem"></small></span><span data-icon="right"></span></button>
+ <div class="between sectionTitle"><h3>我的计划</h3><span>北京时间</span></div>
+ <div class="card entries" id="timers"></div>
+ <div class="card syncPanel">
+  <div class="between"><h3><span data-icon="sync"></span>计划同步</h3><button class="text" id="timerSync" disabled>同步计划</button></div>
+  <p id="timerSyncStatus" role="status">本机草稿 · 未同步</p>
+  <p>同步会替换整份定时，以控制板确认保存为准。离线演示只在手机前台模拟。</p>
+ </div>
+ <p class="footnote">一条计划可设开机和关机。启用的时段不能重叠，单独开关也不能插入时段或与其他动作同分钟。错过的动作不会补发。</p>
+</section>
+<section id="auto" hidden>
+ <div class="between pageTitle"><h2>自动调温</h2><button id="addRule" class="add"><span data-icon="plus"></span>添加规则</button></div>
+ <div id="rangeGraph" class="summary">
+  <svg class="landscape" viewBox="0 0 360 172" preserveAspectRatio="none" aria-hidden="true"><use href="#grove"/></svg>
+  <div class="summaryText"><p>温控区间 · 仅本机</p><h3 id="rangeLabel">设置温控区间</h3><p id="rangeDesc"></p></div>
+  <div class="graph" aria-label="温控阈值分布">
+   <div class="track"><b id="belowBar"></b><b id="aboveBar"></b><div id="marks"></div></div>
+   <div class="labels"><span id="rangeMin">16°</span><span>室温刻度</span><span id="rangeMax">30°</span></div>
+  </div>
+ </div>
+ <button class="warning" id="ruleWarning" hidden><span data-icon="alert"></span><span class="grow"><strong>指令温度冲突</strong><small id="ruleProblem"></small></span><span data-icon="right"></span></button>
+ <div class="card master"><div class="between"><div><h3>启用温控规则</h3><p id="autoStatus"></p></div><button id="automation" class="toggle" role="switch" aria-label="启用温控规则"></button></div></div>
+ <div class="between sectionTitle"><h3>我的规则</h3><span>同时检查阈值和目标</span></div>
+ <div id="rules" class="card entries"></div>
+ <div class="card trial">
+  <div class="between"><h3><span data-icon="thermo"></span>室温试算</h3><span>不读取传感器</span></div>
+  <label for="sample" class="srOnly">模拟室温（°C）</label>
+  <div class="row"><div class="sampleBox"><input id="sample" type="number" min="0" max="50" step="0.1" inputmode="decimal" value="29"><span>°C</span></div><button id="simulate" class="secondary">运行模拟</button></div>
+  <p id="result" aria-live="polite">每侧回差 0.5°C；仅当温差至少 0.1°C 且方向正确时才试算。两次动作至少间隔 5 分钟。</p>
+ </div>
+ <p class="footnote">规则不上传。手动确认后，需点「恢复自动」才能继续。</p>
+</section>
+</main>
+<nav aria-label="主要功能"><button id="nav-remote"><span data-icon="remote"></span>遥控</button><button id="nav-timer"><span data-icon="clock"></span>定时</button><button id="nav-auto"><span data-icon="tune"></span>自动</button></nav>
+<div id="shade" hidden><section role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"><div class="between sheetHead"><h2 id="sheetTitle"></h2><button id="close" class="round" aria-label="关闭" data-icon="close"></button></div><div id="editor"></div></section></div>
+<div id="conflictModal" hidden>
+ <section id="conflictDialog" role="alertdialog" aria-modal="true" aria-labelledby="conflictTitle" aria-describedby="conflictBody conflictReason">
+  <div class="alertIcon" data-icon="alert"></div><h2 id="conflictTitle"></h2>
+  <div id="conflictBody"></div><p id="conflictReason"></p><button id="conflictOK" class="primary">知道了</button>
+ </section>
+</div>
+<div role="status" id="toast" hidden></div>
+<script>
+/* Pure validation shared by editing, preview, local execution and the sync bridge.
+ * Inputs are schema-validated Beijing civil dates, ISO days 1 (Mon) ... 7 (Sun).
+ * A paired plan reserves both endpoint minutes. A standalone action reserves
+ * exactly one minute, including when it lands inside somebody else's window.
+ */
+const R6Conflicts = (() => {
+  'use strict';
+  const ALL_DAYS = 127;
+  const minute = hhmm => Number(hhmm.slice(0,2)) * 60 + Number(hhmm.slice(3));
+  const singleDay = d => 1 << (d - 1);
+  const dayMask = p => p.repeat === 'once'
+    ? singleDay(new Date(p.date+'T00:00:00Z').getUTCDay() || 7)
+    : p.repeat === 'daily' ? ALL_DAYS
+    : p.weekdays.reduce((mask,d) => mask | singleDay(d),0);
+
+  function segments(p) {
+    if (!p.enabled) return [];
+    const first = minute(p.onTime || p.offTime);
+    const last = minute(p.offTime || p.onTime);
+    const mask = dayMask(p), date = p.repeat === 'once' ? p.date : null;
+    if (last >= first) return [{ mask,date,lo:first,hi:last }];
+    const nextDate = date && new Date(Date.parse(date+'T00:00:00Z') + 86400000)
+      .toISOString().slice(0,10);
+    return [
+      { mask,date,lo:first,hi:1439 },
+      { mask:((mask << 1) & ALL_DAYS) | (mask >> 6),date:nextDate,lo:0,hi:last }
+    ];
+  }
+
+  function intersection(a,b) {
+    const mask = a.mask & b.mask;
+    if (!mask || (a.date && b.date && a.date !== b.date)) return null;
+    const lo = Math.max(a.lo,b.lo), hi = Math.min(a.hi,b.hi);
+    return lo <= hi ? {mask,date:a.date || b.date,lo,hi} : null;
+  }
+
+  function plans(list) {
+    const windows = list.map(segments), issues = [];
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i+1; j < list.length; j++) {
+        const overlaps = [];
+        for (const a of windows[i]) for (const b of windows[j]) {
+          const hit = intersection(a,b);
+          if (hit) overlaps.push(hit);
+        }
+        if (overlaps.length) issues.push({i,j,overlaps});
+      }
+    }
+    return issues;
+  }
+
+  // Use tenths for comparisons so e.g. 21.8 and 22.8 give exactly 1.0.
+  const tenths = t => Math.round(t * 10);
+  const hysteresis = 5, minGap = 2 * hysteresis;
+  // No target is supplied by the interval-only oracle. OFF and other
+  // non-thermal operations have no setpoint, but their triggers still count.
+  function thermal(r) {
+    return r.target && r.target.power && ['heat','cool'].includes(r.target.mode)
+      ? r.target.mode : null;
+  }
+  function invalidRule(r) {
+    const mode=thermal(r);
+    if (!mode) return null;
+    if ((mode==='heat') !== (r.condition==='below')) return 'direction';
+    const aim=tenths(r.target.tempC), threshold=tenths(r.threshold);
+    return (mode==='heat' ? aim<threshold : aim>threshold) ? 'setpoint' : null;
+  }
+  function rules(list) {
+    const issues=[];
+    // Aggregate all defects for each pair. A legacy 22 / 23 → 26 / 26
+    // must explain both early cooling and the impossible cooling setpoint.
+    for (let i=0;i<list.length;i++) {
+      const a=list[i];
+      if (!a.enabled) continue;
+      for (let j=i+1;j<list.length;j++) {
+        const b=list[j];
+        if (!b.enabled) continue;
+        if (a.condition===b.condition) {
+          issues.push({i,j,reason:'same'});
+          continue;
+        }
+        const [lo,hi]=a.condition==='below'?[i,j]:[j,i];
+        const low=list[lo],high=list[hi],L=tenths(low.threshold),H=tenths(high.threshold);
+        const gap=H-L;
+        if (gap<minGap) {
+          issues.push({i,j,reason:gap<0?'overlap':'gap',gap});
+          continue;
+        }
+        const heat=thermal(low)==='heat',cool=thermal(high)==='cool';
+        const sh=heat?tenths(low.target.tempC):null, sc=cool?tenths(high.target.tempC):null;
+        const faults=[];
+        if (heat && sh>H-hysteresis) faults.push('heatGuard');
+        if (cool && sc<L+hysteresis) faults.push('coolGuard');
+        if (heat && cool && sh>sc) faults.push('inverted');
+        if (faults.length) issues.push({i,j,lo,hi,reason:faults[0],faults});
+      }
+    }
+    for (let i=0;i<list.length;i++) {
+      if (!list[i].enabled) continue;
+      const reason=invalidRule(list[i]);
+      if (reason && !issues.some(h=>h.i===i||h.j===i)) issues.push({i,j:i,reason});
+    }
+    return issues;
+  }
+
+  // Callers must still validate the whole active rule set. A latch extends
+  // the hold band only: it is not permission to command a reversed target.
+  function canDrive(r,value) {
+    if (!r.enabled || !Number.isFinite(value) || invalidRule(r)) return false;
+    const mode=thermal(r);
+    if (!mode) return true;
+    const distance=tenths(r.target.tempC)-tenths(value);
+    return mode==='heat'?distance>=1:distance<=-1;
+  }
+
+  function matches(rule,value,latched) {
+    const delta = rule.id === latched ? hysteresis : 0;
+    const v = tenths(value), t = tenths(rule.threshold);
+    return rule.enabled && (rule.condition === 'below' ? v < t+delta : v > t-delta);
+  }
+
+  const blocked = issues => new Set(issues.flatMap(hit => [hit.i,hit.j]));
+  return Object.freeze({segments,plans,rules,matches,blocked,invalidRule,canDrive});
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = R6Conflicts;
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+ verticalPosition:'M3 5h18v5H3zM6 13h12M12 15v6m-3-3 3 3 3-3',
+ verticalSwing:'M4 4h16v5H4zM6 12q6 4 12 0M6 16q6 6 12 0M17 20h2v-3',
+ sleep:'M20 14A8.7 8.7 0 0 1 10 3a9 9 0 1 0 10 11M15 3h4l-4 5h4',
+ display:'M4 5h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M8 21h8M6 13h2m3 0h2m3 0h2',
+ auxHeat:'M6 21c-5-7 5-7 0-17M12 21c-5-7 5-7 0-17M18 21c-5-7 5-7 0-17',
+ alert:'M10.3 4a2 2 0 0 1 3.4 0l8.1 14a2 2 0 0 1-1.7 3H3.9a2 2 0 0 1-1.7-3ZM12 9v5m0 3v.3',
+ right:'M9 5l7 7-7 7',
+ check:'M4 12l5 5L20 6',
+ sync:'M3 11a9 9 0 0 1 16-5l2 3m0-5v5h-5M21 13a9 9 0 0 1-16 5l-2-3m0 5v-5h5',
+ link:'M10 13a5 5 0 0 0 7.5.5L21 10a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5L3 14a5 5 0 0 0 7 7l2-2',
+ thermo:'M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 9v8m0 1v-1m6-11h3m-3 4h2',
+ speed:'M3 16v2m6-7v7m6-11v11m6-15v15',
+ power:'M12 2v10M6.5 5.5a9 9 0 1 0 11 0',
+ edit:'M4 15 16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5',
+ cool:'M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.6 10.5l4.1-1.1-1.1-4.1M17.4 18.7l-1.1-4.1 4.1-1.1M3.34 17l17.32-10M3.6 13.5l4.1 1.1-1.1 4.1M17.4 5.3l-1.1 4.1 4.1 1.1',
+ heat:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+ fan:'M2 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3',
+ dry:'M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0c0-4-4-7-7-12zM9 14a3 3 0 0 0 3 3',
+ auto:'M3 11a9 9 0 0 1 16-5l2 3m0-5v5h-5M21 13a9 9 0 0 1-16 5l-2-3m0 5v-5h5M9 15l3-7 3 7m-5-2h4',
+ history:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2',
+ remote:'M8 6q4-3 8 0M5 3q7-5 14 0M8 11q0-2 2-2h4q2 0 2 2v9q0 2-2 2h-4q-2 0-2-2zM12 13v1m0 3v1',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',
+ tune:'M3 7h4m5 0h9M3 17h10m5 0h3M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ minus:'M4 12h16',plus:'M4 12h16M12 4v16',close:'M5 5l14 14M19 5 5 19',
+ send:'M4 5l17 7-17 7 2-7-2-7zM6 12h8'
+};
+const icon=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
+const modes={heat:'制热',auto:'自动',fan:'送风',dry:'除湿',cool:'制冷'}, fans={auto:'自动',low:'低',medium:'中',high:'高'}, days='一二三四五六日', key='r6.demo.v1';
+const copy=obj=>JSON.parse(JSON.stringify(obj)), pad=n=>String(n).padStart(2,'0'), hm=d=>pad(d.getHours())+':'+pad(d.getMinutes()), dateStr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const extraFields={
+ verticalPosition:{title:'风向',choices:[['','不修改'],['auto','自动落位'],['step1','第 1 档'],['step2','第 2 档'],['step3','第 3 档'],['step4','第 4 档'],['step5','第 5 档']]},
+ verticalSwing:{title:'扫风',choices:[['','不修改'],[true,'上下扫风'],[false,'停止扫风']]},
+ sleep:{title:'睡眠',choices:[['','不修改'],[true,'开启睡眠'],[false,'关闭睡眠']]},
+ display:{title:'屏显',choices:[['','不修改'],[true,'点亮显示'],[false,'关闭显示']]},
+ auxHeat:{title:'辅热',choices:[['','不修改'],[true,'开启辅热'],[false,'关闭辅热']]}
+};
+const init={draft:{power:true,mode:'heat',tempC:24,fan:'auto'},lastEmitted:null,manualHold:false,automationEnabled:false,schedules:[],timerPlans:null,timerHighWater:null,rules:[],history:[],lastRuleAt:0,latched:null,lastMinute:'',seq:0,relayChosen:false,relayJob:null};
+let relayReady=false,relayTimeout,relayQueryUntil=0;
+const relayLabels={submitting:'正在请求服务器…',queued:'服务器已受理，等待 R6',dispatched:'命令已交给 R6，等待发射记录',emitted:'R6 已发射红外，空调无反馈',failed:'发送失败，未确认空调状态',unknown:'结果未知，请先查询；未自动重发',expired:'命令已过期，未确认空调状态'};
+const relayPending=['submitting','queued','dispatched'];
+const relayReasons={http_401:'凭据无效，请重新设置',http_403:'没有设备控制权限',http_409:'命令冲突',http_422:'控制参数不被支持',ir_profile_unconfigured:'R6 尚未配置该空调的红外码'};
+let s=copy(init), page='remote', toastTimer, lockedUntil=0, origin;
+function targetOK(d){return d && Object.keys(extraFields).every(k=>d[k]===undefined||extraFields[k].choices.some(([v])=>v!==''&&v===d[k])) && typeof d.power==='boolean' && Object.keys(modes).includes(d.mode) && Object.keys(fans).includes(d.fan) && Number.isInteger(d.tempC) && d.tempC>=16 && d.tempC<=30}
+function valid(q){
+ return q&&targetOK(q.draft)&&(!q.lastEmitted||targetOK(q.lastEmitted))&&Array.isArray(q.history)&&q.history.every(h=>targetOK(h.target)&&typeof h.at==='number'&&['manual','timer','rule'].includes(h.source))&&Array.isArray(q.schedules)&&Array.isArray(q.rules)&&
+ q.schedules.every(t=>targetOK(t.target)&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t.time)&&Array.isArray(t.days)&&t.days.every(d=>Number.isInteger(d)&&d>=1&&d<=7)&&(!t.date||/^\d{4}-\d{2}-\d{2}$/.test(t.date)))&&q.rules.every(r=>targetOK(r.target)&&Number.isFinite(r.threshold)&&['above','below'].includes(r.condition));
+}
+let loadedState=false;
+try{const stored=JSON.parse(localStorage.getItem(key));if(valid(stored)){s=Object.assign(s,stored);loadedState=true}}catch(e){$('storage').hidden=false}
+if(!s.relayJob||!/^[-a-f0-9]{36}$/i.test(s.relayJob.id)||!own(relayLabels,s.relayJob.status)||!targetOK(s.relayJob.target))s.relayJob=null;
+if(s.relayJob&&relayPending.includes(s.relayJob.status))s.relayJob.status='unknown';
+function own(obj,k){return Object.prototype.hasOwnProperty.call(obj,k)}
+// Manual controls only. Missing options mean "do not modify", not false.
+// Whitelist each saved profile independently; never forward the profile map.
+function modeProfile(mode,raw,defaultTemp=init.draft.tempC){
+ // All targets need tempC on the wire; fan-only keeps it inert.
+ const p={tempC:defaultTemp,fan:'auto'};
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return p;
+ if(Number.isInteger(raw.tempC)&&raw.tempC>=16&&raw.tempC<=30)p.tempC=raw.tempC;
+ if(typeof raw.fan==='string'&&own(fans,raw.fan))p.fan=raw.fan;
+ Object.entries(extraFields).forEach(([k,meta])=>{
+  if(!own(raw,k)||(k==='auxHeat'&&mode!=='heat'))return;
+  if(meta.choices.some(([v])=>v!==''&&v===raw[k]))p[k]=raw[k]
+ });
+ if(p.verticalSwing===true)delete p.verticalPosition;
+ return p
+}
+function draftForMode(mode){
+ // Power is shared. Temperature, fan and optional settings are mode-local.
+ return Object.assign({power:s.draft.power,mode},s.modeProfiles[mode])
+}
+function loadModeProfiles(){
+ const saved=s.modeProfiles,profiles={};
+ // v0.4/0.5 had one shared temperature. Copy it once, not on every switch.
+ // A damaged individual v0.6 profile falls back to 24, not an unrelated mode.
+ const hasTemps=saved&&Object.keys(modes).some(m=>saved[m]&&own(saved[m],'tempC'));
+ const seedTemp=hasTemps?init.draft.tempC:s.draft.tempC;
+ // v0.4 also shared fan and extras; only its active mode can inherit them.
+ Object.keys(modes).forEach(mode=>{
+  const raw=mode===s.draft.mode?s.draft:saved&&saved[mode];
+  profiles[mode]=modeProfile(mode,raw,seedTemp)
+ });
+ s.modeProfiles=profiles;
+ const draft=draftForMode(s.draft.mode);
+ const changed=JSON.stringify(saved)!==JSON.stringify(profiles)||JSON.stringify(s.draft)!==JSON.stringify(draft);
+ s.draft=draft;
+ if(loadedState&&changed)persist()
+}
+function persist(){
+ s.modeProfiles[s.draft.mode]=modeProfile(s.draft.mode,s.draft);
+ try{localStorage.setItem(key,JSON.stringify(s))}catch(e){$('storage').hidden=false}
+}
+loadModeProfiles();
+function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2400)}
+function baseDesc(d){return !d.power?'关机':modes[d.mode]+(d.mode==='fan'?'':' '+d.tempC+'°C')+' · '+fans[d.fan]+'风'}
+function currentExtra(d,k){const match=extraFields[k].choices.find(c=>c[0]===d[k]);return match?match[1]:'不修改'}
+function desc(d){return baseDesc(d)+(d.power?Object.keys(extraFields).filter(k=>own(d,k)).map(k=>' · '+currentExtra(d,k)).join(''):'')}
+function targetFor(d,power=d.power){
+ const t={power,mode:d.mode,tempC:d.tempC,fan:d.fan};
+ if(power)Object.keys(extraFields).forEach(k=>{if(own(d,k)&&(k!=='auxHeat'||d.mode==='heat'))t[k]=d[k]});
+ return t
+}
+Object.keys(extraFields).forEach(k=>{
+ const b=document.createElement('button');b.id=k;b.className='extra';b.onclick=()=>editExtra(k);$('additional').appendChild(b)
+});
+function renderExtra(){
+ const d=s.draft;
+ Object.entries(extraFields).forEach(([k,meta])=>{
+ const b=$(k),v=currentExtra(d,k);b.disabled=!d.power||(k==='auxHeat'&&d.mode!=='heat');b.setAttribute('aria-pressed',String(own(d,k)));
+ const unavailable=k==='auxHeat'&&d.mode!=='heat';
+ const short=unavailable?'制热可选':!own(d,k)?'':k==='verticalPosition'?v:
+  k==='verticalSwing'?(d[k]?'上下':'停止'):d[k]?'开启':'关闭';
+ b.setAttribute('aria-label',meta.title+'，'+(unavailable?'制热可选':v));
+ b.innerHTML=icon(k)+meta.title+(short?'<span>'+short+'</span>':'')
+ })
+}
+function editExtra(k){
+ const d=s.draft,meta=extraFields[k],values=meta.choices;
+ const explanation=k==='verticalPosition'?'仅调整上下方向。档位是预设选项，需由具体空调型号验证。选定档位后，草稿会停止上下扫风。':k==='verticalSwing'?'这里只设置上下扫风。开启后会移除草稿中的固定档位。':'这里只记录希望执行的动作。型号和红外码仍需验证，不能据此判断空调实际状态。';
+ openSheet(meta.title+'设置','<p class="help">'+explanation+'</p><div class="controlChoices">'+values.map(([v,label],i)=>'<button id="extra-'+i+'" aria-pressed="'+(v===d[k]||(v===''&&!own(d,k)))+'">'+label+'</button>').join('')+'</div>');
+ values.forEach(([v],i)=>$('extra-'+i).onclick=()=>{
+ if(v==='')delete d[k];else d[k]=v;
+ if(k==='verticalSwing'&&v===true)delete d.verticalPosition;
+ if(k==='verticalPosition'&&v!=='')d.verticalSwing=false;
+ lockedUntil=0;persist();closeSheet();render();
+ })
+}
+function options(id,values,type,withIcon){
+ Object.keys(values).forEach(k=>{const b=document.createElement('button');b.id=type+'-'+k;b.className=withIcon?'option':'';b.innerHTML=(withIcon?icon(k):'')+values[k];b.onclick=()=>change(type,k);$(id).appendChild(b)})
+}
+options('modes',modes,'mode',true);options('fans',fans,'fan',false);
+const xy=(i,r)=>{const a=(150+i*240/14)*Math.PI/180;return [(150+r*Math.cos(a)).toFixed(2),(125.5+r*Math.sin(a)).toFixed(2)]};
+for(let i=0;i<=14;i++){const a=xy(i,107),b=xy(i,i%2===0?99:103);$('ticks').innerHTML+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'}
+const dial=$('dial'), dialSvg=dial.querySelector('svg');
+let grab=null;
+const norm=deg=>(deg+360)%360;
+function dialAngle(e){
+ const rect=dialSvg.getBoundingClientRect();
+ if(!rect.width||!rect.height)return null;
+ const x=(e.clientX-rect.left)*300/rect.width-150;
+ const y=(e.clientY-rect.top)*204/rect.height-130.5;
+ if(x*x+y*y<92*92)return null;
+ return norm(Math.atan2(y,x)*180/Math.PI-150);
+}
+function applyAngle(a){setDialValue(16+Math.round(Math.min(240,Math.max(0,a))*14/240))}
+function setDialValue(n){const v=Math.min(30,Math.max(16,n));if(s.draft.power&&s.draft.mode!=='fan'&&s.draft.tempC!==v)change('tempC',v)}
+dial.addEventListener('pointerdown',e=>{
+ if(!s.draft.power||s.draft.mode==='fan'||grab||e.button!==0||e.isPrimary===false)return;
+ const a=dialAngle(e);
+ if(a===null||(a>255&&a<345))return; // The gap below the scale is not a temperature.
+ e.preventDefault();pointerInput();dial.focus({preventScroll:true});
+ grab={id:e.pointerId,raw:a,angle:a>=300?a-360:a};dial.dataset.drag='true';
+ try{dial.setPointerCapture(e.pointerId)}catch(ignore){}
+ applyAngle(grab.angle);
+});
+dial.addEventListener('pointermove',e=>{
+ if(!grab||e.pointerId!==grab.id)return;
+ const a=dialAngle(e);if(a===null)return;
+ grab.angle+=norm(a-grab.raw+180)-180;grab.raw=a;
+ // Bound accumulated movement to one dead zone, so an over-drag never wraps.
+ grab.angle=Math.min(360,Math.max(-120,grab.angle));
+ applyAngle(grab.angle);
+});
+function releaseDial(e){if(grab&&e.pointerId===grab.id){grab=null;delete dial.dataset.drag}}
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>dial.addEventListener(ev,releaseDial));
+dial.addEventListener('keydown',e=>{
+ if(!s.draft.power||s.draft.mode==='fan')return;
+ const n=s.draft.tempC;
+ const values={ArrowLeft:n-1,ArrowDown:n-1,ArrowRight:n+1,ArrowUp:n+1,Home:16,End:30,PageDown:n-3,PageUp:n+3};
+ if(own(values,e.key)){e.preventDefault();setDialValue(values[e.key])}
+});
+// The centre and the slider never forward gestures to one another. Retain native
+// keyboard/assistive clicks; ignore pointer clicks after a swipe or a second touch.
+const powerButton=$('power'), hero=$('hero');
+let powerPress=null, suppressPowerClick=false, previousFace=null;
+powerButton.addEventListener('pointerdown',e=>{
+ if(e.isPrimary===false||e.button!==0||grab){suppressPowerClick=true;return}
+ suppressPowerClick=false;
+ powerPress={id:e.pointerId,x:e.clientX,y:e.clientY}
+});
+function checkPowerMovement(e){
+ if(!powerPress||e.pointerId!==powerPress.id)return;
+ if(e.type==='pointercancel'||Math.hypot(e.clientX-powerPress.x,e.clientY-powerPress.y)>10)suppressPowerClick=true;
+ if(e.type!=='pointermove')powerPress=null
+}
+['pointermove','pointerup','pointercancel'].forEach(name=>document.addEventListener(name,checkPowerMovement,{capture:true,passive:true}));
+powerButton.onclick=e=>{
+ if(grab||(e.detail&&suppressPowerClick))return;
+ change('power',!s.draft.power)
+};
+
+hero.addEventListener('animationend',e=>{
+ if(e.animationName==='rimLight'||e.animationName==='standbyFace')delete hero.dataset.motion
+});
+// Landscape preview reads the chosen settings only; never the bridge, history or a sensor.
+function renderScene(d){
+ const scene=$('scene'), flags=scene.dataset, mode=d.mode;
+ const adjustable=d.power&&mode!=='fan', heat=adjustable?(d.tempC-16)/14:.5;
+ const speed=d.power?d.fan:'off';
+ if(flags.landscape!==mode){
+  scene.querySelectorAll('.sceneView').forEach(view=>view.classList.toggle('current',view.classList.contains('view-'+mode)));
+  flags.landscape=mode
+ }
+ flags.scene=d.power?mode:'off';flags.speed=speed;flags.temp=adjustable?String(d.tempC):'none';
+ flags.sleep=String(d.power&&d.sleep===true);flags.swing=String(d.power&&d.verticalSwing===true);
+ flags.display=!d.power?'false':typeof d.display==='boolean'?String(d.display):'unset';
+ const face=flags.display==='true'?(adjustable?d.tempC+'°':'风'):flags.display==='unset'?'···':'';
+ if($('sceneDigits').textContent!==face)$('sceneDigits').textContent=face;
+ const set=(name,value)=>scene.style.setProperty('--'+name,String(value));
+ set('warm',Math.max(0,heat-.5)*(mode==='heat' ? .6 : .38));set('cold',Math.max(0,.5-heat)*(mode==='heat' ? .35 : .56));set('rise',(15-30*heat)+'px');
+ set('snow',1-heat*.91);set('bead',1-heat*.5);
+ set('flux',.24+.54*(mode==='cool'?1-heat:heat));
+ set('aim',({step1:.55,step2:.72,step3:.9,step4:1.06,step5:1.24})[d.verticalPosition]||1);
+ set('windOpacity',({low:.58,auto:.78,medium:.88,high:1,off:0})[speed])
+}
+function renderInstrument(d,off,noTemp){
+ const face=off?'off':d.mode, speed=fans[d.fan]+'风';
+ if(page!=='remote')delete hero.dataset.motion;
+ else if(previousFace!==null&&face!==previousFace){
+  // Restart on a rapid second mode change, never on a fan, timer or relay update.
+  delete hero.dataset.motion;
+  void hero.offsetWidth;
+  hero.dataset.motion=off?'sleep':previousFace==='off'?'wake':'mode'
+ }
+ if(face!==previousFace)$('modeRead').innerHTML=off?'':icon(d.mode)+modes[d.mode];
+ previousFace=face;
+ powerButton.setAttribute('aria-pressed',String(d.power));
+ powerButton.setAttribute('aria-label',off?'电源，关机草稿，点按切换为开机':('电源，'+modes[d.mode]+'，'+(noTemp?speed:d.tempC+' 摄氏度')+'，点按切换为关机'));
+ $('temp').textContent=off?'':noTemp?speed:d.tempC;
+ dial.classList.toggle('noDegree',noTemp);$('degree').hidden=noTemp;
+ $('limits').textContent=off?'当前设置 · 关机':noTemp?'送风不调温':'外圈调温 · 16–30°C';
+ // SVG units. Both the thumb and the coloured arc start at the lower-left.
+ const fraction=noTemp?0:(d.tempC-16)/14;
+ $('progress').setAttribute('stroke-dasharray',(123*4*Math.PI/3*fraction)+' 600');
+ $('knob').style.transform='rotate('+(240*fraction)+'deg)'
+}
+
+function render(){
+ const d=s.draft,off=!d.power, noTemp=off||d.mode==='fan';
+ document.body.dataset.mode=page==='remote'?(off?'off':d.mode):page;document.body.dataset.page=page;$('hero').dataset.off=off;document.body.dataset.fan=d.fan;
+ renderInstrument(d,off,noTemp);
+ renderScene(d);
+ dial.tabIndex=noTemp?-1:0;dial.setAttribute('aria-disabled',String(noTemp));dial.setAttribute('aria-valuenow',String(d.tempC));dial.setAttribute('aria-valuetext',noTemp?(off?'关机草稿，不能调温':'送风不调温'):d.tempC+' 摄氏度');
+ $('minus').disabled=noTemp||d.tempC<=16;$('plus').disabled=noTemp||d.tempC>=30;
+ ['mode','fan'].forEach(k=>Object.keys(k==='mode'?modes:fans).forEach(v=>{const b=$(k+'-'+v);b.setAttribute('aria-pressed',d[k]===v);b.disabled=off}));
+ renderExtra();renderRelay();
+ drawWarnings();$('hold').hidden=!s.manualHold;$('automation').setAttribute('aria-checked',s.automationEnabled);
+ 
+ if(page!=='remote')renderLists();
+}
+function change(k,v){if(k==='mode')s.draft=draftForMode(v);else s.draft[k]=v;lockedUntil=0;persist();render()}
+$('minus').onclick=()=>change('tempC',Math.max(16,s.draft.tempC-1));$('plus').onclick=()=>change('tempC',Math.min(30,s.draft.tempC+1));
+function record(target,source,at){
+ s.history.unshift({target:copy(target),source,at});s.history=s.history.slice(0,30);s.lastEmitted=copy(target);persist();render();
+}
+function renderRelay(){
+ const ready=relayReady,chosen=s.relayChosen,job=s.relayJob,current=targetFor(s.draft);
+ const same=!chosen&&s.lastEmitted&&JSON.stringify(s.lastEmitted)===JSON.stringify(current);
+ $('relayTag').textContent=ready?'服务器模式 · 空调状态未知':chosen?'服务器模式 · 待配置':'离线演示 · 未连接设备';
+ $('relayTag').dataset.ready=String(ready);
+ $('relayHint').hidden=!chosen;$('relayHint').textContent='红外为单向，发射成功不能确认空调收到。';
+ $('draftLabel').textContent=same?'与上次模拟相同':'待发送设置';
+ const pending=chosen&&job&&relayPending.includes(job.status),unknown=chosen&&job&&job.status==='unknown';
+ $('send').disabled=!!(pending||(chosen&&!ready));
+ $('send').innerHTML=icon('send')+(pending?'发送中':unknown?'确认发送新命令':chosen&&!ready?'请先配置服务器':chosen?'确认发送':(same?'再次发送（模拟）':'确认发送（模拟）'));
+ $('last').textContent=chosen?(job?(job.status==='failed'&&own(relayReasons,job.errorCode)?relayReasons[job.errorCode]+' · 未确认空调状态':relayLabels[job.status]):'仅显示发送进度，不是空调实际状态'):s.lastEmitted?'上次模拟：'+baseDesc(s.lastEmitted)+' · 非空调反馈':'仅在本机演示，不会发射红外信号';
+ $('relayQuery').hidden=!(ready&&job&&window.R6Relay&&typeof window.R6Relay.status==='function');
+}
+$('relayConfig').onclick=()=>{
+ if(window.R6Relay&&typeof window.R6Relay.configure==='function'){window.R6Relay.configure();return}
+ toast('当前预览没有服务器配置，请使用 Android App')
+};
+function setRelayReady(val){
+ if(typeof val!=='boolean')return;
+ relayReady=val&&window.R6Relay&&typeof window.R6Relay.submit==='function';
+ s.relayChosen=val;lockedUntil=0;persist();render();
+}
+function onRelayStatus(event){
+ if(typeof event==='string'){try{event=JSON.parse(event)}catch(e){return}}
+ if(!event||!s.relayJob||event.id!==s.relayJob.id||event.status==='submitting'||!own(relayLabels,event.status))return;
+ const old=s.relayJob.status;
+ if(['emitted','failed','expired'].includes(old))return;
+ if(old==='dispatched'&&event.status==='queued')return;
+ s.relayJob.status=event.status;
+ const why=event.errorCode||event.reason;s.relayJob.errorCode=typeof why==='string'&&own(relayReasons,why)?why:'';
+ if(['queued','dispatched','emitted'].includes(event.status)){
+   s.manualHold=true;s.latched=null;$('result').textContent='已暂停本机模拟。';
+ }
+ if(relayPending.includes(event.status))watchRelay(event.id);else clearTimeout(relayTimeout);
+ persist();render();
+}
+function watchRelay(id){clearTimeout(relayTimeout);relayTimeout=setTimeout(()=>onRelayStatus({id,status:'unknown'}),30000)}
+$('relayQuery').onclick=()=>{
+ if($('relayQuery').hidden||Date.now()<relayQueryUntil)return;
+ relayQueryUntil=Date.now()+1500;
+ try{window.R6Relay.status(s.relayJob.id);toast('正在查询上次命令，不会重新发送')}catch(e){toast('无法查询，请检查服务器配置')}
+};
+function sendRelay(){
+ const target=targetFor(s.draft);
+ let id;
+ try{
+  if(typeof crypto.randomUUID==='function')id=crypto.randomUUID();
+  else {
+   const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+   const h=Array.from(b,n=>n.toString(16).padStart(2,'0')).join('');id=[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');
+  }
+ }catch(e){toast('无法生成命令编号');return}
+ s.relayJob={id,status:'submitting',target};persist();render();watchRelay(id);
+ try{window.R6Relay.submit(JSON.stringify({id,target}))}catch(e){onRelayStatus({id,status:'unknown'})}
+}
+$('send').onclick=()=>{
+ const now=Date.now();if(now<lockedUntil||$('send').disabled)return;lockedUntil=now+1000;
+ if(s.relayChosen){
+  if(!relayReady)return;
+  if(s.relayJob&&s.relayJob.status==='unknown'){
+   openSheet('确认发送新命令','<p class="help">上次发送结果仍未知。继续会创建一条新命令，不会重放旧命令。</p><button id="sendNew" class="primary">仍然发送</button>');
+   $('sendNew').onclick=()=>{closeSheet();sendRelay()};return;
+  }
+  sendRelay();return;
+ }
+ s.manualHold=true;s.latched=null;record(targetFor(s.draft),'manual',now);toast('已模拟发送：'+baseDesc(s.draft));$('result').textContent='已暂停，请先恢复自动。';
+};
+$('resume').onclick=()=>{tick();s.manualHold=false;persist();render();$('result').textContent='可输入室温重新试算。';toast('已解除手动暂停，有冲突的指令仍暂停')};
+$('automation').onclick=()=>{
+ const issues=R6Conflicts.rules(s.rules);
+ if(!s.automationEnabled&&issues.length)return explainRule(s.rules,issues[0]);
+ s.automationEnabled=!s.automationEnabled;s.latched=null;persist();render();$('result').textContent='修改设置后请重新试算。'};
+const seenWarnings=new Set();
+function navigate(id){
+ $('toast').hidden=true;page=id;['remote','timer','auto'].forEach(k=>{$(k).hidden=k!==id;$('nav-'+k).setAttribute('aria-current',k===id?'page':'false')});render();window.scrollTo(0,0);
+ if(!seenWarnings.has(id)){
+  if(id==='timer'&&!$('timerWarning').hidden){seenWarnings.add(id);$('timerWarning').click()}
+  if(id==='auto'&&!$('ruleWarning').hidden){seenWarnings.add(id);$('ruleWarning').click()}
+ }
+}
+['remote','timer','auto'].forEach(k=>$('nav-'+k).onclick=()=>navigate(k));
+function openSheet(title,html){
+ $('toast').hidden=true;
+ origin=document.activeElement;$('sheetTitle').textContent=title;$('editor').innerHTML=html;$('shade').hidden=false;document.body.style.overflow='hidden';$('sheet').scrollTop=0;$('close').focus();document.querySelector('main').inert=true;document.querySelector('nav').inert=true
+}
+function closeSheet(){
+ $('shade').hidden=true;document.body.style.overflow='';document.querySelector('main').inert=false;document.querySelector('nav').inert=false;if(origin&&origin.isConnected)origin.focus();
+}
+$('shade').onclick=e=>{if(e.target===$('shade'))closeSheet()};$('close').onclick=closeSheet;
+function back(){if(!alertBox.hidden){closeConflict();return true}if(!$('shade').hidden){closeSheet();return true}if(page!=='remote'){navigate('remote');return true}return false}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')back()});
+$('history').onclick=()=>{
+ const name={manual:'手动',timer:'定时',rule:'温控'};openSheet('本机模拟记录','<p class="help">这里仅记录本机离线演示，不是服务器记录，也不是空调反馈。室温和电池电量未知。保留最近 30 条。</p>'+(s.history.map(h=>{const d=new Date(h.at);return '<div class="line"><div><h3>'+desc(h.target)+'</h3><p>'+dateStr(d)+' '+hm(d)+'</p></div><p>'+name[h.source]+'</p></div>'}).join('')||'<div class="empty">还没有模拟记录</div>'))
+};
+function condition(r){return '室温'+(r.condition==='above'?'高于':'低于')+' '+r.threshold+'°C'}
+const opts=(arr,v)=>arr.map(([k,label])=>'<option value="'+k+'" '+(k===v?'selected':'')+'>'+label+'</option>').join('');
+
+// Treat input source as state. Android WebView may keep :focus-visible after
+// opening a native picker or when focus() follows a touch on a custom slider.
+const root = document.documentElement;
+function pointerInput(){root.dataset.input='pointer'}
+['pointerdown','touchstart','mousedown'].forEach(name=>document.addEventListener(name,pointerInput,{passive:true,capture:true}));
+document.addEventListener('keydown', e=>{
+ if(!['Shift','Control','Meta','Alt'].includes(e.key))root.dataset.input='keys';
+},true);
+root.dataset.input='keys';
+
+let alertOrigin = null;
+const alertBox = $('conflictModal');
+function closeConflict(){
+ if(alertBox.hidden)return;
+ alertBox.hidden=true;
+ $('sheet').inert=false;
+ if($('shade').hidden){
+  document.querySelector('main').inert=false;
+  document.querySelector('nav').inert=false;
+  document.body.style.overflow='';
+ }
+ if(alertOrigin&&alertOrigin.isConnected)alertOrigin.focus({preventScroll:true});
+ alertOrigin=null;
+}
+function showConflict(title,lines,reason){
+ alertOrigin=document.activeElement;
+ $('toast').hidden=true;
+ $('conflictTitle').textContent=title;
+ $('conflictBody').replaceChildren();
+ lines.forEach(line=>{
+  const text=document.createElement('p');text.textContent=line;$('conflictBody').appendChild(text);
+ });
+ $('conflictReason').textContent=reason;
+ $('conflictOK').textContent=$('shade').hidden?'知道了':'返回修改';
+ alertBox.hidden=false;
+ document.body.style.overflow='hidden';
+ $('conflictOK').focus({preventScroll:true});
+ document.querySelector('main').inert=true;
+ document.querySelector('nav').inert=true;
+ $('sheet').inert=true;
+ $('conflictDialog').scrollTop=0;
+}
+$('conflictOK').onclick=closeConflict;
+alertBox.onclick=e=>{if(e.target===alertBox)closeConflict()};
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return;
+ const box=!alertBox.hidden?$('conflictDialog'):!$('shade').hidden?$('sheet'):null;
+ if(!box)return;
+ const nodes=Array.from(box.querySelectorAll('button,input,select,[tabindex="0"]'))
+  .filter(el=>!el.disabled&&el.getClientRects().length);
+ const first=nodes[0],last=nodes[nodes.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+
+function candidateCopy(list,index,value){
+ const copy=list.slice();copy[index<0?list.length:index]=value;return copy
+}
+const touches=(hit,index)=>hit.i===index||hit.j===index;
+const hitFor=(list,index,issues)=>issues.find(hit=>touches(hit,index<0?list.length-1:index));
+const clockText=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+function overlapText(hit){
+ return hit.overlaps.map(({mask,date,lo,hi})=>{
+  const day=date||(mask===127?'每天':'周'+days.split('').filter((_,i)=>mask&(1<<i)).join('、'));
+  return day+' '+clockText(lo)+(lo===hi?'':'–'+clockText(hi));
+ }).join('，');
+}
+function explainTimer(list,hit){
+ const lines=[hit.i,hit.j].map(i=>{
+  const p=list[i];
+  return '计划 '+(i+1)+' · '+timerPattern(p)+'\n'+timerTitle(p)+(p.onTime?' · '+baseDesc(p.onTarget):'');
+ });
+ showConflict('指令时间冲突',lines,'冲突时段为'+overlapText(hit)+'（北京时间）。请错开时段或停用一条，开关机也不能在同一分钟。');
+}
+function timerCandidate(index,p){
+ const list=candidateCopy(s.timerPlans,index,p);
+ const hit=hitFor(list,index,R6Conflicts.plans(list));
+ if(hit)explainTimer(list,hit);
+ return !hit
+}
+function ruleCause(list,hit){
+ const {i,j,reason,lo,hi,faults=[]}=hit;
+ const notes=[];
+ if(reason==='same')notes.push('触发范围重叠。每个方向只能启用一条规则。');
+ if(reason==='overlap'||reason==='gap'){
+  notes.push((reason==='overlap'?'两条规则的触发范围重叠。':'两个阈值仅相隔 '+hit.gap/10+'°C。')+
+    '两侧各有 0.5°C 回差，阈值至少相隔 1°C，目标也要匹配。')
+ }
+ for(const k of faults){
+  const heat=k==='heatGuard',from=heat?lo:hi,to=heat?hi:lo;
+  if(k==='inverted'){
+   notes.push('制热目标不能高于制冷目标。');continue
+  }
+  const a=list[from],b=list[to],t=a.target.tempC,trigger=b.threshold;
+  const crosses=heat?t>trigger:t<trigger;
+  notes.push('规则 '+(from+1)+(heat?' 制热':' 制冷')+'到 '+t+'°C，'+
+    (crosses?'到达目标前就会进入规则 '+(to+1)+' 的'+(b.target.power?modes[b.target.mode]:'关机')+'区间':'与规则 '+(to+1)+' 的阈值过近')+
+    '，两者要留出 0.5°C。')
+ }
+ for(const idx of new Set([i,j])){
+  const r=list[idx],err=R6Conflicts.invalidRule(r);if(!err)continue;
+  const heat=r.target.mode==='heat',prefix='规则 '+(idx+1)+'：';
+  notes.push(prefix+(err==='direction'?(heat?'制热只能选“低于”。':'制冷只能选“高于”。'):
+    (heat?'制热目标不能低于':'制冷目标不能高于')+'触发阈值 '+r.threshold+'°C。'))
+ }
+ // Give only a complete, validated example: '22 or lower' would be
+ // misleading when its own activation threshold is already 22.
+ if(faults.length){
+  const low=list[lo],high=list[hi];
+  const lowSet=Math.max(16,Math.ceil(low.threshold)),highSet=Math.min(30,Math.floor(high.threshold));
+  const aims=[],pair=[low,high].map((r,k)=>{
+   if(!r.target.power||!['heat','cool'].includes(r.target.mode))return r;
+   const t=k?highSet:lowSet;
+   aims.push(modes[r.target.mode]+'到 '+t+'°C');
+   return {...r,target:{...r.target,tempC:t}}
+  });
+  const validPair=pair.every(r=>r.target.tempC>=16&&r.target.tempC<=30)&&!R6Conflicts.rules(pair).length;
+  notes.push(validPair?'保留这两个阈值，可改为'+aims.join('、')+'。':'请调整触发条件或拉开阈值。')
+ }
+ return notes.join(' ')
+}
+function explainRule(list,hit){
+ const lines=Array.from(new Set([hit.i,hit.j]),i=>'规则 '+(i+1)+' · '+condition(list[i])+'\n'+baseDesc(list[i].target));
+ showConflict('指令温度冲突',lines,ruleCause(list,hit));
+}
+function ruleCandidate(index,rule){
+ const list=candidateCopy(s.rules,index,rule);
+ // A disabled draft need not coexist with active rules, but its own action
+ // should be valid when saved. Existing disabled entries are never rewritten.
+ const hit=hitFor(list,index,R6Conflicts.rules(list))||
+  (!rule.enabled&&R6Conflicts.invalidRule(rule)?{i:index,j:index,reason:R6Conflicts.invalidRule(rule)}:null);
+ if(hit)explainRule(list,hit);
+ return !hit
+}
+function drawWarnings(){
+ const times=R6Conflicts.plans(s.timerPlans),temps=R6Conflicts.rules(s.rules);
+ $('nav-timer').classList.toggle('flagged',!!times.length);
+ $('nav-auto').classList.toggle('flagged',!!temps.length);
+ $('timerWarning').hidden=!times.length;
+ $('ruleWarning').hidden=!temps.length;
+ $('oldWarnings').hidden=page!=='remote'||!(times.length||temps.length);
+ $('checkTime').hidden=!times.length;$('checkHeat').hidden=!temps.length;
+ $('checkTime').onclick=()=>navigate('timer');$('checkHeat').onclick=()=>navigate('auto');
+ if(times.length){
+  const h=times[0];
+  $('timerProblem').textContent='计划 '+(h.i+1)+' 和 '+(h.j+1)+' · '+overlapText(h)+
+    (times.length>1?' 等 '+times.length+' 组冲突':'')+'。相关计划暂停模拟，整份计划暂不能同步。';
+  $('timerWarning').onclick=()=>explainTimer(s.timerPlans,h);
+ }
+ if(temps.length){
+  const h=temps[0];
+  $('ruleProblem').textContent='规则 '+(h.i+1)+(h.i===h.j?' 的设置无效':' 和 '+(h.j+1)+' 冲突')+
+   '。已暂停温控，请编辑或停用相关规则。';
+  $('ruleWarning').onclick=()=>explainRule(s.rules,h);
+ }
+}
+function markIssue(button,i,issues,noun){
+ const others=issues.filter(h=>touches(h,i)).map(h=>(h.i===i?h.j:h.i)+1);
+ if(!others.length)return;
+ const warning=document.createElement('span');warning.className='issueTag';
+ warning.textContent=others.includes(i+1)?'目标或方向不符 · 已暂停':'与'+noun+' '+others.join('、')+' 冲突 · 已暂停';
+ button.appendChild(warning);
+}
+function actionGlyph(mode,on=true){
+ const k=on?mode:'power';
+ return '<span role="presentation" class="actionGlyph '+k+'">'+icon(k)+'</span>'
+}
+function renderLists(){
+ if(page==='timer'){renderTimerPlans();return}
+ const container=$('rules'),issues=R6Conflicts.rules(s.rules);
+ container.innerHTML=s.rules.length?'':'<div class="empty">'+icon('tune')+'<h3>还没有温控规则</h3><p>例如，室温高于 28°C 时制冷到 26°C。</p></div>';
+ s.rules.forEach((r,i)=>{
+  const row=document.createElement('div');row.className='line ruleRow';
+  row.dataset.enabled=r.enabled;
+  row.innerHTML='<button class="entry">'+actionGlyph(r.target.mode,r.target.power)+'<span class="entryText"><strong>'+condition(r)+'</strong><small>'+desc(r.target)+'</small></span></button>'+
+   '<button class="toggle" role="switch" aria-label="启用规则 '+(i+1)+'，'+condition(r)+'" aria-checked="'+r.enabled+'"></button>';
+  markIssue(row.querySelector('.entryText'),i,issues,'规则');
+  row.firstChild.onclick=()=>editRule(i);
+  row.lastChild.onclick=()=>{
+   if(!r.enabled&&!ruleCandidate(i,{...r,enabled:true}))return;
+   r.enabled=!r.enabled;s.latched=null;
+   $('result').textContent='规则已更新，请重新试算。';
+   persist();render();restoreToggle('rules',i);
+  };container.appendChild(row);
+ });
+ drawRange(issues);
+}
+function restoreToggle(id,i){
+ const b=$(id).querySelectorAll('.toggle')[i];
+ if(b)b.focus({preventScroll:true})
+}
+function drawRange(issues){
+ const active=s.rules.filter(r=>r.enabled);
+ const lo=active.find(r=>r.condition==='below'),hi=active.find(r=>r.condition==='above');
+ const range=$('rangeGraph');
+ range.dataset.state=issues.length?'conflict':!active.length?'empty':'ready';
+ $('rangeLabel').textContent=issues.length?'温控设置需调整':!active.length?'设置温控区间':
+  lo&&hi?lo.threshold+'–'+hi.threshold+'°C':lo?'低于 '+lo.threshold+'°C':'高于 '+hi.threshold+'°C';
+ $('rangeDesc').textContent=issues.length?'请检查触发条件和目标温度':!active.length?'按室温选择制冷、制热或关机':
+  lo&&hi?'新触发之间保留 '+Number((hi.threshold-lo.threshold).toFixed(1))+'°C 空档':'当前只有一个触发方向';
+ $('autoStatus').textContent=issues.length?'存在冲突，暂停温控':s.manualHold?'手动暂停中':!s.automationEnabled?'总开关已关闭':s.relayChosen?'服务器模式不试算':active.length?'已启用 · 仅本机试算':'已启用 · 请添加规则';
+ // The bar is a scaled view of actual thresholds, never a fake sensor reading.
+ const min=Math.min(16,...active.map(r=>Math.max(0,r.threshold-2)));
+ const max=Math.max(30,...active.map(r=>Math.min(50,r.threshold+2)));
+ const pos=t=>100*(t-min)/(max-min);
+ $('rangeMin').textContent=min+'°';$('rangeMax').textContent=max+'°';
+ $('marks').replaceChildren();
+ active.forEach(r=>{
+  const marker=document.createElement('b');
+  marker.style.left=pos(r.threshold)+'%';marker.title=condition(r);
+  marker.className=r.condition;
+  $('marks').appendChild(marker);
+ });
+ $('belowBar').style.width=lo&&!issues.length?pos(lo.threshold)+'%':'0';
+ $('aboveBar').style.width=hi&&!issues.length?(100-pos(hi.threshold))+'%':'0';
+ $('belowBar').className=lo&&lo.target.power?lo.target.mode:'power';
+ $('aboveBar').className=hi&&hi.target.power?hi.target.mode:'power';
+}
+function drawTimeline(){
+ const today=timerLocal(Date.now())[0],yesterday=timerAddDay(today,-1);
+ const blocked=R6Conflicts.blocked(R6Conflicts.plans(s.timerPlans));
+ const plot=$('timeBars');
+ plot.replaceChildren();
+ s.timerPlans.forEach((p,i)=>{
+  if(blocked.has(i)||!p.enabled)return;
+  [yesterday,today].forEach(day=>{
+   const ev=timerEvents(p,day,i);
+   if(!ev.some(e=>e.date===today))return;
+   const start=ev[0].date===today?timerMinute(ev[0].time):0;
+   const end=ev[ev.length-1].date===today?timerMinute(ev[ev.length-1].time):1440;
+   const bar=document.createElement('b');
+   bar.className=p.onTime?p.onTarget.mode:'power';
+   bar.style.left=100*start/1440+'%';bar.style.width=100*(end-start)/1440+'%';
+   bar.title=timerTitle(p);plot.appendChild(bar);
+  })
+ });
+ $('clockNeedle').style.left=100*timerMinute(timerLocal(Date.now())[1])/1440+'%';
+}
+function timerMinute(hm){return Number(hm.slice(0,2))*60+Number(hm.slice(3))}
+function editRule(i){
+ const list=s.rules,old=list[i],prev=old?old.target:{power:true,mode:'cool',tempC:26,fan:'auto'};
+ const html='<div class="row"><label>室温条件<select id="condition">'+opts([['above','高于'],['below','低于']],old?old.condition:'above')+'</select></label><label>阈值（°C）<input id="ruleThreshold" type="number" step="0.1" min="0" max="50" inputmode="decimal" style="margin-top:6px" value="'+(old?old.threshold:28)+'"></label></div><label for="ruleMode">动作</label><select id="ruleMode">'+opts([['cool','制冷'],['heat','制热'],['off','关机']],prev.power?prev.mode:'off')+'</select><div id="ruleSetup" class="row"><label>目标温度<select id="ruleTarget">'+opts(Array.from({length:15},(_,j)=>[j+16,(j+16)+'°C']),prev.tempC)+'</select></label><label>风速<select id="ruleFan">'+opts(Object.entries(fans),prev.fan)+'</select></label></div><p class="help">低于阈值才制热，目标不能低于该阈值；高于阈值才制冷，目标不能高于该阈值。每侧限一条，阈值相隔至少 1°C。目标距对侧阈值至少 0.5°C，制热目标不高于制冷目标。例如：低于 22°C 制热到 23°C，高于 25°C 制冷到 24°C。</p>';
+ openSheet((old?'编辑':'添加')+'温控规则',html+'<div id="error" class="error" role="alert"></div><button id="save" class="primary">保存</button>'+(old?'<button id="delete" class="danger" style="width:100%;margin-top:5px">删除规则</button>':''));
+ $('ruleMode').onchange=()=>$('ruleSetup').hidden=$('ruleMode').value==='off';$('ruleMode').onchange();
+ function finish(text){s.latched=null;$('result').textContent='规则已更新，请重新试算。';persist();closeSheet();render();toast(text)}
+ if(old)$('delete').onclick=()=>{list.splice(i,1);finish('已删除规则')};
+ $('save').onclick=()=>{
+ const entry={id:old?old.id:s.seq+1,enabled:old?old.enabled:true};
+ entry.condition=$('condition').value;entry.threshold=$('ruleThreshold').valueAsNumber;if(!Number.isFinite(entry.threshold)||!$('ruleThreshold').validity.valid){$('error').textContent='请输入 0 至 50°C 的温度，最多一位小数';return}
+ const mode=$('ruleMode').value;entry.target={power:mode!=='off',mode:mode==='off'?'cool':mode,tempC:Number($('ruleTarget').value),fan:$('ruleFan').value};
+ if(!ruleCandidate(i,entry))return;
+ if(old)list[i]=entry;else{s.seq++;list.push(entry)}
+ finish(!entry.enabled?'已保存，仍为停用状态':s.automationEnabled?'已保存规则':'已保存，请启用温控规则')
+ };
+}
+$('addRule').onclick=()=>editRule(-1);
+/* All scheduled times are Beijing civil times. */
+const timerTZ='Asia/Shanghai', timerMax=24, timerDays=[1,2,3,4,5,6,7], timerStep=60000, timerDay=86400000;
+const timerHM=/^(?:[01]\d|2[0-3]):[0-5]\d$/, timerDate=/^20\d{2}-\d{2}-\d{2}$/;
+const timerZone=new Intl.DateTimeFormat('en-GB',{timeZone:timerTZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const timerSyncLabels={draft:'本机草稿 · 未同步',syncing:'正在同步计划…',saved:'服务器已保存，待控制板确认',confirmed:'控制板已保存',failed:'未确认同步，请重试'};
+let timerSyncStatus='draft',timerSyncAvailable=false,timerLastTick=null;
+function timerDateOK(s){
+ if(typeof s!=='string'||!timerDate.test(s))return false;
+ const d=new Date(s+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s
+}
+function timerLocal(ms){
+ const p=Object.fromEntries(timerZone.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));
+ return [p.year+'-'+p.month+'-'+p.day,p.hour+':'+p.minute]
+}
+function timerAddDay(date,n){return new Date(new Date(date+'T00:00:00Z').getTime()+n*timerDay).toISOString().slice(0,10)}
+function timerDayOfWeek(date){return new Date(date+'T00:00:00Z').getUTCDay()||7}
+function timerMoment(date,hm){return new Date(date+'T'+hm+':00+08:00').getTime()}
+function timerCross(p){return !!(p.onTime&&p.offTime&&p.offTime<p.onTime)}
+function timerValid(p){
+ if(!p||typeof p.id!=='string'||!/^[\w-]{1,64}$/.test(p.id)||typeof p.enabled!=='boolean'||!['daily','weekly','once'].includes(p.repeat))return false;
+ if(!p.onTime&&!p.offTime||p.onTime&&p.offTime&&p.onTime===p.offTime||p.onTime&&!timerHM.test(p.onTime)||p.offTime&&!timerHM.test(p.offTime))return false;
+ if(p.onTime&&(!targetOK(p.onTarget)||p.onTarget.power!==true)||!p.onTime&&p.onTarget!==undefined)return false;
+ if(p.repeat==='once')return timerDateOK(p.date)&&p.weekdays===undefined;
+ if(p.date!==undefined)return false;
+ return p.repeat==='daily'?p.weekdays===undefined:Array.isArray(p.weekdays)&&p.weekdays.length>0&&new Set(p.weekdays).size===p.weekdays.length&&p.weekdays.every(d=>timerDays.includes(d))
+}
+function loadTimerPlans(){
+ if(Array.isArray(s.timerPlans)){
+   s.timerPlans=s.timerPlans.filter(timerValid).filter((p,i,a)=>a.findIndex(x=>x.id===p.id)===i);return
+ }
+ s.timerPlans=s.schedules.map((old,i)=>{
+   const p={id:'legacy-'+i,enabled:old.enabled===true,repeat:old.date?'once':old.days.length===7?'daily':'weekly'};
+   if(old.date)p.date=old.date;else if(p.repeat==='weekly')p.weekdays=[...new Set(old.days)].sort((a,b)=>a-b);
+   if(old.target.power){p.onTime=old.time;p.onTarget=copy(old.target)}else p.offTime=old.time;
+   return p
+ }).filter(timerValid);
+ persist()
+}
+function timerExport(){return {schemaVersion:1,timeZone:timerTZ,plans:copy(s.timerPlans)}}
+function activePlanBlocks(){return R6Conflicts.blocked(R6Conflicts.plans(s.timerPlans))}
+function timerEvents(p,start,index){
+ if(p.repeat==='once'&&start!==p.date||p.repeat==='weekly'&&!p.weekdays.includes(timerDayOfWeek(start)))return [];
+ const out=[];
+ if(p.onTime)out.push({id:p.id,index,action:'on',date:start,time:p.onTime,at:timerMoment(start,p.onTime)});
+ if(p.offTime){const date=timerAddDay(start,timerCross(p)?1:0);out.push({id:p.id,index,action:'off',date,time:p.offTime,at:timerMoment(date,p.offTime)})}
+ return out
+}
+function timerUpcoming(p,now,index){
+ if(!p.enabled)return [];
+ const date=timerLocal(now)[0], starts=p.repeat==='once'?[p.date]:Array.from({length:9},(_,i)=>timerAddDay(date,i-1));
+ return starts.flatMap(d=>timerEvents(p,d,index)).filter(e=>e.at>Math.floor(now/timerStep)*timerStep)
+}
+function timerNextEvent(ms=Date.now()){
+ const now=Number(ms);if(!Number.isFinite(now))return null;
+ const blocked=activePlanBlocks();
+ const events=s.timerPlans.flatMap((p,i)=>blocked.has(i)?[]:timerUpcoming(p,now,i)).sort((a,b)=>a.at-b.at);
+ return events.length && (events.length===1 || events[0].at!==events[1].at)?events[0]:null
+}
+function timerDue(now){
+ const date=timerLocal(now)[0],minute=Math.floor(now/timerStep)*timerStep,blocked=activePlanBlocks();
+ const due=s.timerPlans.flatMap((p,i)=>p.enabled&&!blocked.has(i)
+  ?[date,timerAddDay(date,-1)].flatMap(d=>timerEvents(p,d,i)):[]).filter(e=>e.at===minute);
+ return due.length===1?due[0]:null
+}
+function timerRemaining(p,now){
+ return !!timerUpcoming(Object.assign({},p,{enabled:true}),now,0).length
+}
+function timerCanSync(snapshot){
+ return !!(timerSyncAvailable&&timerSyncStatus!=='syncing'&&snapshot&&
+  s.timerPlans.length<=timerMax&&!R6Conflicts.plans(s.timerPlans).length&&
+  JSON.stringify(snapshot)===JSON.stringify(timerExport()));
+}
+function timerSetSyncStatus(status,snapshot){
+ if(!own(timerSyncLabels,status)||snapshot&&JSON.stringify(snapshot)!==JSON.stringify(timerExport()))return false;
+ if(status!=='draft'&&R6Conflicts.plans(s.timerPlans).length)return false;
+ timerSyncStatus=status;timerRenderSync();return true
+}
+function timerRenderSync(){
+ const over=s.timerPlans.length>timerMax,bad=R6Conflicts.plans(s.timerPlans).length>0;
+ $('timerSyncStatus').textContent=bad?'指令时间冲突 · 请先修改或停用冲突计划':
+  over?'已保留全部旧计划，最多可同步 24 条。':timerSyncLabels[timerSyncStatus];
+ $('timerSync').disabled=bad||over||!timerSyncAvailable||timerSyncStatus==='syncing';
+}
+function timerChanged(){
+ // Edits, resolving a clash or enabling a plan must not re-play this minute.
+ s.timerHighWater=Math.max(Number(s.timerHighWater)||0,Math.floor(Date.now()/timerStep));
+ timerSetSyncStatus('draft');persist();
+ window.dispatchEvent(new CustomEvent('r6:timer-plans-changed',{detail:timerExport()}))
+}
+$('timerSync').onclick=()=>{
+ const hits=R6Conflicts.plans(s.timerPlans);
+ if(hits.length)return explainTimer(s.timerPlans,hits[0]);
+ const detail=timerExport();if(!timerCanSync(detail))return;
+ window.dispatchEvent(new CustomEvent('r6:timer-sync-request',{detail}))
+};
+function timerRenderHead(){
+ const e=timerNextEvent(),now=Date.now(),today=timerLocal(now)[0];
+ $('timerNext').textContent=e?e.time+' '+(e.action==='on'?'开机':'关机'):'暂无可执行计划';
+ $('nextDay').textContent=e?(e.date===today?'今天':e.date===timerAddDay(today,1)?'明天':e.date):'';
+ $('timerNext').setAttribute('aria-label',e?e.date+' '+$('timerNext').textContent:$('timerNext').textContent);
+ $('timerNextNote').textContent=s.manualHold?'手动暂停中，恢复时不会补发':s.relayChosen?'本机预览，执行以控制板为准':'本机预览 · 仅前台模拟';
+ timerRenderSync();drawTimeline()
+}
+function timerPattern(p){return p.repeat==='once'?p.date+' · 仅一次':p.repeat==='daily'?'每天':'周'+p.weekdays.map(d=>days[d-1]).join('、')}
+function timerTitle(p){
+ return (p.onTime?p.onTime+' 开机':'')+(p.onTime&&p.offTime?' · ':'')+(p.offTime?(timerCross(p)?'次日 ':'')+p.offTime+' 关机':'')
+}
+function renderTimerPlans(){
+ timerRenderHead();const container=$('timers'),issues=R6Conflicts.plans(s.timerPlans);
+ container.innerHTML=s.timerPlans.length?'':'<div class="empty">'+icon('clock')+'<h3>还没有定时计划</h3><p>一条计划就能设置开机和关机，支持跨夜。</p></div>';
+ const now=Date.now();
+ s.timerPlans.forEach((p,i)=>{
+  const row=document.createElement('div');row.className='line timerRow';row.dataset.enabled=p.enabled;
+  const b=document.createElement('button');b.className='entry';
+  const glyph=actionGlyph(p.onTime?p.onTarget.mode:'power',!!p.onTime);
+  b.innerHTML=glyph+'<span class="entryText"><strong></strong><small></small></span>';
+  const title=b.querySelector('strong');
+  if(p.onTime&&p.offTime){
+   title.textContent=p.onTime+' – '+p.offTime;
+   if(timerCross(p)){
+    const day=document.createElement('em');day.textContent='次日';title.appendChild(day);
+   }
+  }else title.textContent=timerTitle(p);
+  const detail=b.querySelector('small');detail.textContent=timerPattern(p)+(p.onTime?' · '+desc(p.onTarget):'')+(p.repeat==='once'&&!timerRemaining(p,now)?' · 已结束':'');
+  markIssue(b.querySelector('.entryText'),i,issues,'计划');
+  b.setAttribute('aria-label','编辑计划 '+(i+1)+'，'+timerTitle(p)+'，'+detail.textContent+(issues.some(h=>touches(h,i))?'，冲突已暂停':''));
+  b.onclick=()=>editTimer(i);row.appendChild(b);
+  const toggle=document.createElement('button');toggle.className='toggle';toggle.setAttribute('role','switch');
+  toggle.setAttribute('aria-label','启用计划 '+(i+1)+'，'+timerTitle(p));toggle.setAttribute('aria-checked',String(p.enabled));
+  toggle.onclick=()=>{
+   if(!p.enabled&&p.repeat==='once'&&!timerRemaining(p,Date.now()))return toast('请先修改已结束的计划');
+   if(!p.enabled&&!timerCandidate(i,{...p,enabled:true}))return;
+   p.enabled=!p.enabled;timerChanged();render();restoreToggle('timers',i)
+  };
+  row.appendChild(toggle);container.appendChild(row)
+ })
+}
+function editTimer(index){
+ const old=s.timerPlans[index];if(!old&&s.timerPlans.length>=timerMax)return toast('最多可保存 24 个定时计划');
+ const initial=old?(old.onTime&&old.offTime?'pair':old.onTime?'on':'off'):'pair';
+ const initialTarget=old&&old.onTarget?copy(old.onTarget):targetFor(s.draft,true);
+ // Timer edits use private snapshots. A saved target wins over later manual edits.
+ const planProfiles=copy(s.modeProfiles);
+ let planMode=initialTarget.mode;
+ planProfiles[planMode]=initialTarget;
+ const weekdays=old&&old.weekdays?old.weekdays:timerDays;
+ const today=timerLocal(Date.now())[0];
+ openSheet(old?'编辑定时计划':'添加定时计划',
+  '<label for="timerKind">定时动作</label><select id="timerKind">'+opts([['pair','开机和关机'],['on','仅开机'],['off','仅关机']],initial)+'</select>'+
+  '<div class="timerTimeGrid"><label id="timerOn" for="onTime">开机时间<input id="onTime" type="time" value="'+(old&&old.onTime||'22:30')+'"></label><label id="timerOff" for="offTime">关机时间<input id="offTime" type="time" value="'+(old&&old.offTime||'07:00')+'"></label></div>'+
+  '<p id="timerRollover" class="timerRollover"></p>'+
+  '<label for="repeat">重复</label><select id="repeat">'+opts([['daily','每天'],['weekly','按星期'],['once','仅一次']],old?old.repeat:'daily')+'</select>'+
+  '<div id="weekly"><div class="label">开机日（仅关机时为关机日）</div><div class="days">'+days.split('').map((d,i)=>'<button type="button" aria-label="周'+d+'" aria-pressed="'+weekdays.includes(i+1)+'">'+d+'</button>').join('')+'</div></div>'+
+  '<div id="once"><label for="date">起始日期（北京时间）</label><input id="date" type="date" value="'+(old&&old.date||today)+'" min="'+(old&&old.date&&old.date<today?old.date:today)+'"></div>'+
+  '<div id="timerTarget"><label>开机设置</label><div class="row timerModeRow"><label>模式<select id="timerMode">'+opts(Object.entries(modes),initialTarget.mode)+'</select></label><label id="timerTempWrap">温度<select id="timerTemp">'+opts(Array.from({length:15},(_,j)=>[j+16,(j+16)+'°C']),initialTarget.tempC)+'</select></label><label>风速<select id="timerFan">'+opts(Object.entries(fans),initialTarget.fan)+'</select></label></div><p class="timerDraftNote" id="timerDraftNote"></p></div>'+
+  '<div id="error" class="error" role="alert"></div><button id="save" class="primary">保存计划</button>'+(old?'<button id="delete" class="danger" style="width:100%;margin-top:5px">删除计划</button>':''));
+ function redraw(){
+  const kind=$('timerKind').value,repeat=$('repeat').value;
+  $('timerOn').hidden=kind==='off';$('timerOff').hidden=kind==='on';$('timerTarget').hidden=kind==='off';$('timerOn').parentElement.classList.toggle('single',kind!=='pair');$('weekly').hidden=repeat!=='weekly';$('once').hidden=repeat!=='once';
+  const on=$('onTime').value,off=$('offTime').value;
+  $('timerRollover').textContent=kind==='pair'&&on&&off&&off<on?'将在开机的次日关机。':'按北京时间执行。';
+  const nextMode=$('timerMode').value;
+  if(nextMode!==planMode){
+   planProfiles[planMode].fan=$('timerFan').value;
+   if(planMode!=='fan')planProfiles[planMode].tempC=Number($('timerTemp').value);
+   planMode=nextMode;
+   $('timerTemp').value=String(planProfiles[planMode].tempC);
+   $('timerFan').value=planProfiles[planMode].fan
+  }
+  const chosen=planProfiles[planMode];
+  const extras=Object.keys(extraFields).filter(k=>own(chosen,k)&&(k!=='auxHeat'||planMode==='heat')).map(k=>currentExtra(chosen,k));
+  $('timerDraftNote').textContent=(extras.length?extras.join(' · ')+'。':'')+'开机设置独立保存；以后修改遥控页不会改变本计划。';
+  $('timerTempWrap').hidden=planMode==='fan';$('error').textContent=''
+ }
+ ['timerKind','repeat','timerMode','onTime','offTime','date'].forEach(k=>{$(k).onchange=redraw});redraw();
+ document.querySelectorAll('#weekly .days button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true')));
+ function finish(msg){timerChanged();closeSheet();render();toast(msg)}
+ if(old)$('delete').onclick=()=>{s.timerPlans.splice(index,1);finish('已删除计划草稿')};
+ $('save').onclick=()=>{
+  const kind=$('timerKind').value,fail=msg=>$('error').textContent=msg;
+  const p={id:old?old.id:'plan-'+Date.now().toString(36)+'-'+s.seq.toString(36),enabled:old?old.enabled:true,repeat:$('repeat').value};
+  if(kind!=='off'){
+   p.onTime=$('onTime').value;
+   if(!timerHM.test(p.onTime))return fail('请选择有效的开机时间');
+   p.onTarget=targetFor(Object.assign({},planProfiles[planMode],{mode:planMode,tempC:Number($('timerTemp').value),fan:$('timerFan').value}),true);
+  }
+  if(kind!=='on'){p.offTime=$('offTime').value;if(!timerHM.test(p.offTime))return fail('请选择有效的关机时间')}
+  if(p.onTime&&p.offTime&&p.onTime===p.offTime){
+   fail('指令时间冲突，开机和关机时间不能相同');
+   return showConflict('指令时间冲突',[p.onTime+' 开机',p.offTime+' 关机'],'同一计划的开机和关机不能在同一分钟。');
+  }
+  if(p.repeat==='weekly'){
+   p.weekdays=Array.from(document.querySelectorAll('#weekly .days button')).flatMap((b,i)=>b.getAttribute('aria-pressed')==='true'?[i+1]:[]);
+   if(!p.weekdays.length)return fail('请至少选择一天');
+  }
+  if(p.repeat==='once'){
+   p.date=$('date').value;if(!timerDateOK(p.date))return fail('请选择有效日期');
+   const now=Math.floor(Date.now()/timerStep)*timerStep;
+   const startTime=p.onTime||p.offTime,isSameStart=old&&old.repeat==='once'&&old.date===p.date&&(old.onTime||old.offTime)===startTime;
+   if(!timerRemaining(p,now)||timerMoment(p.date,startTime)<=now&&!isSameStart)return fail('请选择未来的日期和开始时间');
+  }
+  if(!timerValid(p))return fail('设置无效，请重新检查');
+  if(!timerCandidate(index,p))return;
+  if(old)s.timerPlans[index]=p;else{s.seq++;s.timerPlans.push(p)}
+  finish('计划已保存到本机')
+ }
+}
+function tick(now=new Date(),resumed=false){
+ const ms=Number(now),minute=Math.floor(ms/timerStep);
+ const prior=timerLastTick;timerLastTick=ms;
+ const high=Number.isSafeInteger(s.timerHighWater)?s.timerHighWater:null;
+ if(high!==null&&minute<=high)return;
+ s.timerHighWater=minute;persist();
+ if(page==='timer')timerRenderHead();
+ if(prior===null||resumed||ms<prior||ms-prior>25000||document.hidden||s.relayChosen||s.manualHold)return;
+ const due=timerDue(ms);
+ if(due){
+  const p=s.timerPlans[due.index],target=due.action==='on'?p.onTarget:targetFor(s.draft,false);
+  record(target,'timer',ms);toast('定时模拟：'+desc(target))
+ }
+}
+loadTimerPlans();
+if(R6Conflicts.rules(s.rules).length)s.latched=null;
+$('addTimer').onclick=()=>editTimer(-1);
+window.R6Timer={exportPlans:timerExport,canSync:timerCanSync,nextEvent:timerNextEvent,preview:()=>({syncStatus:timerSyncStatus,manualHold:s.manualHold,next:timerNextEvent()}),
+ setSyncAvailable:value=>{timerSyncAvailable=value===true;timerSyncStatus='draft';timerRenderSync()},setSyncStatus:timerSetSyncStatus};
+
+window.addEventListener('r6:timer-sync-request', e=>{
+ const api=window.R6Relay;
+ if(timerCanSync(e.detail)&&api&&typeof api.syncPlans==='function')api.syncPlans(JSON.stringify(e.detail));
+});
+
+function simulate(){
+ tick();const v=$('sample').valueAsNumber,msg=text=>$('result').textContent=text;
+ if(!Number.isFinite(v)||!$('sample').validity.valid)return msg('请输入 0 至 50°C 的温度，最多一位小数。');
+ if(s.relayChosen)return msg('服务器模式不运行本机模拟。切回离线演示后可以试算。');
+ if(s.manualHold)return msg('手动暂停中。请先点击「恢复自动」。');
+ const issues=R6Conflicts.rules(s.rules);
+ if(issues.length){msg('指令温度冲突，暂停本机试算。');return explainRule(s.rules,issues[0])}
+ if(!s.automationEnabled)return msg('请先启用温控规则。');
+ if(s.history.length&&s.history[0].source==='timer'&&Math.floor(s.history[0].at/60000)===Math.floor(Date.now()/60000))return msg('本分钟已优先执行定时计划。');
+ const matches=s.rules.filter(t=>R6Conflicts.matches(t,v,s.latched));
+ if(matches.length>1){msg('指令温度冲突，暂停本机试算。');return}
+ if(!matches.length){s.latched=null;persist();return msg('室温 '+v+'°C，没有符合条件的规则。')}
+ const [r]=matches;
+ if(!R6Conflicts.canDrive(r,v)){
+  return msg('室温 '+v+'°C 已达到或越过'+modes[r.target.mode]+'目标 '+r.target.tempC+'°C，不再模拟该动作。')
+ }
+ if(s.latched===r.id)return msg('仍在同一温区，避免重复发送。');
+ const now=Date.now();if(now-s.lastRuleAt<300000){s.latched=null;persist();return msg('符合规则，但距离上次调温不足 5 分钟。')}
+ s.latched=r.id;s.lastRuleAt=now;record(r.target,'rule',now);msg('已模拟：'+condition(r)+'，'+desc(r.target)+'。')
+}
+$('simulate').onclick=simulate;
+window.R6={getState:()=>copy(s),back:back,onRelayStatus,setRelayReady};
+navigate('remote');tick();setInterval(()=>tick(),10000);document.addEventListener('visibilitychange',()=>tick(new Date(),true));
+})();
+</script>
+</body>
+</html>

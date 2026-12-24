@@ -1,0 +1,127 @@
+﻿图页,位号,原理图数值,装配状态,封装及额定值审查基准,复核要求
+AC-Remote-R6.kicad_sch,C1,1u,候选,0805 起评，16 V X7R,J1 直挂合计上限 10 µF，注意正公差。
+AC-Remote-R6.kicad_sch,C2,2.2u,候选,0805 起评，16 V X7R,每只在实际直流偏压后 ≥1 µF。
+AC-Remote-R6.kicad_sch,C3,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+AC-Remote-R6.kicad_sch,D1,TPD1E10B06,候选,确认厂家焊盘,双向 ESD 贴 J1，板级防护待测。
+AC-Remote-R6.kicad_sch,D2,TPD1E10B06,候选,确认厂家焊盘,双向 ESD 贴 J1，板级防护待测。
+AC-Remote-R6.kicad_sch,D3,TPD1E10B06,候选,确认厂家焊盘,双向 ESD 贴 J1，板级防护待测。
+AC-Remote-R6.kicad_sch,J1,USB4105-GF-A-120,候选,机械图待核,GCT USB4105-GF-A-120，同极 DP、DN 各自合并。
+AC-Remote-R6.kicad_sch,R1,887k 1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+AC-Remote-R6.kicad_sch,R2,10k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+AC-Remote-R6.kicad_sch,R5,10k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+AC-Remote-R6.kicad_sch,U1,TLV70433,候选,DBV-5,"1 GND / 2 IN / 3 OUT / 4,5 NC。C2 有效 ≥1 µF，复核准确后缀。"
+AC-Remote-R6.kicad_sch,U2,TUSB320LAI,候选,RWB-12,1/2 CC、3 PORT 低、4 VBUS_DET、5 开、6 开、7/8 OUT、9 开、10/11 地、12 电源。无外加 Rd。
+Power.kicad_sch,C4,4.7u,候选,0805 起评，16 V X7R,J1 直挂合计上限 10 µF，注意正公差。
+Power.kicad_sch,C7,10u,候选,1206 起评，10 V X7R,单只有效 ≥6.5 µF，电源与本地总量另核。
+Power.kicad_sch,C8,10u,候选,1206 起评，10 V X7R,单只有效 ≥6.5 µF，电源与本地总量另核。
+Power.kicad_sch,C9,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Power.kicad_sch,C10,22u,候选,1210 16 V X7R,U4 本地 2 × 22 µF，单只有效 ≥11 µF。
+Power.kicad_sch,C11,22u,候选,1210 16 V X7R,U4 本地 2 × 22 µF，单只有效 ≥11 µF。
+Power.kicad_sch,C12,47u,候选,1210 起评，10 V X7R,七只在 3.55 V、温度和寿命末期合计 ≥157.5 µF，取实际料号曲线。
+Power.kicad_sch,C17,1n 25V,候选,0603，25 V C0G,CT、BOOT 或 VDPM，偏差 ≤5%。
+Power.kicad_sch,C25,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Power.kicad_sch,C37,47u,候选,1210 起评，10 V X7R,七只在 3.55 V、温度和寿命末期合计 ≥157.5 µF，取实际料号曲线。
+Power.kicad_sch,C39,47u,候选,1210 起评，10 V X7R,七只在 3.55 V、温度和寿命末期合计 ≥157.5 µF，取实际料号曲线。
+Power.kicad_sch,C40,47u,候选,1210 起评，10 V X7R,七只在 3.55 V、温度和寿命末期合计 ≥157.5 µF，取实际料号曲线。
+Power.kicad_sch,C41,47u,候选,1210 起评，10 V X7R,七只在 3.55 V、温度和寿命末期合计 ≥157.5 µF，取实际料号曲线。
+Power.kicad_sch,C43,47u,候选,1210 起评，10 V X7R,七只在 3.55 V、温度和寿命末期合计 ≥157.5 µF，取实际料号曲线。
+Power.kicad_sch,C44,47u,候选,1210 起评，10 V X7R,七只在 3.55 V、温度和寿命末期合计 ≥157.5 µF，取实际料号曲线。
+Power.kicad_sch,C45,10n 50V,候选,0603，25 V C0G,CT、BOOT 或 VDPM，偏差 ≤5%。
+Power.kicad_sch,J2,1S2P / 5Ah,候选,机械图待核,两线键控单口，≥3 A 目标，复核压接、极性及回路电阻。
+Power.kicad_sch,L1,1.5uH,候选,屏蔽功率电感，按热态曲线定尺寸,L≥1.05 µH，Isat≥6 A，温升额定≥2.5 A，DCR目标≤30 mΩ。
+Power.kicad_sch,Q2,AO3401A,候选,SOT-23,G/S/D=1/2/3，验证 2.5 V 栅驱动、极性、漏电和体二极管。
+Power.kicad_sch,R4,10k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Power.kicad_sch,R39,140k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Power.kicad_sch,R40,47k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Power.kicad_sch,TP1,VBUS,测试点,测试焊盘,非装配件，预留探针空间。
+Power.kicad_sch,TP3,BAT,测试点,测试焊盘,非装配件，预留探针空间。
+Power.kicad_sch,TP4,3V3,测试点,测试焊盘,非装配件，预留探针空间。
+Power.kicad_sch,TP10,GND,测试点,测试焊盘,非装配件，预留探针空间。
+Power.kicad_sch,TP11,ADP,测试点,测试焊盘,非装配件，预留探针空间。
+Power.kicad_sch,TP12,RAW,测试点,测试焊盘,非装配件，预留探针空间。
+Power.kicad_sch,U3,TPS22953 / DQC,候选,DQC-10 + EP,1/2 输入、3 BIAS、4 EN、5 GND、6 CT、7 PG 空、8 SNS 接输入、9/10 OUT、EP 地。严禁换 22954。
+Power.kicad_sch,U4,TPS63021,候选,DSJ-14 + EP,1 VINA 仅旁路、2 GND、3 FB、4/5 出、6/7 与 8/9 接电感、10/11 入、12 EN、13 低、14 空、EP 为 PGND。
+Power.kicad_sch,U7,SN74LVC1G02 / DBV,候选,DBV-5,1/2 输入、3 地、4 输出、5 电源。NOR 只在 OUT1/2 均低时为高。
+Power.kicad_sch,U14,TPS22953 / DQC,候选,DQC-10 + EP,1/2 输入、3 BIAS、4 EN、5 GND、6 CT、7 PG 空、8 SNS 接输入、9/10 OUT、EP 地。严禁换 22954。
+Controller.kicad_sch,C13,10u,候选,1206 起评，10 V X7R,单只有效 ≥6.5 µF，电源与本地总量另核。
+Controller.kicad_sch,C14,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Controller.kicad_sch,C15,1n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Controller.kicad_sch,C38,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Controller.kicad_sch,J3,UART 3V3,候选,机械图待核,三针 3.3 V、GND/TXO/RXI，不出电源。
+Controller.kicad_sch,R6,33R,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Controller.kicad_sch,R7,33R,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Controller.kicad_sch,R8,2.2k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Controller.kicad_sch,R9,10k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Controller.kicad_sch,R10,10k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Controller.kicad_sch,R11,10k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Controller.kicad_sch,R12,10k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Controller.kicad_sch,R13,470R,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Controller.kicad_sch,R14,470R,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Controller.kicad_sch,SW1,RESET,候选,常开瞬时按键,核内部短接对与外壳高度。
+Controller.kicad_sch,SW2,BOOT,候选,常开瞬时按键,核内部短接对与外壳高度。
+Controller.kicad_sch,U5,ESP32-C3-WROOM-02,候选,WROOM-02 板载天线,1 供电、2 EN、3 ADC、4–8 SPI/启动、9/19 地、10 IR、11/12 UART、13 DC、14 IR_RX、15 BL、16 触摸片选、17/18 I²C。
+Controller.kicad_sch,U13,TLV803EA30 / DBZ,候选,DBZ-3,标准脚序 1 GND、2 RESET、3 VDD。禁止 R 或 V 引脚变体。
+Display.kicad_sch,C16,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Display.kicad_sch,C18,10u,候选,1206 起评，10 V X7R,单只有效 ≥6.5 µF，电源与本地总量另核。
+Display.kicad_sch,C19,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Display.kicad_sch,J4,MSP2402 / 14P,候选,机械图待核,MSP2402 14P，核间距方向、J1、背光和实物 SKU。
+Display.kicad_sch,R15,2.2k 1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Display.kicad_sch,R16,2.2k 1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Display.kicad_sch,R17,10k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Display.kicad_sch,R18,47k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Display.kicad_sch,TP5,BL,测试点,测试焊盘,非装配件，预留探针空间。
+Display.kicad_sch,TP6,RESET,测试点,测试焊盘,非装配件，预留探针空间。
+Display.kicad_sch,U6,SHT30-DIS,候选,DFN-8 + 中心垫,1 SDA、2 地、3 空、4 SCL、5 电源、6 空、7/8 地。中心垫接地，禁堵孔。
+Infrared.kicad_sch,C20,22u,候选,1206 起评，10 V X7R,IR 本地有效 ≥10 µF。
+Infrared.kicad_sch,C21,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Infrared.kicad_sch,C22,1u,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Infrared.kicad_sch,D4,TSAL6200,候选,5 mm 引线,核对阴阳极、热降额和光窗。
+Infrared.kicad_sch,Q1,AO3400A,候选,SOT-23,G/S/D=1/2/3，验证 2.5 V 栅驱动、极性、漏电和体二极管。
+Infrared.kicad_sch,R19,39R 1% 0.5W,候选,2010 起评 ≥0.5 W,连续故障上界 0.336 W，环境降额后仍须覆盖。
+Infrared.kicad_sch,R20,330R,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Infrared.kicad_sch,R21,47k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Infrared.kicad_sch,R22,100R,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Infrared.kicad_sch,U8,TSOP38238,候选,Vishay 引线型,正视方向按厂家图核 1 OUT、2 GND、3 VS。检查红外窗口。
+Charge.kicad_sch,C5,47u,候选,1210 起评，10 V X7R,三只在 4.37 V、温度和寿命末期合计 ≥54 µF，含 C7/C8 目标 ≥67 µF。
+Charge.kicad_sch,C6,4.7u,候选,0805 起评，16 V X7R,每只在实际直流偏压后 ≥1 µF。
+Charge.kicad_sch,C23,2.2u,候选,0805 起评，16 V X7R,每只在实际直流偏压后 ≥1 µF。
+Charge.kicad_sch,C26,2.2u,候选,0805 起评，16 V X7R,每只在实际直流偏压后 ≥1 µF。
+Charge.kicad_sch,C27,10u,候选,1206 起评，16 V X7R,两支 PMID 各自 ≥4.7 µF 有效。
+Charge.kicad_sch,C28,10u,候选,1206 起评，16 V X7R,两支 PMID 各自 ≥4.7 µF 有效。
+Charge.kicad_sch,C29,2.2u,候选,0805 起评，16 V X7R,每只在实际直流偏压后 ≥1 µF。
+Charge.kicad_sch,C30,10n 25V,候选,0603，25 V C0G,CT、BOOT 或 VDPM，偏差 ≤5%。
+Charge.kicad_sch,C31,47u,候选,1210 起评，10 V X7R,三只在 4.37 V、温度和寿命末期合计 ≥54 µF，含 C7/C8 目标 ≥67 µF。
+Charge.kicad_sch,C42,47u,候选,1210 起评，10 V X7R,三只在 4.37 V、温度和寿命末期合计 ≥54 µF，含 C7/C8 目标 ≥67 µF。
+Charge.kicad_sch,D5,CHARGE,候选,0603 红灯,核对阴阳极、热降额和光窗。
+Charge.kicad_sch,L2,2.2uH,候选,屏蔽功率电感，按热态曲线定尺寸,XGL6030-222MEC，3 A 热态 L≥1.76 µH，Isat≥6.5 A，温升额定≥3 A，DCR目标≤25 mΩ。
+Charge.kicad_sch,R24,5.1k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Charge.kicad_sch,TP2,SYS,测试点,测试焊盘,非装配件，预留探针空间。
+Charge.kicad_sch,TP7,BAT+,测试点,测试焊盘,非装配件，预留探针空间。
+Charge.kicad_sch,U9,BQ24165 / RGE,候选,RGE-24 + EP,1 VDPM、2/3 低、4 ADP、5 ISET、6 DRV、7/8 状态、9/24 CE 同步、10 NC、11/12 BAT、13/14 SYS、15 ILIM、16/17 PGND、18 SW、19 BOOT、20 PMIDI、21 IN、22 USB 旁路、23 PMIDU、EP 地。
+Limits.kicad_sch,C32,47p,候选,0603，25 V C0G,CT、BOOT 或 VDPM，偏差 ≤5%。
+Limits.kicad_sch,C33,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Limits.kicad_sch,Q3,AO3400A,候选,SOT-23,G/S/D=1/2/3，验证 2.5 V 栅驱动、极性、漏电和体二极管。
+Limits.kicad_sch,R3,205R 1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Limits.kicad_sch,R23,4.7k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Limits.kicad_sch,R25,365R 0.1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。25 ppm/K 或更优，R25 含温漂与老化总偏差 ≤0.5%。
+Limits.kicad_sch,R26,0R,实装,0603，首批装,0 Ω 充电许可。先验证模拟器，不得先接实包。
+Limits.kicad_sch,R27,226R 1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Limits.kicad_sch,R28,27.4k 0.1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。25 ppm/K 或更优，R25 含温漂与老化总偏差 ≤0.5%。
+Limits.kicad_sch,R29,10k 0.1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。25 ppm/K 或更优，R25 含温漂与老化总偏差 ≤0.5%。
+Limits.kicad_sch,R30,499k 0.1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。25 ppm/K 或更优，R25 含温漂与老化总偏差 ≤0.5%。
+Limits.kicad_sch,R31,316k 0.1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。25 ppm/K 或更优，R25 含温漂与老化总偏差 ≤0.5%。
+Limits.kicad_sch,R32,2.87M 0.1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。25 ppm/K 或更优，R25 含温漂与老化总偏差 ≤0.5%。
+Limits.kicad_sch,TP9,CE,测试点,测试焊盘,非装配件，预留探针空间。
+Limits.kicad_sch,U10,TLV3012B / DBV,候选,DBV-6,1 推挽输出、2 地、3 分压正端、4/5 负端与 REF、6 SYS。必须为 B 版。
+Sense.kicad_sch,C34,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Sense.kicad_sch,C35,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Sense.kicad_sch,C36,100n,候选,0603，16 V X7R,贴脚短回路。复核偏压、温度、容差及老化。
+Sense.kicad_sch,R33,2.2k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Sense.kicad_sch,R34,47k 0.1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。25 ppm/K 或更优，R25 含温漂与老化总偏差 ≤0.5%。
+Sense.kicad_sch,R35,47k 0.1%,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。25 ppm/K 或更优，R25 含温漂与老化总偏差 ≤0.5%。
+Sense.kicad_sch,R36,47k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Sense.kicad_sch,R37,47k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Sense.kicad_sch,R38,47k,候选,0603，≥0.1 W / ≥16 V,高阻节点防漏电。无特别标注用 1%，限流电阻复核全温偏差。
+Sense.kicad_sch,TP8,DIV,测试点,测试焊盘,非装配件，预留探针空间。
+Sense.kicad_sch,U11,TCA9536 / DGK,候选,DGK-8,1/2 PG/CHG、3 LCD_RST、4 地、5 MEAS、6/7 SCL/SDA、8 电源。地址 0x41。
+Sense.kicad_sch,U12,TMUX1511 / PW,候选,PW TSSOP-14,1/4/10/13 SEL、2/3 和 12/11 串联 ADC、5/6 TX、9/8 RX、7 地、14 供电。禁用短脚版替换。

@@ -1,0 +1,38 @@
+TI SLIM141A TPS63021 / fig22 / see source and load below
+.include temp.lib
+Vsrc src 0 4.2
+Rin src vin 1m
+Cin vin 0 20u
+Cv vina 0 100n
+Ven en 0 pwl(0 0 10u 0 11u 3.3)
+Rpg vin pg 100k
+Xu l1 vin vina en 0 0 0 pg out out l2 TPS63021_TRANS
+L1 l1 lx 1.5u
+Rcu lx l2 10m
+Resr out c 5m
+Cout c 0 66u
+Rload out 0 1meg
+Ist out 0 pwl(0 0 260u 0 270u .5 500u .5 501u 1.5 750u 1.5 751u .5)
+.ic v(out)=0 v(c)=0
+.options method=gear reltol=.002 itl4=300
+.save v(out) v(vin) i(L1) i(Vsrc)
+.tran 10n 1m 0 10n
+.control
+set wr_singlescale
+set wr_vecnames
+run
+meas tran vmax max v(out)
+meas tran tstart when v(out)=3.15 rise=1
+meas tran vend find v(out) at=990u
+meas tran before avg v(out) from=470u to=500u
+meas tran dip min v(out) from=500u to=590u
+meas tran peak max v(out) from=500u to=590u
+meas tran post avg v(out) from=600u to=640u
+meas tran hold avg v(out) from=715u to=750u
+meas tran dip2 min v(out) from=750u to=840u
+meas tran peak2 max v(out) from=750u to=840u
+meas tran after avg v(out) from=850u to=890u
+wrdata fig22.dat v(out) v(vin) i(L1) i(Vsrc)
+quit
+.endc
+.end

@@ -1,0 +1,37 @@
+TI SLIM141A TPS63021 / old / see source and load below
+.include temp.lib
+Vsrc src 0 pwl(0 4.1 1.40m 4.1 1.43m 3.1)
+Rin src vin 20m
+Cin vin 0 60u
+Cv vina 0 100n
+Ven en 0 pwl(0 0 10u 0 11u 3.3)
+Rpg vin pg 100k
+Xu l1 vin vina en 0 0 0 pg out out l2 TPS63021_TRANS
+L1 l1 lx 1.5u
+Rcu lx l2 12m
+Resr out c 15m
+Cout c 0 90u
+Rload out 0 330
+Iload out 0 pwl(0 0 1.2m 0 1.201m .855 1.62m .855 1.621m 0)
+.options method=gear reltol=.002 itl4=300
+.save v(out) v(vin) i(L1) i(Vsrc)
+.tran 10n 1.8m 0 10n
+.control
+set wr_singlescale
+set wr_vecnames
+run
+meas tran vmax max v(out)
+meas tran tstart when v(out)=3.15 rise=1
+meas tran vend find v(out) at=1.79m
+meas tran startmax max v(out) from=0 to=1.2m
+meas tran isrcmin min i(Vsrc) from=0 to=1.2m
+meas tran ilmax max i(L1) from=0 to=1.2m
+meas tran stable find v(out) at=1.199m
+meas tran stepmin min v(out) from=1.2m to=1.40m
+meas tran swapmin min v(out) from=1.40m to=1.62m
+meas tran swapmax max v(out) from=1.40m to=1.62m
+meas tran release max v(out) from=1.62m to=1.8m
+wrdata old.dat v(out) v(vin) i(L1) i(Vsrc)
+quit
+.endc
+.end

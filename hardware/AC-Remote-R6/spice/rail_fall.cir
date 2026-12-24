@@ -1,0 +1,20 @@
+R6 rail_fall: uncompensated charge window
+
+Vinit ref 0 3.233
+Rhold ref cap 1meg
+Cout cap 0 120u
+Rtrace cap out 20m
+Istep out 0 pulse(0 0.865 1u 10n 10n 10u 1m)
+
+.options method=gear reltol=1e-5
+.tran 10n 20u 0 10n
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata rail_fall.dat v(out) v(cap)
+meas tran vmin min v(out)
+meas tran vmax max v(out)
+quit
+.endc
+.end

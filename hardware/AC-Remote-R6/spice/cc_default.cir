@@ -1,0 +1,19 @@
+R6 cc_default: downgrade response envelope
+
+Vsrc src 0 5
+Rwire src bus .1
+Cfront bus 0 5.7u
+Ireq bus 0 pwl(0 2.491 21m 2.491 21.3m 0.01)
+Bamp amps 0 v=-i(Vsrc)
+
+.options method=gear reltol=1e-5
+.tran 10u 64m 0 10u
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata cc_default.dat v(bus) v(amps)
+meas tran i_at_limit_a find v(amps) at=61m
+quit
+.endc
+.end

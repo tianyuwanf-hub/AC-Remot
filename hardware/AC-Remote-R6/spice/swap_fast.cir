@@ -1,0 +1,24 @@
+R6 swap_fast: source removal, post-threshold FET delay
+
+Vmain in 0 4.33
+Vbat bat 0 3.5
+Vusb us 0 pwl(0 1 100u 1 100.02u 0)
+Vgate g 0 pwl(0 0 157.96920947651225u 0 157.98920947651226u 1)
+Smain in sys us 0 sw1
+.model sw1 sw(ron=.001 roff=1e9 vt=.5 vh=.01)
+Spack bat sys g 0 sw2
+.model sw2 sw(ron=.34 roff=1e9 vt=.5 vh=.01)
+Csys sys 0 60u
+Bload sys 0 i=3.8384375/max(v(sys),1.5)
+
+.options method=gear reltol=1e-5
+.tran 100n 400u 0 100n
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata swap_fast.dat v(sys) v(g) v(us)
+meas tran minsys_v min v(sys) from=100u to=400u
+quit
+.endc
+.end

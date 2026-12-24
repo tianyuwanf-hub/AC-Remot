@@ -1,0 +1,24 @@
+R6 rev_100: switch opening after forced port discharge
+
+Vsource src 0 pwl(0 5 100u 5 101u 0)
+Rw src bus 1
+Cfront bus 0 5.7u
+Vgate gate 0 pwl(0 1 200u 1 200.1u 0)
+S3 bus nx gate 0 pass
+.model pass sw(ron=.024 roff=450k vt=.5 vh=.01)
+Vmon adp nx 0
+Cdown adp 0 2.2u
+Brev rev 0 v=i(Vmon)
+
+.options method=gear reltol=1e-5
+.tran 50n 300u 0 50n
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata rev_100.dat v(bus) v(adp) v(rev)
+meas tran rev_a max v(rev) from=100u to=300u
+meas tran rev_c integ v(rev) from=100u to=300u
+quit
+.endc
+.end

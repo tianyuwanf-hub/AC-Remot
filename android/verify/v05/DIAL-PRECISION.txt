@@ -1,0 +1,7 @@
+asset b8f66c63d4a4e392552347b7a64766739fa204dd9b999c0f43c0be38dacf1385
+PASS 320×568 16…30°C label, knob alignment and outer hit target, max deviation 0.0007 px
+PASS 352×762 16…30°C label, knob alignment and outer hit target, max deviation 0.0009 px
+PASS 360×720 16…30°C label, knob alignment and outer hit target, max deviation 0.0009 px
+PASS 390×844 16…30°C label, knob alignment and outer hit target, max deviation 0.0010 px
+PASS 430×932 16…30°C label, knob alignment and outer hit target, max deviation 0.0011 px
+PASS 844×390 16…30°C label, knob alignment and outer hit target, max deviation 0.0010 px

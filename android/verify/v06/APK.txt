@@ -1,0 +1,22 @@
+index.html SHA-256 5160ecc3160863565ff2968bc0bfd5f8acd459fc007143fb2131507550be8cea
+ 'classes.dex'...
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+package: name='com.r6remote.relay' versionCode='6' versionName='0.6.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'23'
+targetSdkVersion:'34'
+application-label:'R6 空调遥控·联调版'
+launchable-activity: name='com.r6remote.prototype.MainActivity'  label='' icon=''
+package: com.r6remote.relay
+uses-permission: name='android.permission.INTERNET'
+No errors detected in compressed data of build/R6-Remote-0.6.0.apk.
+Packaged UI matches generated asset.
+0.5.0 and 0.6.0 use the same signing certificate.
+39f264a7852f92614ac5b0dda9e1c1e0bd580268459a55099f47d61b4601703d  build/R6-Remote-0.6.0.apk
+5160ecc3160863565ff2968bc0bfd5f8acd459fc007143fb2131507550be8cea  app/src/main/assets/index.html

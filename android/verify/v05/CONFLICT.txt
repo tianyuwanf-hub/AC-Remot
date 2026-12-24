@@ -1,0 +1,13 @@
+test_board_quarantines_legacy_and_recovers (__main__.ConflictTest.test_board_quarantines_legacy_and_recovers) ... ok
+test_conflicts_never_replace_or_leave_relay (__main__.ConflictTest.test_conflicts_never_replace_or_leave_relay) ... ok
+test_examples_in_all_layers_and_both_orders (__main__.ConflictTest.test_examples_in_all_layers_and_both_orders) ... ok
+test_fuzz_against_independent_dated_intervals (__main__.ConflictTest.test_fuzz_against_independent_dated_intervals) ... ok
+test_temperature_grid (__main__.ConflictTest.test_temperature_grid) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.746s
+
+OK
+Named schedule fixtures: 31 in both orders (UI, relay, board, oracle).
+10,000 dated interval pairs, seed 4060315, 3477 clashes. Zero parity failures.
+Temperature comparisons: 44090 including 0.9 and 1.0 degrees.

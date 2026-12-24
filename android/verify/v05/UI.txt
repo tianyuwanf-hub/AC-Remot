@@ -1,0 +1,78 @@
+HTML SHA-256: 0ee5dc423e96acc755c47dd87140c46fd57866df8f5d508f27ecf49480d8267c
+PASS 表盘具备可访问滑杆语义
+PASS 读屏数值与设定温度相符
+PASS 真实触控向左低温区拖动
+PASS 经过顶部中央对应 23°C
+PASS 跨越 atan2 正负支和 360°角缝到 30°C
+PASS 反向完整触控回到 16°C
+PASS 鼠标/触控使用同一温标
+PASS 低端略越界时钳制在 16°C
+PASS 高端略越界时钳制在 30°C
+PASS 拖动只改草稿，不提交模拟或联机命令
+PASS 送风模式阻止拖动与温度加减
+PASS 关机草稿阻止拖动与温度加减
+PASS 方向键可调整温度
+PASS Home 快捷回到温度下限
+PASS End 快捷到温度上限
+PASS 去除“更多控制”标题
+PASS 五个独立附加选项，仅有上下方向
+PASS verticalPosition 可单独编辑
+PASS verticalSwing 可单独编辑
+PASS sleep 可单独编辑
+PASS display 可单独编辑
+PASS auxHeat 可单独编辑
+PASS 320×568 页面不水平溢出
+PASS 320×568 页面可滚动到附加控制
+PASS 390×844 页面不水平溢出
+PASS 390×844 页面可滚动到附加控制
+PASS 844×390 页面不水平溢出
+PASS 844×390 页面可滚动到附加控制
+PASS 底部保留单独确认发送按钮
+PASS 一个计划同存开机和关机时刻，明确北京时间
+Plan fixture [{'id': 'plan-mxngelv7-0', 'enabled': True, 'repeat': 'weekly', 'onTime': '23:58', 'onTarget': {'power': True, 'mode': 'heat', 'tempC': 24, 'fan': 'auto'}, 'offTime': '00:03', 'weekdays': [1]}]
+PASS 周一开机下一时刻 {'id': 'plan-mxngelv7-0', 'index': 0, 'action': 'on', 'date': '2026-12-14', 'time': '23:58', 'at': 1797263880000}
+PASS 跨午夜关机继承周一启动日 {'id': 'plan-mxngelv7-0', 'index': 0, 'action': 'off', 'date': '2026-12-15', 'time': '00:03', 'at': 1797264180000}
+PASS 周二不误触发只有周一的计划 {'id': 'plan-mxngelv7-0', 'index': 0, 'action': 'on', 'date': '2026-12-21', 'time': '23:58', 'at': 1797868680000}
+PASS 列表同一项呈现两时刻
+PASS 未配置时不宣称计划已同步
+PASS 启用同步按钮本身不发送计划
+PASS 桥接尚未开始请求时不抢报同步中
+PASS 显式同步把完整快照传给原生桥接，原生确认开始后防连点
+PASS 仅服务器确认不能冒称控制板已保存
+PASS 编辑后拒绝已经过时的设备确认
+PASS 编辑后回到未同步
+PASS 计划与两个时间均持久化
+PASS 开机时刻只执行一次本机模拟
+PASS 同一分钟重复 tick 不重入
+PASS 次日关机在本机模拟执行
+PASS 定时不借真实发送桥接
+PASS 编辑替换原计划而非另建
+PASS 同一对计划的开关机同分钟拒绝保存
+PASS 同一计划开关相同有明确提示
+PASS 周二同分钟关机必须拦截，不能重叠关机
+PASS 延后一分钟已不相交，编辑后可以保存
+PASS 删除计划同时删除两事件
+PASS 重开后不复活删除的计划
+PASS 同分钟跨计划开关冲突，第二条保存前拦截
+PASS 无效编辑不会篡改已保存计划 {'id': 'plan-mxnggrm1-0', 'index': 0, 'action': 'on', 'date': '2026-12-14', 'time': '23:58', 'at': 1797263880000}
+PASS 到点只执行唯一已保存的开机
+PASS 前台长时间挂起后恢复不会补发
+PASS 一次计划可以跨午夜
+PASS 手动发送暂停两事件
+PASS 暂停错过开机不执行
+PASS 暂停跨午夜跳过关机，不自行恢复
+PASS 恢复不会补发过去的一次计划
+PASS 一次计划到期后没有下一事件
+PASS 旧版两个定时迁移，不丢暂停
+Migrated fixture [{'id': 'legacy-0', 'enabled': True, 'repeat': 'weekly', 'weekdays': [1, 3], 'onTime': '07:15', 'onTarget': {'power': True, 'mode': 'cool', 'tempC': 27, 'fan': 'medium', 'sleep': True}}, {'id': 'legacy-1', 'enabled': False, 'repeat': 'once', 'date': '2026-12-17', 'offTime': '22:45'}]
+PASS 旧版重复开机与停用一次性关机仍显示
+PASS 旧版星期三开机事件迁移 {'id': 'legacy-0', 'index': 0, 'action': 'on', 'date': '2026-12-16', 'time': '07:15', 'at': 1797376500000}
+PASS 保留旧开机温度、模式、风速和睡眠设置
+PASS 旧版 25 条计划不因新同步容量被截断
+PASS 超出同步容量须明示，本机仍保留全部
+PASS 新建受上限约束，已有计划完整保留
+PASS 容量超限的旧计划重开后仍完整
+PASS 无真实网络访问
+PASS 无 JS/控制台错误
+PASS: 73 browser checks, Chromium only. No Android/R6/AC hardware results.
+Unexpected requests: [] Console/JS errors: []

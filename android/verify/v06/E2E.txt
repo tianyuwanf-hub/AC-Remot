@@ -1,0 +1,1 @@
+PASS: settings stay local before confirmation; one real relay submit; one device claim; no re-delivery; dispatched and simulated emitted visible; no page errors
